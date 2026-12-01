@@ -115,7 +115,7 @@ doc = f"""<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ReproAI at the ReproHack Münster 2026</title>
+<title>ReproHack Münster: Reproducibility Checks</title>
 <meta name="description" content="AI-assisted reproducibility checks of ten published papers, ReproHack Münster 2026.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23009dd0'/%3E%3Cpath d='M15 34 L27 46 L49 20' fill='none' stroke='%23fff' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -138,6 +138,8 @@ header.site .wrap {{ display:flex; align-items:center; gap:1.5rem; min-height:64
 .brand .mark {{ width:34px; height:34px; border-radius:8px; background:var(--accent); display:grid; place-items:center; }}
 header.site nav {{ margin-left:auto; display:flex; gap:1.2rem; flex-wrap:wrap; }}
 header.site nav a {{ color:#c6d2dd; text-decoration:none; font-size:.95rem; }} header.site nav a:hover {{ color:#fff; }}
+.notice {{ background:#7a1420; color:#fff; border-radius:var(--radius); padding:.9rem 1.2rem; margin:0 0 1.4rem; font-size:.97rem; line-height:1.5; }}
+.notice b {{ letter-spacing:.02em; }}
 .crumbs {{ font-size:.82rem; color:var(--muted); margin:1.3rem 0 .4rem; }} .crumbs a {{ color:var(--muted); }}
 .section-label {{ text-transform:uppercase; letter-spacing:.07em; font-size:.74rem; font-weight:700; color:var(--accent-deep); margin:0 0 .3rem; }}
 .article-header {{ max-width:860px; margin-bottom:1.6rem; }}
@@ -188,14 +190,14 @@ footer {{ background:var(--dark); color:#c6d2dd; margin-top:3rem; padding:2rem 0
 </head>
 <body>
 <header class="site"><div class="wrap">
-  <a class="brand" href="#top"><span class="mark"><svg width="20" height="20" viewBox="0 0 64 64"><path d="M15 34 L27 46 L49 20" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>ReproAI</a>
+  <a class="brand" href="#top"><span class="mark"><svg width="20" height="20" viewBox="0 0 64 64"><path d="M15 34 L27 46 L49 20" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>ReproHack</a>
   <nav><a href="#abstract">Abstract</a><a href="#overview">Overview</a><a href="#reports">Reports</a><a href="https://github.com/replicationresearch/reprohack">GitHub</a><a href="https://www.replicationresearch.org/">Replication Research</a></nav>
 </div></header>
 <main class="wrap" id="top">
 <p class="crumbs"><a href="https://www.replicationresearch.org/">Replication Research</a> / ReproHack Münster 2026 / Reproducibility checks</p>
 <div class="article-header">
   <p class="section-label">Reproducibility checks (AI-assisted)</p>
-  <h1>ReproAI at the ReproHack Münster 2026: Reproducibility Checks of Ten Published Papers</h1>
+  <h1>ReproHack Münster: Reproducibility Checks of Ten Published Papers</h1>
   <div class="authors"><span><b>ReproAI</b><small>AI-assisted audit engine (REPRO_STANDARDS v1)</small></span>
   <span><b>ReproHack participants</b><small>Teams in six disciplinary groups</small></span></div>
 </div>
@@ -205,6 +207,7 @@ footer {{ background:var(--dark); color:#c6d2dd; margin-top:3rem; padding:2rem 0
     <button data-font="sans" class="on">Sans</button><button data-font="serif">Serif</button> &middot;
     <button data-width="normal" class="on">Normal width</button><button data-width="wide">Wide</button> &middot;
     <button data-theme="light" class="on">Light</button><button data-theme="dark">Dark</button></div>
+  <div class="notice" role="note"><b>AI-generated checks.</b> The reports on this page are AI-generated checks of numerical reproducibility. They form the basis of the ReproHack event.</div>
   <div class="abstract" id="abstract"><h2>Abstract</h2><p>{ABSTRACT}</p>
   <p class="keywords"><b>Keywords:</b> computational reproducibility, ReproHack, AI-assisted auditing, robustness checks</p></div>
   <div class="lay"><h2>Lay Summary</h2><p>{LAY}</p></div>
