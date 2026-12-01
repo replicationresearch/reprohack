@@ -1,0 +1,232 @@
+{
+ "title": "ReproAI ReproHack 2026 — Reproducibility Checks Overview",
+ "audit_date": "2026-11-25 (independent re-verification pass 2026-12-01)",
+ "notes": "One row per target paper. Counts are the P0 to P3 findings in each report after the independent re-verification pass. Reports are linked from the Report column and also available as Markdown in the repository.",
+ "rows": [
+  {
+   "group": "AI",
+   "members": "Josefina Weinerova, Anastasia Lado, Isabel Abedrapo Rosen",
+   "target": "All",
+   "data": "",
+   "repro_report": "",
+   "report_path": "",
+   "summary": "",
+   "short_title": "All"
+  },
+  {
+   "group": "Computational Modelling",
+   "members": "Paul Banse, Katherine Kelly",
+   "target": "https://doi.org/10.1073/pnas.1818210116",
+   "data": "PNAS paper + bioRxiv supplementary (Dataset S1A/S1B/S2)",
+   "repro_report": "REPRO_CHECK_Miranda_2019_CancerStemness.md",
+   "report_path": "C:\\Users\\lroesele.IVV5NET\\Claude_Code\\ReproAI\\ReproHack\\Computational Modelling\\exec_check\\REPRO_CHECK_Miranda_2019_CancerStemness.md",
+   "summary": "STATIC data-artifact audit (no source-data recompute). Shipped Dataset S1A/S1B/S2 are internally consistent and headline counts match (109-gene curated stemness signature; 201 cancer-testis antigens; 8 alternative stemness sets). No headline statistic could be recomputed, because each needs TCGA/CCLE/GEO source data. Key finding (P2): three Ben-Porath proliferation genes survive the 'proliferation-free' curation because of outdated gene symbols. Re-verification corrected the first-pass CCL26 finding.",
+   "short_title": "Cancer stemness, intratumoral heterogeneity, and immune response across cancers",
+   "paper": {
+    "doi": "10.1073/pnas.1818210116",
+    "title": "Cancer stemness, intratumoral heterogeneity, and immune response across cancers",
+    "authors": [
+     "Alex Miranda",
+     "Phineas T. Hamilton",
+     "Allen W. Zhang",
+     "Swetansu Pattnaik",
+     "Etienne Becht",
+     "Artur Mezheyeuski",
+     "Jarle Bruun",
+     "Patrick Micke",
+     "Aurélien de Reynies",
+     "Brad H. Nelson"
+    ],
+    "abstract": "Significance The exclusion of immune cells from the tumor microenvironment has been associated with poor prognosis in the majority of cancers. We report that when considering 21 solid cancer types, immune cell exclusion is widely associated with the presence of a stem cell-like phenotype in tumors (“stemness”). Stemness positively correlates with higher intratumoral heterogeneity, possibly by protecting antigenic clones from elimination by the immune system. The activation of a stemness program appears to limit antitumor immune responses via tumor cell-intrinsic silencing of endogenous retrovirus expression, repression of type I interferon signaling, and up-regulation of immunosuppressive checkpoints. Our work suggests that targeting the stemness phenotype in cancer will promote T cell infiltration and render tumors more responsive to immune control."
+   }
+  },
+  {
+   "group": "Organizational Behavior",
+   "members": "Kira Schweickhardt, Joyce Elena Schleu",
+   "target": "https://doi.org/10.1016/j.jvb.2019.01.002",
+   "data": "https://osf.io/be5ja/overview",
+   "repro_report": "REPRO_CHECK_Glosenberg_2019_PersonVocation.md",
+   "report_path": "C:\\Users\\lroesele.IVV5NET\\Claude_Code\\ReproAI\\ReproHack\\Social Sciences\\Glosenberg 2019 Person-vocation fit\\exec_check\\report\\REPRO_CHECK_Glosenberg_2019_PersonVocation.md",
+   "summary": "DATA-ONLY deposit (OSF be5ja), static reimplementation. Sample and participant descriptives reproduce (81,445 / 74 countries), octant Correspondence Indices reproduce (r=0.998) and so does the H1 octant regression. P0: the RIASEC CI column of Appendix A (the DV of the only supported hypothesis, H1b) cannot be regenerated from the data (9/74 within 0.02); the printed values look like correct CIs attached to the wrong countries, and H1b disappears with the recomputed CIs. H2 not verifiable (needs O*NET).",
+   "short_title": "Person-vocation fit across the world of work",
+   "paper": {
+    "doi": "10.1016/j.jvb.2019.01.002",
+    "title": "Person-vocation fit across the world of work: Evaluating the generalizability of the circular model of vocational interests and social cognitive career theory across 74 countries",
+    "authors": [
+     "Alexander Glosenberg",
+     "Terence J.G. Tracey",
+     "Tara S. Behrend",
+     "David L. Blustein",
+     "Lori L. Foster"
+    ],
+    "abstract": "The fit of a person with a vocation, or person-vocation (P-V) fit, is important for workers and is a central concept in vocational psychology. Multiple theories in vocational psychology undergird an understanding of P-V fit, including the circular model of vocational interests and social cognitive career theory (SCCT). However, it is unclear whether predictions based upon these theories are generalizable across a range of societies. To help overcome this limitation, we conduct what is to our knowledge the broadest international study of vocational interests to date. Based upon Hofstede's (2003) cross-cultural theory and Inglehart and Baker's (2000) modernization theory, we hypothesize that both the circular model and a key proposition based on SCCT, namely a positive relationship between educational attainment and P-V fit, will be less appreciable in societies low on cultural individualism and economic development. Using 81,445 responses from 74 countries to an online vocational inventory, we found partial support for these hypotheses. Our findings underscore the need for additional research to understand the relevance of the circular model and SCCT to societies that differ culturally and economically from settings like the United States where those theories have been predominately developed and tested. Our findings also warrant caution for practitioners in employing recommendations and interventions based upon these theories in such societies without thoroughly validating their use."
+   }
+  },
+  {
+   "group": "Organizational Behavior",
+   "members": "Kira Schweickhardt, Joyce Elena Schleu",
+   "target": "https://doi.org/10.1177/09567976241266778",
+   "data": "https://osf.io/w8e35/?view_only=e7257f621e7c4b50b4032efd667d0db1",
+   "repro_report": "REPRO_CHECK_Wald_2024_ClimbingLadder.md",
+   "report_path": "C:\\Users\\lroesele.IVV5NET\\Claude_Code\\ReproAI\\ReproHack\\Social Sciences\\Wald 2024 Gender differences climbing ladder\\exec_check\\report\\REPRO_CHECK_Wald_2024_ClimbingLadder.md",
+   "summary": "FULL deposit (raw+cleaned data, R code, rendered output, prereg). Live re-run of author R plus independent Python recompute: all primary results reproduce (Study 1 cloglog Female x Experience, Tables 2/3/A1/A2, Study 2 ANOVA, contrasts, logistic, mediation); robustness claims re-run live in R support the paper. P2: neither R markdown file knits as shipped (non-CRAN bwrappers plus missing packages); public Study 2 data contain full IP addresses and GPS coordinates for all 413 participants. P3: small text-versus-data mismatches, unseeded mediation bootstrap.",
+   "short_title": "Gender differences in climbing up the ladder",
+   "paper": {
+    "doi": "10.1177/09567976241266778",
+    "title": "Gender Differences in Climbing up the Ladder: Why Experience Closes the Ambition Gender Gap",
+    "authors": [
+     "Kristina A. Wald",
+     "Mabel Abraham",
+     "Brian Pike",
+     "Adam D. Galinsky"
+    ],
+    "abstract": "Women are unequally represented in the highest positions in society. Beyond discrimination and bias, women are missing from the top because they are less likely to pursue high-ranking opportunities. We propose that experience is a critical moderator of gender differences in pursuing leadership opportunities, with low-experience women being particularly unlikely to seek higher level positions. We used field analyses of 96 years of U.S. senator and governor elections to examine male and female politicians’ propensity to run for higher political offices. As predicted, among those with little political experience, women were less likely than men to run for higher office, but experience closed this gender gap. A preregistered experiment among U.S.-based adults replicated the field findings and revealed that it was the increased self-confidence of experienced women that reduced the gender gap. The findings suggest experience, and the self-confidence that comes with it, is one lever for closing the gender gap in seeking to climb professional hierarchies."
+   }
+  },
+  {
+   "group": "Psychology (cognitive)",
+   "members": "Joshua Schlichting, Jia Hua Hsieh",
+   "target": "https://doi.org/10.1037/pmu0000283",
+   "data": "ResearchBox #293 + Figshare (https://doi.org/10.25440/smu.21252285)",
+   "repro_report": "REPRO_CHECK_Majeed_2021_BedtimeMusic_Sleep.md",
+   "report_path": "C:\\Users\\lroesele.IVV5NET\\Claude_Code\\ReproAI\\ReproHack\\Psychology (cognitive)\\Majeed 2021 Bedtime music sleep\\exec_check\\report\\REPRO_CHECK_Majeed_2021_BedtimeMusic_Sleep.md",
+   "summary": "FULL deposit (cleaned data, R code, prereg on ResearchBox #293 / Figshare). Live re-run of author R plus independent R and Python recompute from the shipped cleaned data: every table reproduces (Tables 1, 3, 4, S1, 5, Hommel correction, sensitivity analyses). P2: printed CI for sad-music sleep quality in the preprint text has a dropped minus sign (upper bound .04 instead of -.04). P3: script not runnable headless, version drift (Bayes factors differ slightly), hard-coded p-values in the Hommel call (full set of 10 tests gives max adjusted p .0132, not <=.012).",
+   "short_title": "Does bedtime music listening improve sleep quality and next-morning well-being?",
+   "paper": {
+    "doi": "10.1037/pmu0000283",
+    "title": "Does bedtime music listening improve subjective sleep quality and next-morning well-being in young adults? A randomized cross-over trial.",
+    "authors": [
+     "Nadyanna M. Majeed",
+     "Verity Y. Q. Lua",
+     "Jun Sen Chong",
+     "Zoey Lew",
+     "Andree Hartanto"
+    ],
+    "abstract": "Previous research has found that young adults exhibit patterns of poor sleep, and that poor sleep is associated with a host of negative psychological consequences. One potential intervention to improve sleep quality is listening to music at bedtime. While there exist previous works investigating the efficacy of listening to music as a form of sleep aid, these works have been hindered by statistically weak designs, a lack of systematic investigation of critical characteristics of music which may affect its efficacy, and limited generalizability. In light of the limitations in the existing literature, a 15-day randomized cross-over trial was carried out with 62 young adults. Participants completed five nights of bedtime listening to each condition (happy music vs. sad music vs. pink noise, which acted as an active control condition) over three weeks. Upon awakening each morning, participants rated their subjective sleep quality, current stress, positive and negative affective states, and current life satisfaction. Frequentist and Bayesian multilevel modeling revealed that happy and sad music was both beneficial for subjective sleep quality and next-morning well-being, compared to the pink noise condition; potential nuances are discussed. The current study bears potential practical applications for healthcare professionals and lay individuals."
+   }
+  },
+  {
+   "group": "Psychology (cognitive)",
+   "members": "Joshua Schlichting, Jia Hua Hsieh",
+   "target": "https://doi.org/10.1038/s41598-024-60218-z",
+   "data": "https://osf.io/8u6bm/ (doi 10.17605/OSF.IO/8U6BM)",
+   "repro_report": "REPRO_CHECK_Kiss_Linnell_2024_BackgroundMusic_SustainedAttention.md",
+   "report_path": "C:\\Users\\lroesele.IVV5NET\\Claude_Code\\ReproAI\\ReproHack\\Psychology (cognitive)\\Kiss Linnell 2024 Background music sustained attention\\exec_check\\report\\REPRO_CHECK_Kiss_Linnell_2024_BackgroundMusic_SustainedAttention.md",
+   "summary": "REIMPLEMENTATION (raw data only on OSF 8u6bm; no analysis code posted). All directional conclusions reproduce. Thought-probe 'linear mixed model' coefficients are log-odds from a logistic model (reported df 6358 = N-2 follows the SPSS convention); this is a labelling issue, not an overstated effect (first-pass P1 retracted). P2 (7): LMM df/SE not reproducible, RT-exclusion count 1084 vs 345, swapped false-alarm SDs, a copy-pasted arousal->RT indirect effect, Exp 1 mediation cells that fail, and mediation CIs that ignore participant clustering (participant-level bootstrap CI includes 0).",
+   "short_title": "The role of mood and arousal in the effect of background music on attentional state and performance during a sustained attention task",
+   "paper": {
+    "doi": "10.1038/s41598-024-60218-z",
+    "title": "The role of mood and arousal in the effect of background music on attentional state and performance during a sustained attention task",
+    "authors": [
+     "Luca Kiss",
+     "Karina J. Linnell"
+    ],
+    "abstract": "Abstract Across two online experiments, this study explored the effect of preferred background music on attentional state and performance, as well as on mood and arousal, during a vigilance task. It extended recent laboratory findings—showing an increase in task-focus and decrease in mind-wandering states with music—to environments with more distractions around participants. Participants—people who normally listen to background music during attention-demanding tasks—completed the vigilance task in their homes both with and without their chosen music and reported their attentional state, subjective arousal, and mood valence throughout the task. Experiment 1 compared music to relative silence and Experiment 2 compared music against the backdrop of continuous noise to continuous noise alone. In both experiments, music decreased mind-wandering and increased task-focus. Unlike in previous laboratory studies, in both experiments music also led to faster reaction times while increasing low-arousal external-distraction states. Importantly, mood and arousal increased with music and were shown to mediate its effects on reaction time and for the first time attentional state, both separately and together. Serial mediation effects were mostly confined to models where mood was entered first and arousal second and were consistent with the mood-arousal account of the impact of background music listening."
+   }
+  },
+  {
+   "group": "Psychology (neuroscience)",
+   "members": "Nikki van Sante, Karis Colyer-Patel",
+   "target": "https://doi.org/10.1111/add.14997",
+   "data": "https://osf.io/46sn8/files/osfstorage",
+   "repro_report": "REPRO_CHECK_Pennington_2020_WherestheWine.md",
+   "report_path": "C:\\Users\\lroesele.IVV5NET\\Claude_Code\\ReproAI\\ReproHack\\Psychology (neuroscience)\\Pennington 2020 Where's the wine\\exec_check\\report\\REPRO_CHECK_Pennington_2020_WherestheWine.md",
+   "summary": "STATIC reimplementation plus raw .mat trace (99 participants) in Python/R; no author code shipped. All primary results reproduce, including Table 1 reliability (first-pass mismatch was an auditor decoding bug and is retracted). P2 (5): DMQ Coping/Conformity labels swapped in Tables 3 and 4, Table 3 Delta R2 header wrong, harmful-use criterion (75.8% for >8, 81.8% for >=8), understated exploratory variance, Table 1 alpha based on undisclosed error-free subsamples. P3 (9): precision, rounding and documentation items.",
+   "short_title": "Where's the wine? Attentional bias to alcohol in heavy social drinkers",
+   "paper": {
+    "doi": "10.1111/add.14997",
+    "title": "Where's the wine? Heavy social drinkers show attentional bias towards alcohol in a visual conjunction search task",
+    "authors": [
+     "Charlotte R. Pennington",
+     "Daniel J. Shaw",
+     "Jennifer Adams",
+     "Phoebe Kavanagh",
+     "Holly Reed",
+     "Madeleine Robinson",
+     "Emily Shave",
+     "Hollie White"
+    ],
+    "abstract": "Abstract Background and Aims Research indicates that high consumers of alcohol exhibit attentional bias (AB) towards alcohol‐related cues, suggestive of a cognitive mechanism that might drive substance seeking. Many tasks that measure AB (e.g. visual probe, addiction Stroop), however, are limited by their reliance on non‐appetitive control cues, the serial presentation of stimuli and their poor internal reliability. The current study employed a visual conjunction search (VCS) task capable of presenting multiple alcoholic and non‐alcoholic appetitive cues simultaneously to assess whether social drinkers attend selectively to alcoholic stimuli. To assess the construct validity of this task, we examined whether alcohol consumption and related problems, subjective craving and drinking motives predict alcohol‐specific AB. Design and setting A VCS task was performed in a laboratory setting, which required participants to detect the presence of appetitive alcoholic (wine, beer) and non‐alcoholic (cola, lemonade) targets within arrays of matching and non‐matching distractors. Participants Data from 99 participants were assessed [mean age = 20.77, standard deviation (SD) = 2.98; 64 (65%) females], with 81.8% meeting the threshold for harmful alcohol consumption (mean AUDIT = 12.89, SD = 5.79). Measurements Self‐reports of alcohol consumption and related problems [Alcohol Use Disorders Identification Test (AUDIT)], subjective craving (Alcohol Craving Questionnaire Short Form) and drinking motives (Drinking Motives Questionnaire Short Form) were obtained, and the VCS task measured response times for the correct detection of alcoholic and non‐alcoholic targets. Findings Participants were significantly quicker to detect alcoholic relative to non‐alcoholic appetitive targets ( P < 0.001, d z = 0.41), which was predicted positively by AUDIT scores ( P = 0.013, R 2 = 0.06%). The VCS task achieved excellent reliability ( α > 0.79), superior to other paradigms. Conclusions The visual conjunction search task appears to be a highly reliable method for assessing alcohol‐related attentional bias, and shows that heavy social drinkers prioritize alcoholic cues in their immediate environment."
+   }
+  },
+  {
+   "group": "Psychology (neuroscience)",
+   "members": "Nikki van Sante, Karis Colyer-Patel",
+   "target": "https://doi.org/10.1111/add.70003",
+   "data": "https://osf.io/rxu78/overview",
+   "repro_report": "REPRO_CHECK_Motka_2025_GoNoGo_Smoking.md",
+   "report_path": "C:\\Users\\lroesele.IVV5NET\\Claude_Code\\ReproAI\\ReproHack\\Psychology (neuroscience)\\Motka 2025 GoNoGo smoking\\exec_check\\report\\REPRO_CHECK_Motka_2025_GoNoGo_Smoking.md",
+   "summary": "FULL deposit (OSF rxu78). Live R re-run plus independent Python recompute: raw-to-merged chain and Tables 1-5 reproduce. P2: the headline General-CE 95% CI has a dropped minus sign (printed -6.39 to 1.66 next to p<0.001; correct -6.39 to -1.66). P3: bootstrap CI and p depend on the random seed, smoking-specific split-half reliability not reproduced (r=.39 vs claimed >=.609, method unknown), one SD cell differs (6.36 vs 6.39), a Matrix-version shim is needed for rlmer.",
+   "short_title": "Response inhibition in the Go/No-Go task in individuals who smoke",
+   "paper": {
+    "doi": "10.1111/add.70003",
+    "title": "Deficits in general and smoking‐specific response inhibition in the Go/No‐Go task in individuals who smoke: A cross‐sectional analysis",
+    "authors": [
+     "Franziska Motka",
+     "Simone Kühn",
+     "Charlotte E. Wittekind"
+    ],
+    "abstract": "Abstract Background and aims Previous studies on response inhibition deficits in smoking have often been conducted in small, young, age‐homogeneous samples, without controlling for covariates or testing moderating effects. The primary research question compared response inhibition between a large, age‐diverse smoking sample and non‐smoking controls, and examined whether deficits were exacerbated toward smoking‐related stimuli. By accounting for key covariates and moderators, this study aimed to extend understanding of individual differences in response inhibition deficits in smoking. Design and setting Cross‐sectional study conducted at a university laboratory in Munich, Germany. Participants The large ( n = 122, 57% female), age‐diverse ( M age = 41.4, range: 21–70 years) smoking group comprised individuals with moderate to severe tobacco dependence participating in a smoking reduction intervention study. Controls comprised n = 69 healthy individuals with no smoking history. Measurements Primary outcomes were commission error (CE) rates and mean reaction times in Go trials (Go‐RT) in general and smoking‐specific Go/No‐Go tasks (GNGTs). Covariates included age, sex and IQ. Smoking‐related variables were cigarettes per day (CPD), tobacco dependence severity and craving. Findings General GNGT: The smoking group exhibited significantly higher CE rates ( P ‐value < 0.001, medium effect, BF 10 = 9.06) than the control group. Higher craving was associated with faster Go‐RTs ( β = −1.487, P ‐value = 0.041). Smoking‐specific GNGT: CE rates were significantly higher in the smoking group only when controlling for covariates ( β = 1.272, P ‐value = 0.040). Higher craving was associated with higher CE rates during smoking‐related trials ( β = 0.108, P ‐value = 0.010). The smoking group showed significantly faster Go‐RTs in response to smoking‐related compared with neutral stimuli, relative to the control group ( β = −3.326, P ‐value = 0.027). Preliminary evidence indicated that greater deficits were associated with higher scores in smoking‐related variables, but only in older individuals. Conclusions Individuals who smoke appear to exhibit response inhibition deficits, although these are not uniform and seem to be exacerbated during higher reported craving or in response to smoking‐related stimuli. Age may moderate the relationship between deficits and smoking‐related variables."
+   }
+  },
+  {
+   "group": "Social Sciences",
+   "members": "Sara Gorgzadeh, Lea Ostendorf, Hannah Sophia Röhricht",
+   "target": "https://sociologicalscience.com/articles-v11-36-989/",
+   "data": "Zenodo record 13850549 (concept DOI 10.5281/zenodo.13850548)",
+   "repro_report": "REPRO_CHECK_Schenk_2024_SocialStatus_AI.md",
+   "report_path": "C:\\Users\\lroesele.IVV5NET\\Claude_Code\\ReproAI\\ReproHack\\Social Sciences\\exec_check\\report\\REPRO_CHECK_Schenk_2024_SocialStatus_AI.md",
+   "summary": "FULL reproduction package (Zenodo). Live run regenerates both result CSVs identically (at the files' two-decimal precision); Table 3 values and stars match; pooled AICs and ICCs reproduce. P2 (3): prose typo, Table 3 column label 'M6: All' is actually the M5 interaction model, and one post-hoc F (0.4674) belongs to the AI-only model, not M1 (M1 gives 0.0474). P3 (6): label imprecision, per-vignette imputation of respondent-level income and education, R version drift, archived dependency carEx, figure rendering.",
+   "short_title": "Social status and the moral acceptance of artificial intelligence",
+   "paper": {
+    "doi": "10.15195/v11.a36",
+    "title": "Social Status and the Moral Acceptance of Artificial Intelligence",
+    "authors": [
+     "Patrick Schenk",
+     "Vanessa Müller",
+     "Luca Keiser"
+    ],
+    "abstract": "The morality of artificial intelligence (AI) has become a contentious topic in academic and public debates. We argue that AI's moral acceptance depends not only on its ability to accomplish a task in line with moral norms but also on the social status attributed to AI. Agent type (AI vs. computer program vs. human), gender, and organizational membership impact moral permissibility. In a factorial survey experiment, 578 participants rated the moral acceptability of agents performing a task (e.g., cancer diagnostics). We find that using AI is judged less morally acceptable than employing human agents. AI used in high-status organizations is judged more morally acceptable than in low-status organizations. No differences were found between computer programs and AI. Neither anthropomorphic nor gender framing had an effect. Thus, human agents in high-status organizations receive a moral surplus purely based on their structural position in a cultural status hierarchy regardless of their actual performance."
+   }
+  },
+  {
+   "group": "Social Sciences",
+   "members": "Sara Gorgzadeh, Lea Ostendorf, Hannah Sophia Röhricht",
+   "target": "https://sociologicalscience.com/articles-v13-38-997/",
+   "data": "GitHub INVEST-flagship/Kwon-Erola-2026 (code + macro data) + ISSP 2009 (ZA5400) via GESIS (registration-gated)",
+   "repro_report": "REPRO_CHECK_Kwon_Erola_2026_Meritocracy.md",
+   "report_path": "C:\\Users\\lroesele.IVV5NET\\Claude_Code\\ReproAI\\ReproHack\\Social Sciences\\Kwon Erola 2026 Access higher education meritocracy\\exec_check\\report\\REPRO_CHECK_Kwon_Erola_2026_Meritocracy.md",
+   "summary": "STATIC plus partial reimplementation (macro data and code logic). Individual-level ISSP 2009 data are registration-gated at GESIS, so the headline models could not be re-estimated; this is recorded as a scope limitation, not a defect. Country selection (32 countries / 8 excluded), Appendix A1 ranges and AIC patterns verify. P2: Table 1 significance stars understate significance in 7 cells versus Appendix A2. P3: Stata merge references the wrong filename, Figure 1 caption model label.",
+   "short_title": "Access to higher education and support for meritocracy",
+   "paper": {
+    "doi": "10.15195/v13.a38",
+    "title": "Access to Higher Education and Support for Meritocracy: Effort, Skill, and Education as Components of Merit",
+    "authors": [
+     "Hye Kwon",
+     "Jani Erola"
+    ],
+    "abstract": "Prior research has emphasized perceptions of effort-based meritocracy (i.e., the descriptive belief that hard work leads to success), noting a rising trend in meritocratic beliefs across countries. The current study proposes focusing on three components of merit - effort, skill, and education - and on a less-examined form of meritocratic beliefs: support for meritocracy (i.e., the prescriptive belief that society should distribute rewards based on merit). Analyzing the 2009 International Social Survey Programme data, this study demonstrates the role of higher education in shaping heterogeneity in support for meritocracy. College-educated individuals seem to reject effort-based meritocracy while strongly supporting skill- and education-based meritocracy. In addition, the gap between the college-educated and the non-college-educated in supporting education-based meritocracy is larger in countries with broader access to higher education. These findings suggest that people may refer to different dimensions of meritocracy when supporting or disapproving 'meritocracy,' calling for refined policy interventions to reduce social inequalities."
+   }
+  },
+  {
+   "group": "Social Sciences",
+   "members": "Sara Gorgzadeh, Lea Ostendorf, Hannah Sophia Röhricht",
+   "target": "https://academic.oup.com/jeea/article/22/5/2225/7517073",
+   "data": "None publicly available (figshare 23552013 embargoed to 2048-06-01; AEA RCT Registry AEARCTR-0004603 public data = No)",
+   "repro_report": "REPRO_CHECK_Ziegler_2024_Morals_MultiUnit.md",
+   "report_path": "C:\\Users\\lroesele.IVV5NET\\Claude_Code\\ReproAI\\ReproHack\\Social Sciences\\Ziegler 2024 Morals multi-unit markets\\exec_check\\report\\REPRO_CHECK_Ziegler_2024_Morals_MultiUnit.md",
+   "summary": "STATIC check (no accessible data or code; figshare 23552013 embargoed to 2048). Design arithmetic verifies; empirical statistics could not be recomputed (recorded as a scope limitation). P2: the abstract over-generalises 'complete erosion of morals' to multi-unit markets, while the body shows complete erosion only for the unrestricted FULL condition. P3: footnotes 4 and 24 (1022 vs 981) not reconciled, PRIV (80 participants) in totals but not in Table 1, arithmetic script prints 3 DIFF lines.",
+   "short_title": "Morals in multi-unit markets",
+   "paper": {
+    "doi": "10.1093/jeea/jvae001",
+    "title": "Morals in Multi-Unit Markets",
+    "authors": [
+     "Andreas G B Ziegler",
+     "Giorgia Romagnoli",
+     "Theo Offerman"
+    ],
+    "abstract": "Abstract We examine how the erosion of morals, norms, and norm compliance in markets depends on the market power of individual traders. Previously studied markets allow traders to exchange at most one unit and provide market power to individual traders by de-activating two forces: (i) the replacement logic, whereby immoral trading is justified by the belief that others would trade otherwise and (ii) market selection, by which the least moral trader determines aggregate quantities. In an experiment, we compare single-unit to (more common) multi-unit markets, which may activate these forces. Multi-unit markets, in contrast to single-unit markets, lead to a complete erosion of morals. This is associated primarily with a deterioration in norm compliance: the observed level of immoral trade is in contrast with the prevailing social norm. The replacement logic is the main mechanism driving this finding."
+   }
+  }
+ ]
+}
