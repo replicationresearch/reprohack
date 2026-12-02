@@ -12,6 +12,7 @@ os.makedirs(os.path.join(OUTDIR, "reports"), exist_ok=True)
 
 with open(DATA, encoding='utf-8') as f:
     data = json.load(f)
+data["rows"] = [r for r in data["rows"] if not r.get("hidden")]  # hidden = unlisted pending author permission
 rows = data["rows"]
 
 def esc(s): return html.escape(str(s))
@@ -92,17 +93,17 @@ with open(os.path.join(OUTDIR, "overview_table.json"), "w", encoding="utf-8") as
 if os.path.exists(os.path.join(ROOT, "REPROHACK_OVERVIEW.md")):
     shutil.copyfile(os.path.join(ROOT, "REPROHACK_OVERVIEW.md"), os.path.join(OUTDIR, "REPROHACK_OVERVIEW.md"))
 
-ABSTRACT = ("The ReproHack Münster 2026 asked teams of researchers to check the computational reproducibility of ten recently "
+ABSTRACT = ("The ReproHack Münster 2026 asked teams of researchers to check the computational reproducibility of nine recently "
             "published papers across psychology, the social sciences, organizational behavior and computational biology. "
             "Each paper was audited with ReproAI, an AI-assisted workflow that inventories the paper&rsquo;s claims, obtains the "
             "authors&rsquo; data and code, re-runs the shipped analysis where possible, independently recomputes the results in a second "
             "language, and grades every discrepancy on a four-level severity scale (P0&ndash;P3). "
-            "Where the materials allowed it, the headline results of nine of the ten papers reproduced. In one paper the "
+            "Where the materials allowed it, the headline results of eight of the nine papers reproduced. In one paper the "
             "numbers behind a key hypothesis (H1b) could not be regenerated from the deposited data, and for two papers the data are "
             "not accessible, so only a static check was possible. The checks also found reporting errors (for example dropped minus signs "
             "and swapped labels), code that does not run as shipped, and claims that cannot be verified from the deposited data. "
             "Every finding was independently re-verified in a second pass, which retracted or downgraded several first-pass findings.")
-LAY = ("Ten published studies were re-analysed from the authors&rsquo; own data and code to see whether the numbers in the papers "
+LAY = ("Nine published studies were re-analysed from the authors&rsquo; own data and code to see whether the numbers in the papers "
        "can be reproduced. Mostly they can. Where they cannot, the reasons are usually small errors in reporting (a wrong sign, a "
        "swapped label), software that no longer runs, or data that are not public. Every finding below was first produced by an "
        "AI-assisted audit and then independently re-verified in a second pass.")
@@ -116,7 +117,7 @@ doc = f"""<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ReproHack Münster: Reproducibility Checks</title>
-<meta name="description" content="AI-assisted reproducibility checks of ten published papers, ReproHack Münster 2026.">
+<meta name="description" content="AI-assisted reproducibility checks of nine published papers, ReproHack Münster 2026.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23009dd0'/%3E%3Cpath d='M15 34 L27 46 L49 20' fill='none' stroke='%23fff' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:wght@400;600;700&display=swap" rel="stylesheet">
@@ -197,7 +198,7 @@ footer {{ background:var(--dark); color:#c6d2dd; margin-top:3rem; padding:2rem 0
 <p class="crumbs"><a href="https://www.replicationresearch.org/">Replication Research</a> / ReproHack Münster 2026 / Reproducibility checks</p>
 <div class="article-header">
   <p class="section-label">Reproducibility checks (AI-assisted)</p>
-  <h1>ReproHack Münster: Reproducibility Checks of Ten Published Papers</h1>
+  <h1>ReproHack Münster: Reproducibility Checks of Nine Published Papers</h1>
   <div class="authors"><span><b>ReproAI</b><small>AI-assisted audit engine (REPRO_STANDARDS v1)</small></span>
   <span><b>ReproHack participants</b><small>Teams in six disciplinary groups</small></span></div>
 </div>
