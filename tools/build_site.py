@@ -147,7 +147,7 @@ header.site nav a {{ color:#c6d2dd; text-decoration:none; font-size:.95rem; }} h
 .article-header h1 {{ font-size:clamp(1.7rem,3.6vw,2.3rem); margin:.3rem 0 .6rem; }}
 .authors {{ display:flex; flex-wrap:wrap; gap:.4rem 1.6rem; margin:.8rem 0 0; }}
 .authors span b {{ display:block; font-size:.92rem; }} .authors span small {{ color:var(--muted); font-size:.78rem; }}
-.layout {{ display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:2.5rem; align-items:start; }}
+.layout {{ display:grid; grid-template-columns:minmax(0,1fr) 300px; gap:2.5rem; align-items:stretch; }}
 .reader {{ display:flex; gap:.5rem; flex-wrap:wrap; font-size:.8rem; margin:0 0 1rem; align-items:center; color:var(--muted); }}
 .reader button {{ font:inherit; padding:.2rem .6rem; border:1px solid var(--rule); background:var(--bg-alt); color:var(--ink); border-radius:6px; cursor:pointer; }}
 .reader button.on {{ background:var(--accent); color:#fff; border-color:var(--accent); }}
@@ -158,7 +158,8 @@ header.site nav a {{ color:#c6d2dd; text-decoration:none; font-size:.95rem; }} h
 aside .box {{ margin-bottom:1.5rem; }}
 aside h4 {{ font-family:var(--sans); text-transform:uppercase; letter-spacing:.08em; font-size:.74rem; color:var(--muted); margin:0 0 .35rem; }}
 aside dl {{ margin:0; font-size:.92rem; }} aside dt {{ text-transform:uppercase; font-size:.7rem; letter-spacing:.07em; color:var(--muted); margin-top:.7rem; font-weight:600; }} aside dd {{ margin:0; }}
-.sticky {{ position:sticky; top:84px; max-height:calc(100vh - 100px); overflow-y:auto; }}
+.toc-float {{ position:sticky; top:84px; max-height:calc(100vh - 104px); overflow-y:auto; }}
+.content {{ min-width:0; }}
 .toc ul {{ list-style:none; padding:0; margin:0; font-size:.86rem; line-height:1.35; }}
 .toc li {{ margin:.25rem 0; }} .toc-group {{ font-weight:700; text-transform:uppercase; font-size:.7rem; letter-spacing:.06em; color:var(--accent-deep); margin-top:.9rem !important; }}
 .toc-item a {{ text-decoration:none; color:var(--ink-soft); display:block; padding-left:.6rem; border-left:2px solid var(--rule); }} .toc-item a:hover {{ color:var(--accent-dark); border-color:var(--accent); }}
@@ -186,7 +187,7 @@ footer {{ background:var(--dark); color:#c6d2dd; margin-top:3rem; padding:2rem 0
 .modal {{ position:fixed; inset:0; z-index:100; display:none; align-items:center; justify-content:center; background:rgba(16,25,35,.55); padding:20px; }} .modal.show {{ display:flex; }}
 .modal-box {{ position:relative; background:var(--bg); border-radius:var(--radius); max-width:720px; max-height:84vh; overflow:auto; padding:1.8rem 2rem; box-shadow:var(--shadow); }}
 .modal-close {{ position:absolute; top:10px; right:12px; border:1px solid var(--rule); background:var(--bg-alt); color:var(--ink); border-radius:50%; width:32px; height:32px; cursor:pointer; }}
-@media (max-width:900px) {{ .layout {{ grid-template-columns:1fr; }} .sticky {{ position:static; max-height:none; }} aside {{ order:-1; }} }}
+@media (max-width:900px) {{ .layout {{ grid-template-columns:1fr; }} .toc-float {{ position:static; max-height:none; }} aside {{ order:-1; }} }}
 </style>
 </head>
 <body>
@@ -222,7 +223,7 @@ footer {{ background:var(--dark); color:#c6d2dd; margin-top:3rem; padding:2rem 0
     {SECTIONS}
   </div>
 </div>
-<aside><div class="sticky">
+<aside><div>
   <a class="btn" href="https://github.com/replicationresearch/reprohack/tree/main/reports">Download reports (Markdown)</a>
   <a class="btn alt" href="overview_table.json">Overview table (JSON)</a>
   <div class="box"><h4>Details</h4><dl>
@@ -231,8 +232,7 @@ footer {{ background:var(--dark); color:#c6d2dd; margin-top:3rem; padding:2rem 0
     <dt>Verification</dt><dd>Second-pass review, 2026-12-01</dd></dl></div>
   <div class="box"><h4>Findings across all reports</h4>
     <div class="sevgrid">{SEVBOX}</div></div>
-  <div class="box toc"><h4>Contents</h4>{toc_html}</div>
-</div></aside>
+  </div><div class="box toc toc-float"><h4>Contents</h4>{toc_html}</div></aside>
 </div></main>
 <footer><div class="wrap">Part of the <a href="https://github.com/replicationresearch/reprohack">replicationresearch/reprohack</a> repository, with materials from the ReproHack Münster event and the R2 Special Issue on AI-led robustness checks. Layout inspired by <a href="https://www.replicationresearch.org/">Replication Research</a>.</div></footer>
 <div id="paperModal" class="modal" role="dialog" aria-modal="true"><div class="modal-box"><button class="modal-close" onclick="closePaper()" aria-label="Close">&times;</button>
