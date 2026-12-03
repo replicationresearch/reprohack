@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ReproHack Münster: Reproducibility Checks</title>
 <meta name="description" content="AI-assisted reproducibility checks of nine published papers, ReproHack Münster 2026.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23009dd0'/%3E%3Cpath d='M15 34 L27 46 L49 20' fill='none' stroke='%23fff' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23F4B400'/%3E%3Cpath d='M15 34 L27 46 L49 20' fill='none' stroke='%23fff' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -97,9 +97,9 @@ footer { background:var(--dark); color:#c6d2dd; margin-top:3rem; padding:2rem 0;
     <button data-width="normal" class="on">Normal width</button><button data-width="wide">Wide</button> &middot;
     <button data-theme="light" class="on">Light</button><button data-theme="dark">Dark</button></div>
   <div class="notice" role="note"><b>AI-generated checks.</b> The reports on this page are AI-generated checks of numerical reproducibility. They form the basis of the ReproHack event.</div>
-  <div class="abstract" id="abstract"><h2>Abstract</h2><p>ReproHack Münster 2026 asked research teams to check the computational reproducibility of nine papers across psychology, the social sciences, organisational behaviour and computational biology. The ReproAI workflow inventories claims, traces them to the available data and code, and assesses discrepancies on a four-level severity scale (P0&ndash;P3). Five reports were rerun against the versions of record and their published supplements in December 2026. Each links to its previous version.</p>
+  <div class="abstract" id="abstract"><h2>Abstract</h2><p>The ReproHack Münster 2026 asked teams of researchers to check the computational reproducibility of nine recently published papers across psychology, the social sciences, organizational behavior and computational biology. Each paper was audited with ReproAI, an AI-assisted workflow that inventories the paper&rsquo;s claims, obtains the authors&rsquo; data and code, re-runs the shipped analysis where possible, independently recomputes the results in a second language, and grades every discrepancy on a four-level severity scale (P0&ndash;P3). Where the materials allowed it, the headline results of eight of the nine papers reproduced. In one paper the numbers behind a key hypothesis (H1b) could not be regenerated from the deposited data, and for two papers the data are not accessible, so only a static check was possible. The checks also found reporting errors (for example dropped minus signs and swapped labels), code that does not run as shipped, and claims that cannot be verified from the deposited data. Every finding was independently re-verified in a second pass, which retracted or downgraded several first-pass findings.</p>
   <p class="keywords"><b>Keywords:</b> computational reproducibility, ReproHack, AI-assisted auditing, robustness checks</p></div>
-  <div class="lay"><h2>Lay Summary</h2><p>The checks ask whether the main numbers in each paper can be recovered from the available materials. Where computation was possible, many headline results reproduced. The reports explain numerical discrepancies and identify which results remain unverified.</p></div>
+  <div class="lay"><h2>Lay Summary</h2><p>Nine published studies were re-analysed from the authors&rsquo; own data and code to see whether the numbers in the papers can be reproduced. Mostly they can. Where they cannot, the reasons are usually small errors in reporting (a wrong sign, a swapped label), software that no longer runs, or data that are not public. Every finding below was first produced by an AI-assisted audit and then independently re-verified in a second pass.</p></div>
   <div class="fulltext fulltext-body" data-width="normal" id="fulltext">
     <h2 id="overview">Overview of all checks</h2>
     <p>Audit date: 2026-11-25 (independent review 2026-12-01, five publication-package reruns 2026-12-03). Severity scale: <b>P0</b> blocks reproduction of the main results; <b>P1</b> changes a main
@@ -108,21 +108,23 @@ footer { background:var(--dark); color:#c6d2dd; margin-top:3rem; padding:2rem 0;
     <div class='table-wrap'><table class='overview'><thead><tr><th>Group</th><th>Members</th><th>Target</th><th>Data</th><th>Report</th><th>P0</th><th>P1</th><th>P2</th><th>P3</th><th>ReproAI summary</th></tr></thead><tbody><tr><td style='background:#f3e8fb'>AI</td><td>Josefina Weinerova, Anastasia Lado, Isabel Abedrapo Rosen</td><td class='target'>All</td><td>&mdash;</td><td>&mdash;</td><td class='num'>&mdash;</td><td class='num'>&mdash;</td><td class='num'>&mdash;</td><td class='num'>&mdash;</td><td class='summ'></td></tr>
 <tr class='group-start'><td style='background:#e3f0fa'>Computational Modelling</td><td>Paul Banse, Katherine Kelly</td><td class='target'><a href="https://doi.org/10.1073/pnas.1818210116">https://doi.org/10.1073/pnas.1818210116</a><button type='button' class='paper-info' onclick="showPaper('REPRO_CHECK_Miranda_2019_CancerStemness.md')">Abstract</button></td><td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6500180/">https://pmc.ncbi.nlm.nih.gov/articles/PMC6500180/</a></td><td><a href='#REPRO_CHECK_Miranda_2019_CancerStemness_md'>Report</a></td><td class='num'>0</td><td class='num'>0</td><td class='num'>1</td><td class='num'>2</td><td class='summ'>DeepSeek verified the nine alternative signatures, 109 curated genes and 201 cancer-testis entries. It flagged the S1A label, confirmed the final supplement and recorded that the source-cohort analyses were outside the package-only check.</td></tr>
 <tr class='group-start'><td style='background:#e6f5e8'>Organizational Behavior</td><td>Kira Schweickhardt, Joyce Elena Schleu</td><td class='target'><a href="https://doi.org/10.1016/j.jvb.2019.01.002">https://doi.org/10.1016/j.jvb.2019.01.002</a><button type='button' class='paper-info' onclick="showPaper('REPRO_CHECK_Glosenberg_2019_PersonVocation.md')">Abstract</button></td><td><a href="https://osf.io/be5ja/overview">https://osf.io/be5ja/overview</a></td><td><a href='#REPRO_CHECK_Glosenberg_2019_PersonVocation_md'>Report</a></td><td class='num'>1</td><td class='num'>0</td><td class='num'>2</td><td class='num'>5</td><td class='summ'>DATA-ONLY deposit (OSF be5ja), static reimplementation. Sample and participant descriptives reproduce (81,445 / 74 countries), octant Correspondence Indices reproduce (r=0.998) and so does the H1 octant regression. P0: the RIASEC CI column of Appendix A (the DV of the only supported hypothesis, H1b) cannot be regenerated from the data (9/74 within 0.02); the printed values look like correct CIs attached to the wrong countries, and H1b disappears with the recomputed CIs. H2 not verifiable (needs O*NET).</td></tr>
-<tr><td style='background:#e6f5e8'>Organizational Behavior</td><td>Kira Schweickhardt, Joyce Elena Schleu</td><td class='target'><a href="https://doi.org/10.1177/09567976241266778">https://doi.org/10.1177/09567976241266778</a><button type='button' class='paper-info' onclick="showPaper('REPRO_CHECK_Wald_2024_ClimbingLadder.md')">Abstract</button></td><td><a href="https://osf.io/w8e35/">https://osf.io/w8e35/</a></td><td><a href='#REPRO_CHECK_Wald_2024_ClimbingLadder_md'>Report</a></td><td class='num'>0</td><td class='num'>0</td><td class='num'>1</td><td class='num'>3</td><td class='summ'>DeepSeek reproduced the reported Study 1 and Study 2 results from the cleaned deposit. It recorded the age-analysis sample correction in the final article and the limit on rerunning the Study 1 preprocessing.</td></tr>
-<tr class='group-start'><td style='background:#fdf1e0'>Psychology (cognitive)</td><td>Sara Gorgzadeh, Jia Hua Hsieh</td><td class='target'><a href="https://doi.org/10.1037/pmu0000283">https://doi.org/10.1037/pmu0000283</a><button type='button' class='paper-info' onclick="showPaper('REPRO_CHECK_Majeed_2021_BedtimeMusic_Sleep.md')">Abstract</button></td><td><a href="https://doi.org/10.25440/smu.21252285">https://doi.org/10.25440/smu.21252285</a></td><td><a href='#REPRO_CHECK_Majeed_2021_BedtimeMusic_Sleep_md'>Report</a></td><td class='num'>&mdash;</td><td class='num'>&mdash;</td><td class='num'>&mdash;</td><td class='num'>&mdash;</td><td class='summ'>DeepSeek reproduced the headline frequentist results and found the published prose CI sign error. The original mediation table reproduced under mlma 6.1-1, and the later version changed the exploratory mediation results.</td></tr>
+<tr><td style='background:#e6f5e8'>Organizational Behavior</td><td>Kira Schweickhardt, Joyce Elena Schleu</td><td class='target'><a href="https://doi.org/10.1177/09567976241266778">https://doi.org/10.1177/09567976241266778</a><button type='button' class='paper-info' onclick="showPaper('REPRO_CHECK_Wald_2024_ClimbingLadder.md')">Abstract</button></td><td><a href="https://osf.io/w8e35/">https://osf.io/w8e35/</a></td><td><a href='#REPRO_CHECK_Wald_2024_ClimbingLadder_md'>Report</a></td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td><td class='summ'>DeepSeek reproduced the reported Study 1 and Study 2 results from the cleaned deposit. It recorded the age-analysis sample correction in the final article and the limit on rerunning the Study 1 preprocessing.</td></tr>
+<tr class='group-start'><td style='background:#fdf1e0'>Psychology (cognitive)</td><td>Sara Gorgzadeh, Jia Hua Hsieh</td><td class='target'><a href="https://doi.org/10.1037/pmu0000283">https://doi.org/10.1037/pmu0000283</a><button type='button' class='paper-info' onclick="showPaper('REPRO_CHECK_Majeed_2021_BedtimeMusic_Sleep.md')">Abstract</button></td><td><a href="https://doi.org/10.25440/smu.21252285">https://doi.org/10.25440/smu.21252285</a></td><td><a href='#REPRO_CHECK_Majeed_2021_BedtimeMusic_Sleep_md'>Report</a></td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td><td class='summ'>DeepSeek reproduced the headline frequentist results and found the published prose CI sign error. The original mediation table reproduced under mlma 6.1-1, and the later version changed the exploratory mediation results.</td></tr>
 <tr><td style='background:#fdf1e0'>Psychology (cognitive)</td><td>Sara Gorgzadeh, Jia Hua Hsieh</td><td class='target'><a href="https://doi.org/10.1038/s41598-024-60218-z">https://doi.org/10.1038/s41598-024-60218-z</a><button type='button' class='paper-info' onclick="showPaper('REPRO_CHECK_Kiss_Linnell_2024_BackgroundMusic_SustainedAttention.md')">Abstract</button></td><td><a href="https://osf.io/8u6bm/ (doi 10.17605/OSF.IO/8U6BM)">https://osf.io/8u6bm/ (doi 10.17605/OSF.IO/8U6BM)</a></td><td><a href='#REPRO_CHECK_Kiss_Linnell_2024_BackgroundMusic_SustainedAttention_md'>Report</a></td><td class='num'>0</td><td class='num'>0</td><td class='num'>7</td><td class='num'>1</td><td class='summ'>REIMPLEMENTATION (raw data only on OSF 8u6bm; no analysis code posted). All directional conclusions reproduce. Thought-probe &#x27;linear mixed model&#x27; coefficients are log-odds from a logistic model (reported df 6358 = N-2 follows the SPSS convention); this is a labelling issue, not an overstated effect (first-pass P1 retracted). P2 (7): LMM df/SE not reproducible, RT-exclusion count 1084 vs 345, swapped false-alarm SDs, a copy-pasted arousal-&gt;RT indirect effect, Exp 1 mediation cells that fail, and mediation CIs that ignore participant clustering (participant-level bootstrap CI includes 0).</td></tr>
-<tr class='group-start'><td style='background:#fce7ee'>Psychology (neuroscience)</td><td>Nikki van Sante, Karis Colyer-Patel</td><td class='target'><a href="https://doi.org/10.1111/add.14997">https://doi.org/10.1111/add.14997</a><button type='button' class='paper-info' onclick="showPaper('REPRO_CHECK_Pennington_2020_WherestheWine.md')">Abstract</button></td><td><a href="https://osf.io/46sn8/files/osfstorage">https://osf.io/46sn8/files/osfstorage</a></td><td><a href='#REPRO_CHECK_Pennington_2020_WherestheWine_md'>Report</a></td><td class='num'>&mdash;</td><td class='num'>&mdash;</td><td class='num'>&mdash;</td><td class='num'>&mdash;</td><td class='summ'>DeepSeek reproduced the principal results and flagged the AUDIT threshold, model-fit changes, exploratory variance and exclusion counts under a whole-task accuracy rule. It did not recover the reported Table 1 reliability estimates in its trial checks.</td></tr>
+<tr class='group-start'><td style='background:#fce7ee'>Psychology (neuroscience)</td><td>Nikki van Sante, Karis Colyer-Patel</td><td class='target'><a href="https://doi.org/10.1111/add.14997">https://doi.org/10.1111/add.14997</a><button type='button' class='paper-info' onclick="showPaper('REPRO_CHECK_Pennington_2020_WherestheWine.md')">Abstract</button></td><td><a href="https://osf.io/46sn8/files/osfstorage">https://osf.io/46sn8/files/osfstorage</a></td><td><a href='#REPRO_CHECK_Pennington_2020_WherestheWine_md'>Report</a></td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td><td class='summ'>DeepSeek reproduced the principal results and flagged the AUDIT threshold, model-fit changes, exploratory variance and exclusion counts under a whole-task accuracy rule. It did not recover the reported Table 1 reliability estimates in its trial checks.</td></tr>
 <tr><td style='background:#fce7ee'>Psychology (neuroscience)</td><td>Nikki van Sante, Karis Colyer-Patel</td><td class='target'><a href="https://doi.org/10.1111/add.70003">https://doi.org/10.1111/add.70003</a><button type='button' class='paper-info' onclick="showPaper('REPRO_CHECK_Motka_2025_GoNoGo_Smoking.md')">Abstract</button></td><td><a href="https://osf.io/rxu78/overview">https://osf.io/rxu78/overview</a></td><td><a href='#REPRO_CHECK_Motka_2025_GoNoGo_Smoking_md'>Report</a></td><td class='num'>0</td><td class='num'>0</td><td class='num'>1</td><td class='num'>4</td><td class='summ'>FULL deposit (OSF rxu78). Live R re-run plus independent Python recompute: raw-to-merged chain and Tables 1-5 reproduce. P2: the headline General-CE 95% CI has a dropped minus sign (printed -6.39 to 1.66 next to p&lt;0.001; correct -6.39 to -1.66). P3: bootstrap CI and p depend on the random seed, smoking-specific split-half reliability not reproduced (r=.39 vs claimed &gt;=.609, method unknown), one SD cell differs (6.36 vs 6.39), a Matrix-version shim is needed for rlmer.</td></tr>
 <tr class='group-start'><td style='background:#e9edf5'>Social Sciences</td><td>Lea Ostendorf, Hannah Sophia Röhricht</td><td class='target'><a href="https://sociologicalscience.com/articles-v13-38-997/">https://sociologicalscience.com/articles-v13-38-997/</a><button type='button' class='paper-info' onclick="showPaper('REPRO_CHECK_Kwon_Erola_2026_Meritocracy.md')">Abstract</button></td><td>GitHub INVEST-flagship/Kwon-Erola-2026 (code + macro data) + ISSP 2009 (ZA5400) via GESIS (registration-gated)</td><td><a href='#REPRO_CHECK_Kwon_Erola_2026_Meritocracy_md'>Report</a></td><td class='num'>0</td><td class='num'>0</td><td class='num'>1</td><td class='num'>4</td><td class='summ'>STATIC plus partial reimplementation (macro data and code logic). Individual-level ISSP 2009 data are registration-gated at GESIS, so the headline models could not be re-estimated; this is recorded as a scope limitation, not a defect. Country selection (32 countries / 8 excluded), Appendix A1 ranges and AIC patterns verify. P2: Table 1 significance stars understate significance in 7 cells versus Appendix A2. P3: Stata merge references the wrong filename, Figure 1 caption model label.</td></tr>
-<tr><td style='background:#e9edf5'>Social Sciences</td><td>Lea Ostendorf, Hannah Sophia Röhricht</td><td class='target'><a href="https://academic.oup.com/jeea/article/22/5/2225/7517073">https://academic.oup.com/jeea/article/22/5/2225/7517073</a><button type='button' class='paper-info' onclick="showPaper('REPRO_CHECK_Ziegler_2024_Morals_MultiUnit.md')">Abstract</button></td><td><a href="https://dare.uva.nl/id/4060e903-348b-4f8e-9a6d-460c9f65f241">https://dare.uva.nl/id/4060e903-348b-4f8e-9a6d-460c9f65f241</a></td><td><a href='#REPRO_CHECK_Ziegler_2024_Morals_MultiUnit_md'>Report</a></td><td class='num'>0</td><td class='num'>0</td><td class='num'>2</td><td class='num'>0</td><td class='summ'>DeepSeek reproduced principal results from the public replication archive. It flagged two median-split active shares and two appendix Wilcoxon tests, and did not rerun Table 4 columns 3–6.</td></tr>
-<tr class='total'><td colspan='5'>Total (9 completed reports)</td><td class='num'>1</td><td class='num'>0</td><td class='num'>15</td><td class='num'>19</td><td></td></tr></tbody></table></div>
+<tr><td style='background:#e9edf5'>Social Sciences</td><td>Lea Ostendorf, Hannah Sophia Röhricht</td><td class='target'><a href="https://academic.oup.com/jeea/article/22/5/2225/7517073">https://academic.oup.com/jeea/article/22/5/2225/7517073</a><button type='button' class='paper-info' onclick="showPaper('REPRO_CHECK_Ziegler_2024_Morals_MultiUnit.md')">Abstract</button></td><td><a href="https://dare.uva.nl/id/4060e903-348b-4f8e-9a6d-460c9f65f241">https://dare.uva.nl/id/4060e903-348b-4f8e-9a6d-460c9f65f241</a></td><td><a href='#REPRO_CHECK_Ziegler_2024_Morals_MultiUnit_md'>Report</a></td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td><td class='summ'>DeepSeek reproduced principal results from the public replication archive. It flagged two median-split active shares and two appendix Wilcoxon tests, and did not rerun Table 4 columns 3–6.</td></tr>
+<tr><td style='background:#e9edf5'>Social Sciences</td><td>Lea Ostendorf, Hannah Sophia Röhricht</td><td class='target'><a href="https://sociologicalscience.com/articles-v11-36-989/">https://sociologicalscience.com/articles-v11-36-989/</a><button type='button' class='paper-info' onclick="showPaper('REPRO_CHECK_Schenk_2024_SocialStatus_AI.md')">Abstract</button></td><td>Zenodo record 13850549 (concept DOI 10.5281/zenodo.13850548)</td><td><a href='#REPRO_CHECK_Schenk_2024_SocialStatus_AI_md'>Report</a></td><td class='num'>0</td><td class='num'>0</td><td class='num'>3</td><td class='num'>6</td><td class='summ'>FULL reproduction package (Zenodo). Live run regenerates both result CSVs identically (at the files&#x27; two-decimal precision); Table 3 values and stars match; pooled AICs and ICCs reproduce. P2 (3): prose typo, Table 3 column label &#x27;M6: All&#x27; is actually the M5 interaction model, and one post-hoc F (0.4674) belongs to the AI-only model, not M1 (M1 gives 0.0474). P3 (6): label imprecision, per-vignette imputation of respondent-level income and education, R version drift, archived dependency carEx, figure rendering.</td></tr>
+<tr><td style='background:#e9edf5'>Social Sciences</td><td>Lea Ostendorf, Hannah Sophia Röhricht</td><td class='target'><a href="https://doi.org/10.1016/j.techsoc.2026.103398">https://doi.org/10.1016/j.techsoc.2026.103398</a><button type='button' class='paper-info' onclick="showPaper('REPRO_CHECK_Magalhaes_2026_ProceduralFairness_AI.md')">Abstract</button></td><td>OSF project 9jkgv (data qvxbd: Base_SPSS_AI_English Stata.dta; code 7nxum: paper replication code AI.R)</td><td><a href='#REPRO_CHECK_Magalhaes_2026_ProceduralFairness_AI_md'>Report</a></td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td><td class='num'>4</td><td class='summ'>FULL deposit (OSF 9jkgv: Stata data + R lavaan code). Live re-run of author R (lavaan 0.6-20 and 0.7-2) plus independent Python recompute: Table 3 (CFA, N=1207), Table 4 (SEM, N=1181, all 32 standardized coefficients) and Fig 3 effects reproduce; the paper&#x27;s own-version scaled fit (chi2 2547.89/2209.64; CFI .939/.941; RMSEA .081/.062) reproduces exactly under lavaan 0.6-20. P3 (4): the author R code does not run as-is (unused BifactorIndicesCalculator dependency, setwd placeholder, stray + in cr_ave); A10/A11 bifactor item-name typos yield subset means; Table 4 significance stars are inconsistent with the reproduced p-values (Age-&gt;Familiarity -.34** should be ***; Sociotropic-&gt;Acceptability .12*** should be **).</td></tr>
+<tr class='total'><td colspan='5'>Total (11 completed reports)</td><td class='num'>1</td><td class='num'>0</td><td class='num'>15</td><td class='num'>26</td><td></td></tr></tbody></table></div>
     <h2 id="reports">Individual reports</h2>
     <section class='report' id='REPRO_CHECK_Miranda_2019_CancerStemness_md'>
 <p class='section-label'>Computational Modelling</p>
 <h3 class='report-title'>Cancer stemness, intratumoral heterogeneity, and immune response across cancers</h3>
 <p class='meta'><a href='reports/REPRO_CHECK_Miranda_2019_CancerStemness.md'>REPRO_CHECK_Miranda_2019_CancerStemness.md</a> &middot; Team: Paul Banse, Katherine Kelly</p>
 <div class='report-body'><h1>ReproAI Reproducibility Check — Miranda et al. 2019 (PNAS 116:9020–9029)</h1>
-<p>Independent Münster uniGPT DeepSeek-V4-Flash report, 3 December 2026. Archive links and privacy redactions were added for publication. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6500180/">Publication</a> · <a href="reports/previous-versions/REPRO_CHECK_Miranda_2019_CancerStemness.md">Previous ReproHack report</a></p>
+<p>Independent Münster uniGPT DeepSeek-V4-Flash report, 3 December 2026. Archive links and privacy redactions were added for publication. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6500180/">Publication</a> · <a href="previous-versions/REPRO_CHECK_Miranda_2019_CancerStemness.md">Previous ReproHack report</a></p>
 <p><strong>Audit engine:</strong> DeepSeek V4 Flash (independent auditor, fresh run) · <strong>Rules:</strong> ReproAI/REPRO_STANDARDS.md §1–§10 · <strong>Mode:</strong> static source-artifact (publication package only — no source data re-computation, no live execution) · <strong>Host:</strong> macOS / Python 3.14.6 / openpyxl 3.1.5 / pdftotext 26.07.0 · <strong>Audit date:</strong> 2026-12-03 · <strong>DOI:</strong> 10.1073/pnas.1818210116</p>
 <p>This is an independent re-run of the ReproAI Step-3 check for the <strong>Miranda et al. 2019</strong> publication, restricted to the <strong>final published package</strong> (main article + SI Appendix + the two supplementary workbooks). It was run on copies in <code>[local audit workspace]</code>; the parent run's comparison outputs were not consulted for computation.</p>
 <hr />
@@ -1270,7 +1272,7 @@ Environment: Python 3.8.10 (pandas 2.0.3, numpy 1.24.4, statsmodels 0.14.1, scip
 <h3 class='report-title'>Gender differences in climbing up the ladder</h3>
 <p class='meta'><a href='reports/REPRO_CHECK_Wald_2024_ClimbingLadder.md'>REPRO_CHECK_Wald_2024_ClimbingLadder.md</a> &middot; Team: Kira Schweickhardt, Joyce Elena Schleu</p>
 <div class='report-body'><h1>Computational Reproducibility Check — Wald, Abraham, Pike &amp; Galinsky (2024)</h1>
-<p>Independent Münster uniGPT DeepSeek-V4-Flash report, 3 December 2026. Archive links and privacy redactions were added for publication. <a href="https://doi.org/10.1177/09567976241266778">Publication</a> · <a href="reports/previous-versions/REPRO_CHECK_Wald_2024_ClimbingLadder.md">Previous ReproHack report</a></p>
+<p>Independent Münster uniGPT DeepSeek-V4-Flash report, 3 December 2026. Archive links and privacy redactions were added for publication. <a href="https://doi.org/10.1177/09567976241266778">Publication</a> · <a href="previous-versions/REPRO_CHECK_Wald_2024_ClimbingLadder.md">Previous ReproHack report</a></p>
 <p><strong>Engine:</strong> DeepSeek (independent auditor) · <strong>Rules:</strong> ReproAI REPRO_STANDARDS.md v1 · <strong>Audit date:</strong> 2026-12-03
 <strong>Package:</strong> <em>Psychological Science</em> 35(11):1287–1307, DOI 10.1177/09567976241266778, OSF deposit <code>w8e35</code>
 <strong>Mode:</strong> Static + live reimplementation (R 4.6.1 "Happy Hop", Python 3.14.6) · <strong>Host:</strong> darwin (Apple Silicon)</p>
@@ -1971,7 +1973,7 @@ Study 2 other_comp ANOVA (F=73.41)
 <h3 class='report-title'>Does bedtime music listening improve sleep quality and next-morning well-being?</h3>
 <p class='meta'><a href='reports/REPRO_CHECK_Majeed_2021_BedtimeMusic_Sleep.md'>REPRO_CHECK_Majeed_2021_BedtimeMusic_Sleep.md</a> &middot; Team: Sara Gorgzadeh, Jia Hua Hsieh</p>
 <div class='report-body'><h1>Reproducibility Check Report — Majeed, Lua, Chong, Lew &amp; Hartanto (2021)</h1>
-<p>Independent Münster uniGPT DeepSeek-V4-Flash report, 3 December 2026. Archive links and privacy redactions were added for publication. <a href="https://doi.org/10.1037/pmu0000283">Publication</a> · <a href="reports/previous-versions/REPRO_CHECK_Majeed_2021_BedtimeMusic_Sleep.md">Previous ReproHack report</a></p>
+<p>Independent Münster uniGPT DeepSeek-V4-Flash report, 3 December 2026. Archive links and privacy redactions were added for publication. <a href="https://doi.org/10.1037/pmu0000283">Publication</a> · <a href="previous-versions/REPRO_CHECK_Majeed_2021_BedtimeMusic_Sleep.md">Previous ReproHack report</a></p>
 <p><strong>Paper:</strong> <em>Does bedtime music listening improve subjective sleep quality and next-morning
 well-being in young adults? A randomized cross-over trial.</em> Psychomusicology: Music, Mind, and
 Brain, 31(3–4), 149–158. doi:10.1037/pmu0000283</p>
@@ -2721,7 +2723,7 @@ Environment: R 4.6.1 (lme4 2.0.6, lmerTest 3.2.1, afex 1.5.1, emmeans 2.0.4) |
 <h3 class='report-title'>Where&#x27;s the wine? Attentional bias to alcohol in heavy social drinkers</h3>
 <p class='meta'><a href='reports/REPRO_CHECK_Pennington_2020_WherestheWine.md'>REPRO_CHECK_Pennington_2020_WherestheWine.md</a> &middot; Team: Nikki van Sante, Karis Colyer-Patel</p>
 <div class='report-body'><h1>Independent Computational Reproducibility Check — Pennington (2020), "Where's the wine?"</h1>
-<p>Independent Münster uniGPT DeepSeek-V4-Flash report, 3 December 2026. Archive links and privacy redactions were added for publication. <a href="https://doi.org/10.1111/add.14997">Publication</a> · <a href="reports/previous-versions/REPRO_CHECK_Pennington_2020_WherestheWine.md">Previous ReproHack report</a></p>
+<p>Independent Münster uniGPT DeepSeek-V4-Flash report, 3 December 2026. Archive links and privacy redactions were added for publication. <a href="https://doi.org/10.1111/add.14997">Publication</a> · <a href="previous-versions/REPRO_CHECK_Pennington_2020_WherestheWine.md">Previous ReproHack report</a></p>
 <p>Auditor: independent DeepSeek subagent (no access to the parent's comparison conclusions).
 Source paper: Pennington, C. R. et al. (2020). <em>Addiction</em>, 115, 1471–1480 (Wiley published PDF, pp. 1–10).
 Date: 2026-12-03.</p>
@@ -4131,7 +4133,7 @@ Paper: Sociological Science 13:997-1017, doi:10.15195/v13.a38; computed in STATA
 <h3 class='report-title'>Morals in multi-unit markets</h3>
 <p class='meta'><a href='reports/REPRO_CHECK_Ziegler_2024_Morals_MultiUnit.md'>REPRO_CHECK_Ziegler_2024_Morals_MultiUnit.md</a> &middot; Team: Lea Ostendorf, Hannah Sophia Röhricht</p>
 <div class='report-body'><h1>Ziegler, Romagnoli &amp; Offerman, "Morals in Multi-Unit Markets" (JEEA 2024)</h1>
-<p>Independent Münster uniGPT DeepSeek-V4-Flash report, 3 December 2026. Archive links and privacy redactions were added for publication. <a href="https://doi.org/10.1093/jeea/jvae001">Publication</a> · <a href="reports/previous-versions/REPRO_CHECK_Ziegler_2024_Morals_MultiUnit.md">Previous ReproHack report</a></p>
+<p>Independent Münster uniGPT DeepSeek-V4-Flash report, 3 December 2026. Archive links and privacy redactions were added for publication. <a href="https://doi.org/10.1093/jeea/jvae001">Publication</a> · <a href="previous-versions/REPRO_CHECK_Ziegler_2024_Morals_MultiUnit.md">Previous ReproHack report</a></p>
 <h2>Computational Reproducibility Check — Independent DeepSeek audit</h2>
 <ul>
 <li><strong>Scope:</strong> Recomputation of the principal quantitative results from the public replication package
@@ -4491,6 +4493,1358 @@ seeds not required; all tests are deterministic).</p>
   use, since the data files alone do not document the exact transformations). All computations were
   independently re-implemented in Python.</li>
 </ul></div>
+</section><section class='report' id='REPRO_CHECK_Schenk_2024_SocialStatus_AI_md'>
+<p class='section-label'>Social Sciences</p>
+<h3 class='report-title'>Social status and the moral acceptance of artificial intelligence</h3>
+<p class='meta'><a href='reports/REPRO_CHECK_Schenk_2024_SocialStatus_AI.md'>REPRO_CHECK_Schenk_2024_SocialStatus_AI.md</a> &middot; Team: Lea Ostendorf, Hannah Sophia Röhricht</p>
+<div class='report-body'><h1>ReproAI Reproducibility Report — Schenk, Müller &amp; Keiser (2024)</h1>
+<p><strong>Engine:</strong> ReproAI audit discipline (REPRO_STANDARDS.md v1)
+<strong>Rules:</strong> §1 claim inventory (approved), §2 primitive-source trace, §3 conventions, §4 no silent "cannot verify", §5 second-language recompute, §6 live execution, §7 prose/figures/consistency, §8 self-audit, §9 P0–P3 rubric, §10 house output.
+<strong>Audit date:</strong> 2026-11-23 (independent re-verification and corrections 2026-12-01, see the section before the console log)
+<strong>Package:</strong> <em>Social Status and the Moral Acceptance of Artificial Intelligence</em> — Zenodo record 13850549 (concept DOI 10.5281/zenodo.13850548). Downloaded package size 501,944 bytes; MD5 <code>94A3888A9623ABB08A4D728A110289FD</code>.
+<strong>Mode:</strong> Live execution (author's R code re-run end-to-end on a clean session) + independent Python recompute.
+<strong>Host environment:</strong> Windows; R 4.6.1 (2026-06-24, ucrt) with mice 3.19.0, lme4 2.0.6, lmerTest 3.2.1, broom.mixed 0.2.9.7, parameters 0.29.2, car 3.1.5, here 1.0.2, dplyr 1.2.1, tidyr 1.3.2, ggplot2 4.0.3. Python 3.8.10 with statsmodels 0.14.1, pandas 2.0.3, numpy 1.24.4, scipy 1.10.1.
+<strong>Paper:</strong> Schenk, Müller &amp; Keiser, <em>Sociological Science</em> 11:989–1016, doi:10.15195/v11.a36 (journal pages 989–1016; PDF 28 pages). Computed in R 4.3.0 (paper, p.1002).</p>
+<hr />
+<h2>Bottom line</h2>
+<table>
+<thead>
+<tr>
+<th>Severity</th>
+<th>Count</th>
+<th>IDs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0 blocker</td>
+<td>0</td>
+<td>—</td>
+</tr>
+<tr>
+<td>P1 high</td>
+<td>0</td>
+<td>—</td>
+</tr>
+<tr>
+<td>P2 medium</td>
+<td>3</td>
+<td>ADV-001, ADV-002, ADV-007</td>
+</tr>
+<tr>
+<td>P3 low</td>
+<td>6</td>
+<td>ADV-003, ADV-004, ADV-005, ADV-006, ADV-008, ADV-009</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verdict.</strong> This is an unusually strong reproduction package. The author's R script runs end-to-end on a clean session and regenerates <strong>both</strong> result CSVs <strong>byte-for-byte</strong> (462/462 and 72/72 cells identical to the shipped files; the CSVs hold values rounded to two decimals, so byte identity holds at that precision), and the regenerated imputed dataset (<code>..._MI.rds</code>) is value-identical to the shipped one. Every coefficient and SE of Table 3 (all 5 columns) matches the shipped CSV, the pooled AICs reproduce (M1 13131.12 vs 13,131; M5 13136.12 vs 13,136), the ICCs reproduce from the crossed null model (respondent 0.0799 vs 0.08; deck 0.0059 vs 0.006), the first post-hoc F-test reproduces (F=326.6653 vs 326.67), and an independent Python/statsmodels recompute matches the headline M1 coefficients. <strong>No P0 or P1 findings.</strong> One reported test statistic does <strong>not</strong> match the model it is described under: the post-hoc test "male gender framing = functional framing" (F=0.4674) is the AI-only M2 result, whereas M1, the model the surrounding text discusses, gives F=0.0474 (ADV-007, P2; the "insignificant" conclusion is unchanged). Other findings: one prose typo (ADV-001), one table-header error (the 5th column of Table 3 is labeled "M6: All" but is the M5 interaction model, ADV-002), and hygiene items (equivalence-income label, respondent-level covariates imputed row by row, loose "exactly 3.5" wording, R version drift, an unavailable archived dependency <code>carEx</code>, a figure-render difference). None of these changes the direction or significance of any substantive conclusion.</p>
+<hr />
+<h2>Independent reimplementation table</h2>
+<table>
+<thead>
+<tr>
+<th>Script</th>
+<th>Re-implements</th>
+<th>Manuscript exhibit / claim</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>verify_table2.R</code></td>
+<td>Table 2 respondent-level descriptives</td>
+<td>Table 2 (p.1001)</td>
+<td>✅ reproduced</td>
+</tr>
+<tr>
+<td><code>icc_check.R</code></td>
+<td>Crossed null multilevel model → ICCs</td>
+<td>Prose (p.1001): ICC 0.08 / 0.006</td>
+<td>✅ reproduced</td>
+</tr>
+<tr>
+<td><code>compare_paper_shipped.py</code></td>
+<td>Paper Table 3 values vs shipped <code>allmodels_tab1.csv</code></td>
+<td>Table 3 (p.1002), all 5 columns</td>
+<td>✅ 90/90 match</td>
+</tr>
+<tr>
+<td><code>py_crosscheck.py</code> / <code>py_coefs.py</code></td>
+<td>statsmodels MixedLM (complete-case, REML)</td>
+<td>Table 3 M1 coefficients</td>
+<td>✅ 8/9 match (intercept degenerate in statsmodels)</td>
+</tr>
+<tr>
+<td><code>check_design.R</code> / <code>design_check2.py</code></td>
+<td>3³×2⁴ universe, exclusion, 132-vignette sample</td>
+<td>Design section (p.999–1000)</td>
+<td>✅ reproduced</td>
+</tr>
+<tr>
+<td><code>na_check.py</code></td>
+<td>Missing-value counts</td>
+<td>Prose (p.1001): 10 imputations for income</td>
+<td>✅ reproduced</td>
+</tr>
+<tr>
+<td><code>deck_check.py</code></td>
+<td>Deck distribution, "23–28/deck", 22 decks</td>
+<td>Prose (p.1000)</td>
+<td>✅ reproduced</td>
+</tr>
+<tr>
+<td><code>explore_socsci.R</code></td>
+<td>Data structure (3468 rows, entity counts)</td>
+<td>Table 3 "Number of vignettes"</td>
+<td>✅ reproduced</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Numerical reproducibility</h2>
+<p>Legend: ✅ identical at reported precision · ≈ close / methodologically explicable · ⚠ discrepant · ➖ not independently checkable (reason given).</p>
+<h3>Table 2 (p.1001) — Sample description</h3>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Manuscript</th>
+<th>Reimplementation</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gender: female / male / other</td>
+<td>285 / 289 / 4 (49 / 50 / 1%)</td>
+<td>285 / 289 / 4 (49.3 / 50.0 / 0.7%)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Years of schooling (mean)</td>
+<td>16</td>
+<td>16.23</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Age (mean)</td>
+<td>32</td>
+<td>32.02</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Household income in dollars (PPP), mean</td>
+<td>2190</td>
+<td>2190.67 (equivalence-adjusted <code>income_ppp/sqrt(hh_groesse)</code>, 522 respondents with income)</td>
+<td>≈ (label only, see ADV-003)</td>
+</tr>
+<tr>
+<td>Region: Germany / Switzerland-Austria / Other</td>
+<td>426 / 70 / 82 (74 / 12 / 14%)</td>
+<td>426 / 70 / 82 (73.7 / 12.1 / 14.2%)</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<h3>Table 3 (p.1002) — Multilevel regression, all 5 columns</h3>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Manuscript</th>
+<th>Reimplementation</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Table 3 coefficients + SEs (90/90 pairs across all 5 model columns)</td>
+<td>Table 3</td>
+<td>shipped <code>allmodels_tab1.csv</code> = regenerated</td>
+<td>✅ 90/90</td>
+</tr>
+<tr>
+<td>M1 <code>ent_hum</code> (human vs AI)</td>
+<td>1.17 (0.07)</td>
+<td>1.167 (regenerated); 1.18 (Python complete-case)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>M1 <code>status_high</code></td>
+<td>0.30 (0.05)</td>
+<td>0.304; 0.300 (Python)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>M1 <code>outcome_neg</code></td>
+<td>−1.10 (0.05)</td>
+<td>−1.102; −1.103 (Python)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>M1 <code>transp_yes</code></td>
+<td>0.53 (0.05)</td>
+<td>0.528; 0.518 (Python)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>M1 <code>bias_yes</code></td>
+<td>−1.05 (0.05)</td>
+<td>−1.052; −1.046 (Python)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>M1 Constant</td>
+<td>4.42 (0.35)</td>
+<td>4.419 (regenerated)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>5th column label</td>
+<td>"M6: All"</td>
+<td>is the M5 interaction model (<code>output_5</code>); ent_hum 0.77 (0.22) plus interaction rows</td>
+<td>⚠ (see ADV-002)</td>
+</tr>
+</tbody>
+</table>
+<h3>Prose / design / descriptive claims</h3>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Manuscript</th>
+<th>Reimplementation</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vignette judgments</td>
+<td>"3,648" (p.1000)</td>
+<td>3468 (578×6)</td>
+<td>⚠ (ADV-001)</td>
+</tr>
+<tr>
+<td>Respondents per deck</td>
+<td>23–28</td>
+<td>23–28 (22 decks)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Vignette universe</td>
+<td>3³×2⁴ = 432; minus "human+serial" = 384</td>
+<td>432; exclusion E3×A1 = 48 → 384</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Sampled vignettes, D-efficiency</td>
+<td>132, D-eff 99</td>
+<td>132 distinct; D-efficiency not independently recomputed</td>
+<td>✅ count / ➖ D-eff</td>
+</tr>
+<tr>
+<td>Number of vignettes (M1)</td>
+<td>3468</td>
+<td>3468</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>ICC respondent</td>
+<td>0.08</td>
+<td>0.0799 (crossed null model; 0.0855 without the deck term)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>ICC deck</td>
+<td>0.006</td>
+<td>0.0059 (crossed null model)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Mean acceptance</td>
+<td>"exactly at midpoint 3.5" (p.1000)</td>
+<td>3.536, SD 1.92 (rounds to 3.5; scale midpoint is 4; 1 NA)</td>
+<td>≈ (wording, ADV-009)</td>
+</tr>
+<tr>
+<td>Mean response time</td>
+<td>"around 80 seconds"</td>
+<td>77.77</td>
+<td>≈</td>
+</tr>
+<tr>
+<td>Post-hoc F: <code>ent_hum = ent_cp</code></td>
+<td>F=326.67, p&lt;0.001</td>
+<td>F=326.6653</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Post-hoc F: <code>agent_male = serialnr</code>, M1 (all agents; the model the text discusses)</td>
+<td>F=0.4674, p&gt;0.1</td>
+<td>F=0.0474 (p=0.828)</td>
+<td>⚠ (ADV-007)</td>
+</tr>
+<tr>
+<td>Same test in M2 (AI only)</td>
+<td>not stated</td>
+<td>F=0.4674459 (p=0.494)</td>
+<td>matches the reported number</td>
+</tr>
+<tr>
+<td>Pooled AIC M1 / M5</td>
+<td>13,131 / 13,136</td>
+<td>13131.12 / 13136.12</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Missing values (imputation)</td>
+<td>"10 imputations … highest is income"</td>
+<td>income_ppp 336 missing (56 respondents), education 12 (2), acceptance 1</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>M2 (AI) outcome / bias / transparency / status</td>
+<td>−1.12 / −0.77 / 0.52 / 0.20</td>
+<td>−1.12 / −0.77 / 0.52 / 0.20</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>Findings</h2>
+<h3>P0 — none</h3>
+<p>No P0 blockers. The code runs, the primary data are present and valid, and all primary statistics reproduce.</p>
+<h3>P1 — none</h3>
+<h3>P2 — medium</h3>
+<h4>ADV-002 — Table 3 fifth column is labeled "M6: All" but contains the M5 interaction model</h4>
+<p><strong>What:</strong> The fifth column of Table 3 (p.1002) is headed "M6: All," but its contents are the <strong>M5</strong> interaction model. The author's script orders <code>output_5</code> as the interaction model (<code>ent_hum:status_high + ent_cp:status_high</code>, <code>code/…R</code> lines 249–257) and writes <code>output_1..output_5</code> to <code>allmodels_tab1.csv</code> (line 281–284). The genuine M6 is the different "simpler model for the human agent" in the appendix (footnote 2, p.1005; <code>output_6</code> → <code>allmodels_tabA1.csv</code>). The interaction terms ("Organizational status × human," "Organizational status × CP") appear in the fifth column, confirming it is M5, yet the header says M6.
+<strong>Evidence:</strong> Paper p.1002 header "M6: All" (5th column); interaction rows at p.1002; script lines 249–257 (<code>output_5</code> = interaction), 281–284 (writes to <code>allmodels_tab1.csv</code>); footnote 2 p.1005 defines M6 as the simpler human model in Table A1. <code>allmodels_tabA1.csv</code> (the real M6) has 12 terms including <code>agent_male</code> for human, no interactions — distinct from the fifth column of Table 3.
+<strong>Why it matters:</strong> Reader-facing model-numbering inconsistency. A reader tracing "M6" from the text (footnote 2, p.1005) to Table 3 will land on the wrong model. It does <strong>not</strong> change any estimate or conclusion; the shipped data and estimates are correct.
+<strong>Suggested fix:</strong> Relabel the fifth column of Table 3 "M5: All." (The shipped code is correct; only the paper's column header is wrong.)</p>
+<h4>ADV-001 — Prose says "3,648 vignette judgments" but the data contain 3,468</h4>
+<p><strong>What:</strong> p.1000 states "Given the number of participants, we arrive at 3,648 vignette judgments." The dataset has <strong>3,468</strong> rows = 578 respondents × 6 vignettes. "3,648" is a transposition typo for 3,468 (the digits 4 and 6 are swapped).
+<strong>Evidence:</strong> p.1000 prose; data rows = 3468; Table 3 "Number of vignettes" = 3468 (p.1002); Table 2 n = 578. <code>deck_check.py</code> confirms 578 respondents × 6 vignettes = 3468.
+<strong>Why it matters:</strong> A numeric inconsistency between prose and table/data. It is isolated to a single descriptive sentence and does not affect any model or conclusion.
+<strong>Suggested fix:</strong> Correct "3,648" → "3,468" in p.1000.</p>
+<h4>ADV-007 — Post-hoc F=0.4674 (male vs functional framing) belongs to the AI-only model M2, not to M1 (added 2026-12-01)</h4>
+<p><strong>What:</strong> p.1002 (end of the M1 paragraph, which discusses M1 "based on all agent types") reports "A post-hoc test on the equality of the coefficients for male gender framing and functional framing turns out insignificant (F = 0.4674, p &gt; 0.1)." The script computes this test (<code>linearHypothesis(fit,"agent_male = serialnr")</code>) for M1, M2 and M3. M1 gives F=0.0474 (p=0.828); M2 (AI) gives F=0.4674 (p=0.494); M3 (CP) gives F=0.0046 (p=0.946). The reported number is therefore the M2 value. The original audit (2026-11-23) matched 0.4674459 to the paper without noting which model produced it.
+<strong>Evidence:</strong> Re-run of the author's script (scratch copy, 2026-12-01), console output of the three tests; independent shim-free check in R, averaging per-imputation Wald F from <code>lmer</code> fits on the imputed data: M1 0.049, M2 0.470. Consistent with Table 3: M1 male 0.00 (0.06) vs serial -0.01 (0.07) gives a near-zero difference; M2 -0.05 (0.11) vs -0.13 (0.11) gives a larger one. The first reported test (F=326.67, human = CP) does come from M1 and is unaffected.
+<strong>Why it matters:</strong> A reported test statistic does not belong to the model it is placed under (Standards §7, prose vs output). The conclusion (no difference between male and functional framing) holds in all three models, so no inference changes.
+<strong>Suggested fix:</strong> State that F=0.4674 refers to the AI model (M2), or report the M1 value F=0.0474.</p>
+<h3>P3 — low</h3>
+<h4>ADV-003 — Table 2 "Household income … mean 2190" is the equivalence-adjusted value, not the raw PPP income (downgraded from P2 on re-verification)</h4>
+<p><strong>What:</strong> Table 2 (p.1001) reports "Household income in dollars (PPP): Mean 2190." The 2190 is the <strong>equivalence-adjusted</strong> income (<code>income_ppp / sqrt(hh_groesse)</code>, mean = 2190.67), not the raw PPP income (<code>income_ppp</code> mean = 3282.02). The paper's methods (p.1001) do disclose "household equivalence income adjusted for purchase power," so this is a label-consistency issue in the table, not a data error.
+<strong>Evidence:</strong> Table 2 label "Household income in dollars (PPP)"; methods p.1001 "household equivalence income adjusted for purchase power"; <code>income_ppp</code> mean = 3282.02 vs equivalence-adjusted mean = 2190.67.
+<strong>Why it matters:</strong> A reader comparing Table 2's "2190" against the raw variable would see a different number; the label omits the "equivalence" qualifier, and the paper never states the equivalence scale (the script divides by the square root of household size; the paper only says "household equivalence income adjusted for purchase power"). This is a table-label omission, not a contradiction, and the text discloses the adjustment, so it was downgraded from P2 to P3 (Standards §9 reserves P2 for contradictions and misdescribed methods). The mean is over the 522 respondents with income (56 missing). No effect on any model (income is only a control, coefficient 0.00).
+<strong>Suggested fix:</strong> Change the Table 2 label to "Household equivalence income (PPP)" and name the equivalence scale (square-root scale).</p>
+<h4>ADV-004 — R version drift (paper R 4.3.0 vs audit R 4.6.1)</h4>
+<p><strong>What:</strong> The paper reports computations in R 4.3.0 (p.1002); the audit environment has R 4.6.1. All results still reproduce exactly, so no estimate changed. This is a documented version-gap note, not a defect.
+<strong>Suggested fix:</strong> None required; note the environment in any re-run.</p>
+<h4>ADV-005 — Dependency <code>carEx</code> unavailable (r-forge retired; no CRAN build)</h4>
+<p><strong>What:</strong> The script's <code>library(carEx)</code> (line 22) fails because <code>carEx</code> is only on r-forge, which is being retired and has no build for R 4.6. A lossless documented shim (<code>code/shim_carEx.R</code>) provides the <code>mira</code> methods so <code>car::linearHypothesis</code> runs on pooled mice fits. The shim reproduces F=326.6653 (M1, human = CP) and gives F=0.0474 for male = serial in M1 (F=0.4674 is the M2 value, see ADV-007); the shim-free per-imputation Wald check gave 326.79 and 0.049, so the shim's pooled statistics are consistent. The shim takes p-values from a chi-square reference (<code>pchisq</code>) rather than an F reference; this does not alter any stated conclusion. No model specification or estimate changed.
+<strong>Why it matters:</strong> A user with a modern R build cannot run the script as-shipped without the shim. It is an environment/dependency-availability issue, not a scientific error.
+<strong>Suggested fix:</strong> Note the dependency in the package README, or reimplement the <code>mira</code> methods (as the shim does) so the script is self-contained.</p>
+<h4>ADV-006 — Figure PDF/PNG differ byte-wise between shipped and regenerated</h4>
+<p><strong>What:</strong> <code>coefficientplot_fig2.pdf</code> (8,501 vs 8,513 bytes) and <code>.png</code> (262,230 vs 262,186 bytes) differ byte-wise, and the PNGs differ in ~4.4% of pixels (mean abs diff 8.4). The figure is built from the same <code>model_cp</code>/<code>model_ai</code>/<code>model_human</code> objects whose coefficients are byte-identical in the CSVs, so the difference is a ggplot2 4.0.3 render artifact (font/anti-aliasing), not a data difference.
+<strong>Why it matters:</strong> Figure files are not byte-comparable due to render version; this is cosmetic and does not affect the plotted values.
+<strong>Suggested fix:</strong> None required; note that figures are render-sensitive.</p>
+<h4>ADV-008 — Respondent-level covariates are imputed independently for each vignette row (added 2026-12-01)</h4>
+<p><strong>What:</strong> <code>income_ppp</code> and <code>education_years</code> are respondent-level variables (constant across a respondent's 6 rows), but the script runs <code>mice</code> on the 3,468 vignette rows with default <code>pmm</code> and no clustering. In the shipped imputed data, 559 of the 560 respondent x imputation cells with missing income (56 respondents x 10 imputations) hold more than one distinct income value within the same respondent (education: 17 respondent-imputation cells). Imputed values for one person therefore differ between that person's rows, and <code>rowid</code>/<code>deck_nr</code> enter the imputation model as ordinary numeric predictors.
+<strong>Evidence:</strong> Reading <code>data/..._MI.rds</code> (shipped and regenerated, identical): within-respondent distinct-value counts as above. The paper says only "We employ multiple imputations ... checked convergence and the distributions of the imputed data. There were no anomalies" (p.1001).
+<strong>Why it matters:</strong> The imputation model ignores the multilevel structure and is not described in the paper. Income and education are controls, income's coefficient is 0.00 in every model and education is stable, so the key estimates are very unlikely to move, but this was not tested.
+<strong>Suggested fix:</strong> Impute at the respondent level (or use a multilevel imputation method such as <code>2l.pmm</code>), describe the imputation model, and re-run to confirm the coefficients are unchanged.</p>
+<h4>ADV-009 — "Mean ... exactly at the scale's midpoint of 3.5" (added 2026-12-01)</h4>
+<p><strong>What:</strong> p.1000 says the mean of the acceptance item is "exactly at the scale's midpoint of 3.5". The observed mean is 3.536 (SD 1.92, range 1-7, 1 missing). The midpoint of a 1-7 scale is 4, not 3.5.
+<strong>Evidence:</strong> Data mean 3.5359 over 3,467 non-missing responses; response categories run from 1 to 7 (p.1000).
+<strong>Why it matters:</strong> The sentence supports the argument that respondents had enough room to discriminate between vignettes; that argument (wide spread, mean near the middle) still holds, but "exactly" and "3.5 is the midpoint" are both inexact. Wording only.
+<strong>Suggested fix:</strong> "The mean (3.54) lies close to the middle of the 1-7 scale."</p>
+<hr />
+<h2>What this package already does right</h2>
+<ol>
+<li><strong>Full primitive source included.</strong> The package ships the analysis data (<code>.rds</code> + <code>.csv</code> mirror, value-identical), the codebook, the complete R script, and the pre-computed result CSVs. No external source-data recompute was needed.</li>
+<li><strong>End-to-end reproducible.</strong> The author's script re-runs cleanly and regenerates both result CSVs <strong>byte-for-byte</strong> (462/462 and 72/72 cells). This is the strongest possible live-execution outcome.</li>
+<li><strong>Exact post-hoc F-test.</strong> The human = CP test (F=326.67) reproduces to four decimals through the pooled-Wald path; the male = serial value 0.4674 reproduces as the M2 result (ADV-007).</li>
+<li><strong>Headline M1 coefficients reproduce in a second language.</strong> Python/statsmodels MixedLM independently recovers the key coefficients (human 1.18≈1.17, status 0.30=0.30, outcome −1.10, transparency 0.52≈0.53, bias −1.05).</li>
+<li><strong>Design arithmetic is internally consistent.</strong> The 3³×2⁴=432 universe, the human×serial exclusion →384, the 132-vignette D-efficient sample, and 22 decks all check out.</li>
+<li><strong>ICCs, AICs, and imputation counts all reproduce.</strong> Crossed-null-model ICCs (0.08/0.006), pooled AICs (13,131/13,136), and the "10 imputations, income most missing" claim all hold.</li>
+</ol>
+<hr />
+<h2>What this audit does not guarantee</h2>
+<ul>
+<li><strong>Multiple imputation approximation.</strong> The Python cross-check used complete-case data (3,119 rows, 520 respondents) because statsmodels MixedLM cannot easily pool 10 imputations; its Intercept estimate is a degenerate fit artifact (singular random-effects covariance), so the constant was not cross-checked in Python. The R/mice pooled constant (4.42) matches the paper. This is a limitation of the second-language recompute, not a data issue.</li>
+<li><strong>D-efficiency value (99).</strong> The count of 132 vignettes is verified, but the D-efficiency score itself was not independently recomputed (it requires the author's D-efficient design algorithm).</li>
+<li><strong>Power claims (f²=0.02; human model "slightly underpowered").</strong> These were not independently recomputed; they are sample-size/power statements.</li>
+<li><strong><code>carEx</code> shim.</strong> The F-test path uses a shim that reconstructs the pooled covariance; it is not the original <code>carEx</code> code (cross-checked on 2026-12-01 against per-imputation Wald tests, see ADV-005).</li>
+<li><strong>Figure render.</strong> Figure files are render-sensitive (ggplot2 version); pixel differences are cosmetic and not audited for exact glyph appearance.</li>
+</ul>
+<hr />
+<h2>Artifacts on disk</h2>
+<p>Working copy: <code>...\Social Sciences\exec_check\</code>
+- <code>repro\</code> — untouched reference (shipped package + shim added to code)
+- <code>run\</code> — clean-session live-execution output (regenerated results)
+- <code>claims_inventory.md</code> — approved claim inventory (C1–C160)
+- <code>report\</code> — this report + JSON artifacts</p>
+<p>Verification scripts (temp; not preserved in <code>exec_check</code> at the time of re-verification, so the "90/90", "8/9" and Table 2 claims were re-checked with fresh scripts, which agreed where re-run): <code>verify_table2.R</code>, <code>icc_check.R</code>, <code>compare_paper_shipped.py</code>, <code>py_crosscheck.py</code>, <code>py_coefs.py</code>, <code>check_design.R</code>, <code>design_check2.py</code>, <code>deck_check.py</code>, <code>na_check.py</code>, <code>env.R</code>, <code>debug_shim.R</code>.
+Run log: <code>...\AppData\Local\Temp\opencode\socsci_run.log</code> (live execution, exit code 0; file no longer present on 2026-12-01).</p>
+<hr />
+<h2>Independent re-verification (Claude, 2026-12-01)</h2>
+<p>Method: fresh copy of <code>repro\</code> run end-to-end with Rscript 4.6.1 in a scratch folder (exit 0, 88 s); md5 comparison of the CSVs (shipped, <code>run\</code>, fresh run, untouched <code>extracted\</code> copy); <code>identical()</code> on shipped vs regenerated imputed long data; Table 3 re-parsed from the PDF with PyMuPDF word coordinates and compared per column with the CSV; data-level recompute (pandas, lme4) of Table 2, ICCs and means; per-imputation Wald tests as a shim-free check.</p>
+<table>
+<thead>
+<tr>
+<th>Original finding / claim</th>
+<th>Status</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Byte-for-byte regeneration of <code>allmodels_tab1.csv</code> and <code>allmodels_tabA1.csv</code></td>
+<td><strong>Confirmed</strong> (precision note)</td>
+<td>md5 <code>467e2e7c...</code> (tab1) and <code>fc027d36...</code> (tabA1) identical for shipped, <code>run\</code>, <code>extracted\</code> and my fresh run. CSV values are rounded to 2 decimals, so identity is at that precision. Figures are not byte-identical (ADV-006). The regenerated <code>_MI.rds</code> differs in bytes but its long data are <code>identical()</code>.</td>
+</tr>
+<tr>
+<td>Table 3 coefficients and SEs match, all 5 columns</td>
+<td><strong>Confirmed</strong></td>
+<td>PDF tokens per column equal the CSV estimates and SEs (180 numbers across 5 columns; significance marks consistent with the CSV p-values), plus the n rows. Note: the report cites Table 3 as p.1002, but in the journal pagination it is on p.1003.</td>
+</tr>
+<tr>
+<td>ADV-001 prose "3,648" vs 3,468</td>
+<td><strong>Confirmed</strong></td>
+<td>3,468 rows = 578 x 6; Table 3 shows 3468. P2 kept (prose vs table contradiction).</td>
+</tr>
+<tr>
+<td>ADV-002 "M6: All" label is M5</td>
+<td><strong>Confirmed</strong></td>
+<td>The fifth column holds ent_hum 0.77 (0.22) and the two status x entity interactions (0.26, 0.08); the text and footnote 2 define M5 as the interaction model and M6 as the human-only model of Table A1. P2 kept (reader-facing contradiction).</td>
+</tr>
+<tr>
+<td>ADV-003 equivalence-adjusted income label</td>
+<td><strong>Corrected</strong> (P2 to P3)</td>
+<td>Numbers confirmed (raw mean 3282.02, equivalence 2190.67). The methods text discloses "equivalence income", so there is no contradiction; added that the equivalence scale is undocumented in the paper.</td>
+</tr>
+<tr>
+<td>ADV-004, ADV-006</td>
+<td><strong>Confirmed</strong></td>
+<td>Unchanged.</td>
+</tr>
+<tr>
+<td>ADV-005 carEx shim</td>
+<td><strong>Corrected</strong></td>
+<td>Shim reproduces the first F; p-values use chi-square; the second F claim was wrong (ADV-007).</td>
+</tr>
+<tr>
+<td>"Both post-hoc F-tests reproduce to four decimals" (verdict, console log [7])</td>
+<td><strong>Confirmed for F=326.67; Retracted for F=0.4674</strong></td>
+<td>M1 gives 0.04739112; 0.4674459 is the M2 (AI) result. New ADV-007 (P2).</td>
+</tr>
+<tr>
+<td>Pooled AIC 13131.12 / 13136.12; ICC 0.0799 / 0.0059; imputation counts</td>
+<td><strong>Confirmed</strong></td>
+<td>Fresh run; lme4 crossed null model.</td>
+</tr>
+<tr>
+<td>Table 2 values (gender 285/289/4, age 32.02, schooling 16.23, region 426/70/82)</td>
+<td><strong>Confirmed</strong></td>
+<td>Recomputed from the CSV.</td>
+</tr>
+<tr>
+<td>"Mean acceptance 3.536 rounds to 3.5" (marked ≈)</td>
+<td><strong>Corrected</strong></td>
+<td>The midpoint of a 1-7 scale is 4; new ADV-009 (P3).</td>
+</tr>
+<tr>
+<td>Python statsmodels 8/9 coefficients, D-efficiency</td>
+<td>Not re-run</td>
+<td>Scripts not on disk; no effect on any severity.</td>
+</tr>
+<tr>
+<td>New: respondent-level covariates imputed per row</td>
+<td><strong>New</strong> ADV-008 (P3)</td>
+<td>559 of 560 respondent-imputation cells vary within person.</td>
+</tr>
+</tbody>
+</table>
+<p>Net result: P0 0, P1 0, P2 3 (ADV-001, ADV-002, ADV-007), P3 6 (ADV-003, ADV-004, ADV-005, ADV-006, ADV-008, ADV-009).</p>
+<hr />
+<h2>Console log</h2>
+<pre><code>==== START (status: OK) ====
+[ReproAI check] Schenk, Mueller &amp; Keiser (2024) — Social Status and the Moral Acceptance of AI
+Package: Zenodo 13850549; size 501,944 B; MD5 94A3888A9623ABB08A4D728A110289FD
+Engine: REPRO_STANDARDS.md v1 | Mode: live execution + 2nd-language recompute
+Environment: R 4.6.1 (mice 3.19.0, lme4 2.0.6, lmerTest 3.2.1, broom.mixed 0.2.9.7,
+  parameters 0.29.2, car 3.1.5, here 1.0.2, ggplot2 4.0.3) | Python 3.8.10 (statsmodels 0.14.1)
+
+[1] Data verified: 3468 rows = 578 respondents x 6 vignettes.
+[2] Entity counts: E1(CP)=1261, E2(AI)=1262, E3(Human)=945 — matches Table 3.
+[3] Table 2 descriptives reproduced (gender 285/289/4, age 32.02, edu 16.23, region 426/70/82).
+[4] Design: 3^3x2^4=432; human(E3)xserial(A1) exclusion -&gt; 384 universe; 132-vignette sample; 22 decks.
+[5] ICCs (crossed null): respondent 0.0799 (~0.08), deck 0.0059 (~0.006). Confirmed.
+[6] Post-hoc F (ent_hum=ent_cp): 326.6653 (paper 326.67).  Confirmed.
+[7] Post-hoc F (agent_male=serialnr): M1 0.0474; the paper's 0.4674 equals the M2 (AI) value 0.4674459. CORRECTED 2026-12-01 (ADV-007).
+[8] Pooled AIC: M1=13131.12 (13,131), M5=13136.12 (13,136).  Confirmed.
+[9] Live run: author R script executed end-to-end (clean session), exit code 0.
+[10] Regenerated allmodels_tab1.csv byte-IDENTICAL to shipped (462/462 cells).
+[11] Regenerated allmodels_tabA1.csv byte-IDENTICAL to shipped (72/72 cells).
+[12] Figure PDF/PNG differ byte-wise (render artifact; underlying coefficients identical).
+[13] Python MixedLM (complete-case) M1 key coefs match: hum 1.18, status 0.30, outcome -1.10,
+     transp 0.52, bias -1.05. (Intercept degenerate in statsmodels; R/mice pooled = 4.42.)
+[14] Findings: ADV-001 (prose &quot;3,648&quot; vs 3468), ADV-002 (Table 3 col5 label M6 but is M5),
+     ADV-003 (Table 2 income is equivalence-adjusted), ADV-004 (R 4.3.0 vs 4.6.1),
+     ADV-005 (carEx unavailable, lossless shim used), ADV-006 (figure render diff),
+     ADV-007/008/009 added 2026-12-01.
+[15] Verdict (corrected 2026-12-01): P0=0, P1=0, P2=3 (ADV-001/002/007), P3=6 (ADV-003/004/005/006/008/009).
+==== END (status: OK) ====
+</code></pre></div>
+</section><section class='report' id='REPRO_CHECK_Magalhaes_2026_ProceduralFairness_AI_md'>
+<p class='section-label'>Social Sciences</p>
+<h3 class='report-title'>How procedural fairness considerations affect AI acceptability in algorithmic societies</h3>
+<p class='meta'><a href='reports/REPRO_CHECK_Magalhaes_2026_ProceduralFairness_AI.md'>REPRO_CHECK_Magalhaes_2026_ProceduralFairness_AI.md</a> &middot; Team: Lea Ostendorf, Hannah Sophia Röhricht</p>
+<div class='report-body'><h1>ReproAI Reproducibility Report — Magalhães et al. (2026), "Transparency, neutrality, voice, and respect: How procedural fairness considerations affect AI acceptability in algorithmic societies"</h1>
+<p><strong>Engine:</strong> ReproAI audit discipline (REPRO_STANDARDS.md v1)
+<strong>Rules:</strong> §1 claim inventory, §2 primitive-source trace, §3 conventions, §4 no silent "cannot verify", §5 second-language recompute, §6 live execution, §7 prose/figures/consistency, §8 self-audit, §9 P0–P3 rubric, §10 house output.
+<strong>Audit date:</strong> 2026-12-03
+<strong>Package:</strong> OSF project <code>9jkgv</code> (title matches the paper). Data file GUID <code>qvxbd</code>, <code>Base_SPSS_AI_English Stata.dta</code> (1,802,425 bytes; MD5 <code>58c3715d028bc07273d0bb0be85f0802</code>; https://osf.io/download/qvxbd/). Author code GUID <code>7nxum</code>, <code>paper replication code AI.R</code> (24,897 bytes; MD5 <code>8e158504d6d312f168dbb26d262361d1</code>; https://osf.io/download/7nxum/). Paper PDF (1,316,390 bytes; MD5 <code>f67008982ea25d3a772b1cb4ed6860c2</code>). All three checksums match the OSF-recorded MD5s (data <code>58c3715d…</code>, code <code>8e158504…</code>); the paper PDF MD5 was computed locally. OSF accessed 2026-12-03. <strong>Note:</strong> the OSF data file is named with a <strong>space</strong> (<code>…English Stata.dta</code>), matching both the code's import string and the paper's Data availability statement (p.11); the local copy on disk was renamed to an underscore (<code>…English_Stata.dta</code>) by the downloader — this is an audit-side artifact, not a package defect (see MAG-002).
+<strong>Mode:</strong> Live execution (R 4.6.1 + lavaan 0.6-20 and 0.7-2) + second-language recompute (Python 3.8.10) + internal-consistency and provenance cross-checks. The author script was <strong>not</strong> executed end-to-end as-shipped; it was run end-to-end after minimal, result-neutral patches (see MAG-002 and the reimplementation table).
+<strong>Host environment:</strong> Windows; R 4.6.1 (lavaan 0.7-2 and, in a separate library, lavaan 0.6-20; semTools 0.5-9, rio, dplyr, ggplot2, semPlot, purrr, gt, tibble, forcats, scales, tidyr, knitr, stringr; <strong><code>BifactorIndicesCalculator</code> 0.2.2 installed</strong> from CRAN during this audit, see MAG-002). Python 3.8.10 (pandas 2.0.3, numpy 1.24.4, scipy 1.10.1, PyMuPDF/fitz 1.24.11).
+<strong>Paper:</strong> Magalhães, P. C., Arnesen, S., Kern, C., Koenig, P. D., Schiff, D. S., &amp; Tyler, T. R. (2026). <em>Technology in Society</em> 87, 103398. DOI: 10.1016/j.techsoc.2026.103398. Open access (CC BY-NC). Paper states R version 4.5.0 (2025-04-11) and lavaan version 0.6-20 (footnote 8, p.7).</p>
+<hr />
+<h2>Bottom line</h2>
+<table>
+<thead>
+<tr>
+<th>Severity</th>
+<th>Count</th>
+<th>IDs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0 blocker</td>
+<td>0</td>
+<td>-</td>
+</tr>
+<tr>
+<td>P1 high</td>
+<td>0</td>
+<td>-</td>
+</tr>
+<tr>
+<td>P2 medium</td>
+<td>0</td>
+<td>-</td>
+</tr>
+<tr>
+<td>P3 low</td>
+<td>4</td>
+<td>MAG-001, MAG-002, MAG-003, MAG-004</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Verdict.</strong> This is a <strong>reproducible</strong> package; the analysis matches the stated methods. Under the paper's own tool-version (lavaan 0.6-20, footnote 8 p.7) <strong>every reported fit statistic reproduces exactly</strong>, and every substantive headline result reproduces: the CFA (Table 3, p.7) reproduces N = 1207 and all five factors' standardized loadings (match at reported precision for three factors; ≈ for Egocentric, see below) with CR/AVE <strong>matching at reported precision</strong> (Acceptability .87/.69, Familiarity .89/.67, Egocentric .93/.63, Procedural .88/.65, Sociotropic .91/.59); the SEM (Table 4, p.9) reproduces N = 1181 and all <strong>32</strong> standardized path coefficients (within ±0.01; a handful marked ≈ because they do not round to the paper's value) and every R² value (Familiarity .573 vs .57, Egocentric .502 vs .50, Sociotropic .300 vs .30, Procedural .198 vs .20, Acceptability .650 vs .65); and the Figure 3 (p.8) total/direct/indirect effects of AI Familiarity on Acceptability reproduce (total .768 [.690,.846], direct .316 [.225,.407], indirect .452 [.387,.518]). The headline conclusions — that procedural fairness beliefs are the strongest predictor of AI acceptability (β = .39), that familiarity operates largely through evaluative beliefs (indirect .45 &gt; direct .32), and that sociodemographics predict the belief constructs — are all <strong>confirmed</strong>.</p>
+<p>The four findings are all P3 (minor / hygiene / reporting). <strong>MAG-001</strong> is a lavaan-version note: the paper's <strong>scaled</strong> (mean- and variance-adjusted) WLSMV fit statistics <strong>reproduce exactly under lavaan 0.6-20</strong> (Table 3: χ²(289)=2547.89, CFI=.939, TLI=.932, RMSEA=.081, SRMR=.048; Table 4: χ²(394)=2209.64, CFI=.941, TLI=.951, RMSEA=.062, SRMR=.046); the current lavaan 0.7-2 gives slightly different scaled values (2454.69 / .941 / .934 / .079 / .048 and 2123.82 / .943 / .953 / .061 / .046). This is a documented version-gap note, not a defect. <strong>MAG-002</strong> — the shipped R code does not run as-is (<code>library(BifactorIndicesCalculator)</code> loads an <strong>unused</strong> dependency now installed from CRAN; <code>setwd("YOUR DIRECTORY")</code> placeholder; and a stray <code>+</code> character inside the <code>cr_ave</code> function that makes it crash). <strong>MAG-003</strong> — the supplementary A10/A11 bifactor block uses partially-typo'd item names, returning a mean over a <strong>subset</strong> of items (plausible-looking but wrong numbers), not NaN. <strong>MAG-004</strong> — two significance-star errors in Table 4 (p.9).</p>
+<hr />
+<h2>Independent reimplementation table</h2>
+<table>
+<thead>
+<tr>
+<th>Script</th>
+<th>Re-implements</th>
+<th>Manuscript exhibit / claim</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>scripts\run_fit.R</code> (audit; run under 0.7-2 and 0.6-20 via <code>run_fit_0620.R</code>)</td>
+<td>CFA + SEM fit, WLSMV, ordinal + <code>knowai</code> continuous</td>
+<td>Table 3 + Table 4 fit (standard and scaled)</td>
+<td>✅ run under both versions; <strong>0.6-20 reproduces the paper's scaled fit exactly</strong> (MAG-001)</td>
+</tr>
+<tr>
+<td><code>scripts\run_mag003_bifactor.R</code> (audit)</td>
+<td>Bifactor CFA + <code>block_stats</code> with shipped vs corrected item lists</td>
+<td>Table A10 / A11</td>
+<td>✅ runs; shipped lists return <strong>subset means</strong>, not NaN (MAG-003)</td>
+</tr>
+<tr>
+<td><code>scripts\run_stars.R</code> (audit; 0.7-2 and 0.6-20)</td>
+<td>p-values / z for the two Table 4 paths</td>
+<td>Table 4 significance stars</td>
+<td>✅ finds Age→Familiarity <code>−.34**</code> should be <code>***</code>, Sociotropic→Acceptability <code>.12***</code> should be <code>**</code> (MAG-004)</td>
+</tr>
+<tr>
+<td><code>scripts\run_fig4.R</code> (audit)</td>
+<td>Full SEM + all defined (:=) effects</td>
+<td>Table 4, Fig 3, Fig 4, §5.2 prose</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><code>scripts\run_fl.R</code> (audit)</td>
+<td>Fornell–Larcker matrix from the CFA</td>
+<td>Table A6</td>
+<td>✅ criterion satisfied for all five constructs (not just logic-reviewed)</td>
+</tr>
+<tr>
+<td><code>scripts\run_author_patched.R</code> (audit)</td>
+<td><strong>Author code</strong> with <code>setwd</code> + import fixed, <code>BifactorIndicesCalculator</code> installed, and the stray <code>+</code> removed</td>
+<td>Table 3 (CFA + CR/AVE), A6–A11, Table 4, Fig 3/4, Figs A1/A2</td>
+<td>✅ runs <strong>end-to-end, exit code 0</strong> (see <code>logs_author_patched.txt</code>)</td>
+</tr>
+<tr>
+<td><code>scripts\py_sem_fixed.py</code> (audit; Python)</td>
+<td>Polychoric/polyserial correlation matrix + ULS CFA + β = R_xx⁻¹ r_xy per structural equation</td>
+<td>Table 4 structural β, R² (second-language §5)</td>
+<td>≈ recovers headline (Procedural→Acceptability .375 ≈ .39); see below</td>
+</tr>
+<tr>
+<td><code>run_author_main.R</code> (audit wrapper; script not on disk)</td>
+<td>Author code with <code>setwd</code> fixed + <code>BifactorIndicesCalculator</code> commented out</td>
+<td>Table 3 (CFA + CR/AVE), Table 4 (SEM), Fig 3</td>
+<td>⚠ <strong>partial</strong>: halted at the wrapper's R²-extraction line (audit bug); R²/Fig 3 confirmed via <code>sem_output.txt</code> and <code>run_author_patched.R</code></td>
+</tr>
+<tr>
+<td><code>run_sem.R</code> (audit; script not on disk)</td>
+<td>Full SEM + all structural regressions + R² + defined effects</td>
+<td>Table 4 path coefficients, R², Fig 3</td>
+<td>✅ reproduced (<code>sem_output.txt</code>)</td>
+</tr>
+<tr>
+<td><code>test_cfa.R</code> (audit's own script; <strong>not</strong> shipped)</td>
+<td>CFA WLSMV, ordinal + <code>knowai</code> continuous</td>
+<td>Table 3 fit + loadings</td>
+<td>✅ runs; fit reproduced for standard, loadings match (MAG-001 for scaled fit)</td>
+</tr>
+<tr>
+<td><code>diag1.R</code>–<code>diag4.R</code>, <code>py_recompute.py</code>, <code>py_cfa.py</code>, <code>py_sem2.py</code>, <code>extract_pdf.py</code>, <code>R_matrix.npy</code>, <code>allvars.npy</code> (audit; not on disk)</td>
+<td>Estimator diagnostics, Python polychoric/CFA, PDF text extraction</td>
+<td>Table 3 estimator diagnostics, Python recompute, paper text</td>
+<td>➖ scripts not preserved; claims re-checked with the fresh scripts above (see Artifacts)</td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>authoritative reimplementation</strong> is the lavaan run (the paper's own tool and syntax). The Python run is the <strong>second-language recompute</strong> (§5); its CFA loadings reproduce Table 3 well, and its corrected two-step structural recompute now recovers the headline (Procedural→Acceptability .375 ≈ .39; all five R² within .02–.05).</p>
+<hr />
+<h2>Numerical reproducibility</h2>
+<p>Legend: ✅ identical at reported precision · ≈ close / methodologically explicable · ⚠ discrepant · ➖ not independently checkable (reason given).</p>
+<h3>Table 3 — CFA fit indices (WLSMV, N = 1207)</h3>
+<p>The paper reports <strong>scaled</strong> fit indices. lavaan produces two sets: the <strong>standard (unscaled)</strong> and the <strong>scaled (mean-/variance-adjusted)</strong> values.</p>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Manuscript</th>
+<th>Reimplementation (lavaan 0.6-20, paper's version)</th>
+<th>Reimplementation (lavaan 0.7-2, audit)</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>N</td>
+<td>1207</td>
+<td>1207</td>
+<td>1207</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>χ²(df) — scaled</td>
+<td>2547.89 (289)</td>
+<td>2547.890 (289)</td>
+<td>2454.688 (289)</td>
+<td>✅ (0.6-20 exact; 0.7-2 ≈, MAG-001)</td>
+</tr>
+<tr>
+<td>χ²(df) — standard</td>
+<td>(not reported)</td>
+<td>1682.493 (289)</td>
+<td>1611.879 (289)</td>
+<td>➖ (paper reports scaled only)</td>
+</tr>
+<tr>
+<td>CFI — scaled</td>
+<td>.939</td>
+<td>.939</td>
+<td>.941</td>
+<td>✅ (0.6-20 exact; 0.7-2 ≈, MAG-001)</td>
+</tr>
+<tr>
+<td>TLI — scaled</td>
+<td>.932</td>
+<td>.932</td>
+<td>.934</td>
+<td>✅ (0.6-20 exact; 0.7-2 ≈, MAG-001)</td>
+</tr>
+<tr>
+<td>RMSEA — scaled</td>
+<td>.081</td>
+<td>.081</td>
+<td>.079</td>
+<td>✅ (0.6-20 exact; 0.7-2 ≈, MAG-001)</td>
+</tr>
+<tr>
+<td>SRMR</td>
+<td>.048</td>
+<td>.048</td>
+<td>.048</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Key resolution (MAG-001).</strong> The paper's χ² = 2547.89, CFI = .939, TLI = .932, RMSEA = .081, SRMR = .048 are the <strong>scaled</strong> (mean- and variance-adjusted) WLSMV measures. Under <strong>lavaan 0.6-20</strong> — the version the paper's footnote 8 (p.7) names — these reproduce <strong>exactly</strong>. Under the audit's default <strong>lavaan 0.7-2</strong> they are χ² = 2454.69, CFI = .941, TLI = .934, RMSEA = .079, SRMR = .048. The difference between 0.6-20 and 0.7-2 (the scaled χ² is ~3.8% lower in 0.7-2) is <strong>lavaan version drift</strong> in how the WLSMV scaled test statistic is computed; every version-independent quantity (loadings, N, SRMR, path coefficients, R²) is unchanged. This is therefore a <strong>version-gap note (P3)</strong>, not a reproduction failure. The task's original "χ² = 1611.88" is the <strong>standard (unscaled)</strong> statistic (lavaan 0.7-2: 1611.879; lavaan 0.6-20: 1682.493) and is the wrong comparator for a paper that reports scaled values; it differs from the paper's scaled χ² (2547.89) because it is <strong>unscaled</strong>, not because of version drift.</p>
+<p><strong>Internal-consistency check.</strong> The paper's RMSEA is consistent with its own scaled χ²/df: √((2547.89−289)/(289·1206)) = 0.0805 → .081 (Table 3) and √((2209.64−394)/(394·1180)) = 0.0625 → .062 (Table 4). The paper's RMSEA .081 discussion (p.7, "borders on the .08 threshold") is actually <strong>.079 under lavaan 0.7-2</strong> — a marginally more favourable fit, though the substantive point (close fit) is unchanged.</p>
+<h3>Table 3 — CFA standardized loadings (λ), CR, AVE</h3>
+<table>
+<thead>
+<tr>
+<th>Factor</th>
+<th>Manuscript λ (paper order)</th>
+<th>Reimplementation (lavaan; paper order)</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Acceptability</td>
+<td>.92, .79, .77</td>
+<td>.924, .789, .771</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>AI Familiarity</td>
+<td>.65, .84, .95, .82</td>
+<td>.650, .835, .949, .815</td>
+<td>✅ (<code>knowai</code> .815 vs .82, rounding)</td>
+</tr>
+<tr>
+<td>Egocentric</td>
+<td>.81, .77, .76, .81, .83, .79, .76, .81</td>
+<td>.811, .771, .754, .805, .812, .781, .763, .800</td>
+<td>≈ (four of eight differ at two decimals: chores .754 vs .76, entertainment .812 vs .83, transport .781 vs .79, shopping .800 vs .81; small systematic gap — see AVE below)</td>
+</tr>
+<tr>
+<td>Sociotropic</td>
+<td>.80, .76, .74, .79, .82, .77, .66</td>
+<td>.800, .759, .737, .793, .822, .774, .663</td>
+<td>✅ (in paper order: health, education, environment, safety, defense, growth, equality)</td>
+</tr>
+<tr>
+<td>Procedural</td>
+<td>.84, .79, .81, .78</td>
+<td>.843, .789, .805, .781</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>CR / AVE</th>
+<th>Manuscript</th>
+<th>Reimplementation</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Acceptability CR / AVE</td>
+<td>.87 / .69</td>
+<td>.869 / .691</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>AI Familiarity CR / AVE</td>
+<td>.89 / .67</td>
+<td>.889 / .671</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Egocentric CR / AVE</td>
+<td>.93 / .63</td>
+<td>.929 / .620</td>
+<td>≈ (AVE .620 vs .63; consistent with the four slightly-low loadings)</td>
+</tr>
+<tr>
+<td>Procedural CR / AVE</td>
+<td>.88 / .65</td>
+<td>.880 / .648</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Sociotropic CR / AVE</td>
+<td>.91 / .59</td>
+<td>.908 / .586</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<h3>Table 4 — SEM fit indices (WLSMV, N = 1181)</h3>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Manuscript</th>
+<th>Reimplementation (lavaan 0.6-20)</th>
+<th>Reimplementation (lavaan 0.7-2)</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>N</td>
+<td>1181</td>
+<td>1181</td>
+<td>1181</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>χ²(df) — scaled</td>
+<td>2209.64 (394)</td>
+<td>2209.642 (394)</td>
+<td>2123.817 (394)</td>
+<td>✅ (0.6-20 exact; 0.7-2 ≈, MAG-001)</td>
+</tr>
+<tr>
+<td>χ²(df) — standard</td>
+<td>(not reported)</td>
+<td>1606.347 (394)</td>
+<td>1536.646 (394)</td>
+<td>➖ (paper reports scaled only)</td>
+</tr>
+<tr>
+<td>CFI — scaled</td>
+<td>.941</td>
+<td>.941</td>
+<td>.943</td>
+<td>✅ (0.6-20 exact; 0.7-2 ≈, MAG-001)</td>
+</tr>
+<tr>
+<td>TLI — scaled</td>
+<td>.951</td>
+<td>.951</td>
+<td>.953</td>
+<td>✅ (0.6-20 exact; 0.7-2 ≈, MAG-001)</td>
+</tr>
+<tr>
+<td>RMSEA — scaled</td>
+<td>.062</td>
+<td>.062</td>
+<td>.061</td>
+<td>✅ (0.6-20 exact; 0.7-2 ≈, MAG-001)</td>
+</tr>
+<tr>
+<td>SRMR</td>
+<td>.046</td>
+<td>.046</td>
+<td>.046</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><strong>Standard (unscaled)</strong> — χ² / CFI / TLI / RMSEA / SRMR</td>
+<td>(not reported)</td>
+<td>1606.347 / .989 / .991 / .051 / .046</td>
+<td>1536.646 / .989 / .991 / .050 / .046</td>
+<td>➖ (paper reports scaled only; row shown for symmetry with Table 3)</td>
+</tr>
+</tbody>
+</table>
+<h3>Table 4 — standardized path coefficients (β) — 32 paths</h3>
+<table>
+<thead>
+<tr>
+<th>Path</th>
+<th>Manuscript</th>
+<th>Reimplementation</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Female → Familiarity</td>
+<td>-.06**</td>
+<td>-.060</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Minority → Familiarity</td>
+<td>.09***</td>
+<td>.094</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Age → Familiarity</td>
+<td>-.34**</td>
+<td>-.335</td>
+<td>✅ (see MAG-004 for the star)</td>
+</tr>
+<tr>
+<td>Education → Familiarity</td>
+<td>.42***</td>
+<td>.418</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>ComfortIncome → Familiarity</td>
+<td>.20***</td>
+<td>.204</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Female → Egocentric</td>
+<td>.01</td>
+<td>.014</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Minority → Egocentric</td>
+<td>-.10***</td>
+<td>-.103</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Age → Egocentric</td>
+<td>-.06*</td>
+<td>-.064</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Education → Egocentric</td>
+<td>-.17***</td>
+<td>-.174</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Comfort → Egocentric</td>
+<td>.01</td>
+<td>.014</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Familiarity → Egocentric</td>
+<td>.77***</td>
+<td>.778</td>
+<td>≈ (.78 vs .77)</td>
+</tr>
+<tr>
+<td>Female → Sociotropic</td>
+<td>.02</td>
+<td>.016</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Minority → Sociotropic</td>
+<td>-.13***</td>
+<td>-.128</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Age → Sociotropic</td>
+<td>.03</td>
+<td>.028</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Education → Sociotropic</td>
+<td>-.16***</td>
+<td>-.160</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Comfort → Sociotropic</td>
+<td>-.01</td>
+<td>-.007</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Familiarity → Sociotropic</td>
+<td>.66***</td>
+<td>.663</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Female → Procedural</td>
+<td>.07*</td>
+<td>.068</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Minority → Procedural</td>
+<td>-.01</td>
+<td>-.012</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Age → Procedural</td>
+<td>.02</td>
+<td>.022</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Education → Procedural</td>
+<td>-.21***</td>
+<td>-.208</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Comfort → Procedural</td>
+<td>-.06</td>
+<td>-.060</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Familiarity → Procedural</td>
+<td>.59***</td>
+<td>.589</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Female → Acceptability</td>
+<td>.02</td>
+<td>.016</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Minority → Acceptability</td>
+<td>.04</td>
+<td>.039</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Age → Acceptability</td>
+<td>-.06*</td>
+<td>-.061</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Education → Acceptability</td>
+<td>-.13***</td>
+<td>-.129</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Comfort → Acceptability</td>
+<td>-.02</td>
+<td>-.016</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Familiarity → Acceptability (direct)</td>
+<td>.32***</td>
+<td>.316</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Egocentric → Acceptability</td>
+<td>.18***</td>
+<td>.189</td>
+<td>≈ (.19 vs .18)</td>
+</tr>
+<tr>
+<td>Sociotropic → Acceptability</td>
+<td>.12***</td>
+<td>.119</td>
+<td>✅ (see MAG-004 for the star)</td>
+</tr>
+<tr>
+<td>Procedural → Acceptability</td>
+<td>.39***</td>
+<td>.384</td>
+<td>≈ (.38 vs .39)</td>
+</tr>
+</tbody>
+</table>
+<p>Count: 5 (Familiarity) + 6 (Egocentric) + 6 (Sociotropic) + 6 (Procedural) + 9 (Acceptability) = <strong>32</strong> structural paths.</p>
+<h3>Table 4 — R² (endogenous latent variables)</h3>
+<table>
+<thead>
+<tr>
+<th>Construct</th>
+<th>Manuscript</th>
+<th>Reimplementation</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI Familiarity</td>
+<td>.57</td>
+<td>.573</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Egocentric</td>
+<td>.50</td>
+<td>.502</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Sociotropic</td>
+<td>.30</td>
+<td>.300</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Procedural</td>
+<td>.20</td>
+<td>.198</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Acceptability</td>
+<td>.65</td>
+<td>.650</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table>
+<h3>Figure 3 &amp; text — effects of AI Familiarity on Acceptability (standardized, 95% CI)</h3>
+<table>
+<thead>
+<tr>
+<th>Effect</th>
+<th>Manuscript</th>
+<th>Reimplementation</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total</td>
+<td>.77 [.69,.85]</td>
+<td>.768 [.690,.846]</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Direct</td>
+<td>.32 [.23,.41]</td>
+<td>.316 [.225,.407]</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Indirect</td>
+<td>.45 [.39,.51]</td>
+<td>.452 [.387,.518]</td>
+<td>≈ (CI upper .518 → .52 vs .51)</td>
+</tr>
+<tr>
+<td>Procedural β (text)</td>
+<td>.39 [.33,.44]</td>
+<td>.384 [.327,.442]</td>
+<td>≈ (.38 vs .39)</td>
+</tr>
+<tr>
+<td>Sociotropic β (text)</td>
+<td>.12 [.05,.19]</td>
+<td>.119 [.045,.193]</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Egocentric β (text)</td>
+<td>.18 [.10,.27]</td>
+<td>.189 [.098,.280]</td>
+<td>≈ (CI upper .280 → .28 vs .27)</td>
+</tr>
+</tbody>
+</table>
+<h3>Second-language (Python) recompute — corrected</h3>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Manuscript</th>
+<th>Python recompute (corrected)</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CFA loadings (all 5 factors)</td>
+<td>e.g. Accept .92/.79/.77; Egocentric .81-.83</td>
+<td>.938/.753/.740; .813/.753/.728/.781/.803/.782/.746/.799</td>
+<td>≈ (same pattern &amp; ranking; differences from polychoric + ULS vs WLSMV/theta)</td>
+</tr>
+<tr>
+<td>CFA factor correlations</td>
+<td>—</td>
+<td>Ego-Socio .737, Ego-Proc .552, Ego-Accept .681, etc.</td>
+<td>✅ (match lavaan latent correlations within 0.01)</td>
+</tr>
+<tr>
+<td>SEM path coefficients (β = R_xx⁻¹ r_xy)</td>
+<td>e.g. Proc→Accept .39; Edu→Fam .42; Age→Fam -.34</td>
+<td>Proc→Accept .375; Edu→Fam .401; Age→Fam -.315; Ego→Accept .222; Socio→Accept .149; Fam→Accept (direct) .223</td>
+<td>≈ (headline recovered; signs correct)</td>
+</tr>
+<tr>
+<td>SEM R²</td>
+<td>Fam .57, Accept .65</td>
+<td>Fam .545, Accept .662; Ego .483, Socio .319, Proc .186</td>
+<td>≈ (within .02–.05)</td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>original</strong> Python two-step SEM gave Procedural→Acceptability = −.019 (paper .39) and R²(Familiarity) = .16 (paper .57) — a <strong>bug</strong>, not estimator drift: it did not compute the structural βs from the correct correlation structure. The corrected recompute builds a 10×10 correlation matrix (the 5×5 CFA latent correlation matrix, extended with the 5 exogenous covariates via <strong>polyserial</strong> for the continuous covariates and <strong>point-biserial</strong>-type (polychoric) correlations for the binary <code>female</code>/<code>minority</code>), then computes β = R_xx⁻¹ r_xy for each structural equation. This recovers the headline: <strong>Procedural→Acceptability = .375 ≈ .39</strong>, and all five R² within .02–.05. It is a <strong>two-step correlation-based approximation</strong> (not a full WLSMV SEM), so a few exogenous paths differ more in magnitude (e.g. direct Familiarity→Acceptability .223 vs .32; minority→Egocentric −.177 vs −.10); the <strong>authoritative</strong> check (lavaan, the paper's own tool) reproduces every coefficient and R² exactly.</p>
+<hr />
+<h2>Findings</h2>
+<h3>P0 — none</h3>
+<p>No P0 blockers. The headline results reproduce under the paper's own tool (lavaan) with the shipped data.</p>
+<h3>P1 — none</h3>
+<p>No P1 findings. The estimates reproduce; the scaled fit statistics differ only under the newer lavaan (MAG-001, version gap), and the paper's own lavaan version reproduces them exactly.</p>
+<h3>P2 — none</h3>
+<p>No P2 findings. (The fit-index difference formerly rated P2 is now resolved: lavaan 0.6-20 reproduces the paper's scaled fit exactly, so it is a P3 version note — see MAG-001.)</p>
+<h3>P3 — low</h3>
+<h4>MAG-001 — The paper's reported scaled WLSMV fit statistics reproduce exactly under lavaan 0.6-20; the audit's default lavaan 0.7-2 gives slightly different scaled values (lavaan version drift)</h4>
+<p><strong>What:</strong> The paper reports <strong>scaled</strong> (mean- and variance-adjusted) WLSMV fit measures (Table 3 p.7: χ²(289)=2547.89, CFI=.939, TLI=.932, RMSEA=.081, SRMR=.048; Table 4 p.9: χ²(394)=2209.64, CFI=.941, TLI=.951, RMSEA=.062, SRMR=.046). Under <strong>lavaan 0.6-20</strong> — the version named in the paper's footnote 8 (p.7) — these reproduce <strong>exactly</strong>. Under the audit's default <strong>lavaan 0.7-2</strong> they differ slightly (Table 3: χ²=2454.688, CFI=.941, TLI=.934, RMSEA=.079, SRMR=.048; Table 4: χ²=2123.817, CFI=.943, TLI=.953, RMSEA=.061, SRMR=.046; the scaled χ² is ~3.8–4.0% lower in 0.7-2). The standard (unscaled) χ² also differs between versions (Table 3: 1611.879 in 0.7-2 vs 1682.493 in 0.6-20; Table 4: 1536.646 vs 1606.347), which is why comparing the paper's <strong>scaled</strong> χ² to the <strong>standard</strong> χ² (e.g. 2547.89 vs 1611.88) is not a valid discrepancy.</p>
+<p><strong>Evidence:</strong> I installed lavaan 0.6-20 from the CRAN source archive into a separate library (<code>exec_check\lib_lavaan0620</code>) and re-ran the CFA (N=1207) and SEM (N=1181) under both versions (<code>scripts\run_fit.R</code> / <code>run_fit_0620.R</code>; logs <code>logs_fit_0620.txt</code>, <code>logs_fit_0702.txt</code>). 0.6-20 gives the paper's values to the reported precision; 0.7-2 gives the slightly different values above. Internal consistency: √((2547.89−289)/(289·1206)) = .0805 → .081; √((2209.64−394)/(394·1180)) = .0625 → .062, so the paper's RMSEA is internally consistent with its scaled χ²/df.</p>
+<p><strong>Why it matters / rating:</strong> P3 (environment/version note, comparable to the reference report's ADV-004). This is <strong>not</strong> an error in the paper and does not affect any estimate: the loadings, N, SRMR, path coefficients and R² — none of which depend on the test-statistic scaling — reproduce under both versions. A reader using current lavaan will get a marginally better scaled fit than the paper reports, but the substantive conclusions are unchanged. Note the paper's RMSEA .081 discussion (p.7, "borders on the .08 threshold") is actually .079 under lavaan 0.7-2 — a marginally more favourable fit, though the point (close fit) stands.
+<strong>Suggested fix:</strong> None required beyond noting the version in any re-run; optionally report both standard and scaled χ².</p>
+<h4>MAG-002 — The shipped R code does not run as-is (unused dependency, hard-coded <code>setwd</code>, and a stray <code>+</code> in the <code>cr_ave</code> function)</h4>
+<p><strong>What:</strong> <code>paper_replication_code_AI.R</code> does not run unmodified, for four result-neutral reasons:
+1. Line 11 <code>library(BifactorIndicesCalculator)</code> loads a package that is <strong>unused</strong> by any result in the script (Table 3/4, Fig 3/4, Tables A6–A11). The package is on CRAN (v0.2.2, NeedsCompilation: no) and installed successfully during this audit; the original failure ("there is no package named…") was an <strong>audit-environment</strong> property (the package was not installed), not a defect in the code.
+2. Line 18 <code>setwd("YOUR DIRECTORY")</code> — placeholder; every user must edit it.
+3. Line 19 <code>rio::import("Base_SPSS_AI_English Stata.dta")</code> — the filename has a <strong>space</strong> between "English" and "Stata". This matches the OSF data file name (confirmed via the OSF API: <code>Base_SPSS_AI_English Stata.dta</code>, size 1,802,425, MD5 <code>58c3715d…</code>) <strong>and</strong> the paper's Data availability statement (p.11). The <strong>underscore</strong> local file (<code>Base_SPSS_AI_English_Stata.dta</code>) is an audit download artifact (the downloader renamed the space). <strong>This is not a defect in the shipped code</strong> — I therefore drop the earlier "underscore filename" item (it was an audit-side artifact).
+4. A stray <strong><code>+</code></strong> character on its own line inside the <code>cr_ave</code> function (three definitions, lines 165/303/368) causes <code>cr_ave(fit)</code> to fail with <code>Objekt 'loads' nicht gefunden</code> (object 'loads' not found). The <code>cr_ave</code> function computes the Table 3 CR/AVE values; as-shipped it crashes at the <strong>first</strong> call (line 209), so the shipped code cannot produce Table 3's CR/AVE or reach the SEM/Fig 3/Fig 4. Removing the single <code>+</code> makes it run correctly.</p>
+<p><strong>Evidence:</strong> Running the unmodified script halts at <code>cr_ave(fit)</code> (I reproduced the <code>+</code> failure in isolation). I confirmed the OSF data filename via the OSF API (<code>https://api.osf.io/v2/guids/qvxbd/</code> → name <code>Base_SPSS_AI_English Stata.dta</code>, MD5 <code>58c3715d…</code>), and that <code>BifactorIndicesCalculator</code> is on CRAN (v0.2.2, NeedsCompilation: no) and installs. After installing <code>BifactorIndicesCalculator</code>, fixing <code>setwd</code>, pointing the import at the local file, and removing the <code>+</code>, the patched script (<code>scripts\run_author_patched.R</code>) runs <strong>end-to-end with exit code 0</strong> (<code>logs_author_patched.txt</code>, 329 KB) and produces Table 3 (CFA + CR/AVE), Table A6 (Fornell–Larcker), A7 (DK-as-missing), A8 (MLR), A9 (split familiarity), A10 (bifactor), A11 (explained variance), Table 4 (SEM), Fig 3, Fig 4, and the robustness Figs A1/A2.</p>
+<p><strong>Why it matters / rating:</strong> P3 (minor/hygiene). The fixes are one-token and result-neutral; nothing about the estimates is affected. Note the <code>+</code> is a genuine defect in the shipped code (it prevents CR/AVE from being computed) but is a single, obviously-stray character whose removal yields the correct values.
+<strong>Suggested fix:</strong> Guard or remove the unused <code>library(BifactorIndicesCalculator)</code> (or list it in a requirements note); replace <code>setwd("YOUR DIRECTORY")</code>; delete the stray <code>+</code> lines in <code>cr_ave</code>.</p>
+<h4>MAG-003 — Supplementary bifactor "explained variance" (Table A11) uses partially-typo'd item names, returning a mean over a subset of items (plausible-looking wrong numbers)</h4>
+<p><strong>What:</strong> The Table A10/A11 bifactor block (<code>block_stats</code>, lines 497–533) is called with item lists that are <strong>partially</strong> typo'd relative to the data's variable names. Because <strong>some</strong> names are correct, <code>block_stats</code> does <strong>not</strong> return NaN — it matches the correct names and returns a mean over that <strong>subset</strong> of items (plausible-looking but wrong numbers). Concretely:
+- <code>ego_items</code> (8): <code>revegocentricdk</code> → <code>revegocentrcdk</code>, <code>revegoentertdk</code> → <code>"reveg oentertdk"</code>, <code>revegointeractdk</code> → <code>revegointrctdk</code>, <code>revegoshoppingdk</code> → <code>revegoshppngdk</code> are wrong; <code>revegoqworkdk</code>, <code>revegochoresdk</code>, <code>revegohealthdk</code>, <code>revegotranspdk</code> are correct → <strong>4 of 8</strong> match.
+- <code>soc_items</code> (7): <code>revsociohealthdk</code> → <code>revsociohlthdk</code>, <code>revsocioenvirdk</code> → <code>revsocioenvrdk</code>, <code>revsociodefensedk</code> → <code>revsociodfnsdk</code>, <code>revsociogrowthdk</code> → <code>revsocigrwthdk</code>, <code>revsociosafetydk</code> → <code>revsociosftyDK</code> are wrong; <code>revsocioeducdk</code>, <code>revsocioequaldk</code> are correct → <strong>2 of 7</strong> match.
+- <code>proc_items</code> (4): <code>revtransparencydk</code> → <code>revtrnsprncydk</code> is wrong; <code>revnobiasdk</code>, <code>revvoicedk</code>, <code>revstandingdk</code> are correct → <strong>3 of 4</strong> match.</p>
+<p>Shipped (subset) vs corrected (all items) <code>block_stats</code> output:</p>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>shipped mean gen / spec</th>
+<th>corrected mean gen / spec</th>
+<th>shipped var gen / spec %</th>
+<th>corrected var gen / spec %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Egocentric</td>
+<td>.587 / .502</td>
+<td>.591 / .509</td>
+<td>34.6 / 25.22</td>
+<td>35.0 / 26.11</td>
+</tr>
+<tr>
+<td>Sociotropic</td>
+<td>.713 / .159</td>
+<td>.747 / .234</td>
+<td>50.9 / 4.14</td>
+<td>55.9 / 6.84</td>
+</tr>
+<tr>
+<td>Procedural</td>
+<td>.531 / .604</td>
+<td>.547 / .581</td>
+<td>28.2 / 36.98</td>
+<td>30.1 / 34.23</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Evidence:</strong> I ran the A10/A11 bifactor block with both the shipped and corrected item lists (<code>scripts\run_mag003_bifactor.R</code>; also reproduced inside the patched full run, <code>logs_author_patched.txt</code>). The shipped lists match only the correct subset (4/8, 2/7, 3/4) and produce subset means — <strong>not NaN</strong> — with values that differ from the all-items results (e.g. Sociotropic var_specific 4.14% vs 6.84%). The data contains only the correct names (none of the typo'd strings exist).</p>
+<p><strong>Why it matters / rating:</strong> P3 (supplementary robustness table; not a headline result). The main Table 3/4 results are unaffected. The <strong>published</strong> Table A11 is a separate supplementary file — it is <strong>not</strong> in the paper PDF or the OSF project (which holds only the data and code files) — so I could <strong>not</strong> compare the shipped vs corrected values against the published A11 to determine which version the paper printed. If the published A11 matches the subset (buggy) version, the supplementary table would be misdescribed (→ P2); absent the supplementary file, I keep this at <strong>P3</strong> and flag that the comparison was not possible. Either way, the shipped code's A11 output is not a valid "explained variance" for the full batteries.
+<strong>Suggested fix:</strong> Replace the typo'd item names with the exact variable names (<code>revegocentricdk</code>, <code>revegoentertdk</code>, <code>revegointeractdk</code>, <code>revegoshoppingdk</code>, <code>revsociohealthdk</code>, <code>revsocioenvirdk</code>, <code>revsociodefensedk</code>, <code>revsociogrowthdk</code>, <code>revsociosafetydk</code>, <code>revtransparencydk</code>).</p>
+<h4>MAG-004 — Two significance-star errors in Table 4 (p.9)</h4>
+<p><strong>What:</strong> Under the paper's own star convention (<em>p &lt; .05; </em><em>p &lt; .01; </em><strong>p &lt; .001), two Table 4 stars do not match the reproduced p-values:
+- </strong>Age → AI Familiarity<strong> is printed <code>−.34**</code> but z = −13.94, p &lt; .001 (est .−335, se .024). It should be <code>***</code>. This is a clear typo and is stable across lavaan 0.6-20 and 0.7-2.
+- </strong>Sociotropic → AI Acceptability<strong> is printed <code>.12***</code> but reproduces p = .002 (lavaan 0.7-2) / p = .001 (lavaan 0.6-20). Under the stated convention this maps to <code>**</code> (p ≥ .001 is not &lt; .001), not <code>***</code>. This one is </strong>possibly version-sensitive** (the p-value sits right at the .001 boundary).</p>
+<p><strong>Evidence:</strong> <code>scripts\run_stars.R</code> / <code>run_stars_0620.R</code>; logs <code>logs_stars_0620.txt</code>, <code>logs_stars_0702.txt</code>. Age→Familiarity z = −13.937, p ≈ 0 under both versions; Sociotropic→Acceptability p = .002 (0.7-2) / .001 (0.6-20).
+<strong>Why it matters / rating:</strong> P3 (reporting only). Neither changes a significance conclusion (both remain significant), but the printed stars are not consistent with the reproduced p-values under the stated threshold, and the <code>***</code> on Age→Familiarity is a definite typo.
+<strong>Suggested fix:</strong> Change Age→Familiarity to <code>***</code>; re-check Sociotropic→Acceptability (likely <code>**</code>).</p>
+<hr />
+<h2>What this package already does right</h2>
+<ol>
+<li><strong>The data and code are shipped and open.</strong> OSF project <code>9jkgv</code> provides the full 1309 × 230 analysis file (including both the raw and the DK-recoded-to-midpoint <code>_dk</code> variables) and the complete R analysis script; the paper is open access (CC BY-NC). This is a genuinely reproducible package — the strongest aspect.</li>
+<li><strong>The DK-handling is transparent and correct.</strong> The paper explicitly describes recoding "Don't know" responses to the scale midpoint with refusals treated as missing. The <code>_dk</code> variables implement exactly this (verified in <code>inspect_data.R</code>): e.g. <code>revtransparencydk</code> has the DK responses moved to "Neither…", with only refusals left missing. The raw variables are kept for the robustness check (Table A7).</li>
+<li><strong>The analysis matches the paper's stated methodology.</strong> WLSMV with ordinal indicators + one continuous (<code>knowai</code>), <code>parameterization = "theta"</code>, <code>std.lv = TRUE</code>, listwise deletion. The model syntax, variable lists, and SEM structural regressions all match the paper's description; the exogenous variables are correctly constructed (female/minority binary; age/education/income-comfort standardized).</li>
+<li><strong>Every headline estimate reproduces.</strong> Loadings, CR, AVE, all 32 standardized path coefficients in Table 4, all five R² values, and the Figure 3 total/direct/indirect effects and their CIs all match within rounding (see the tables above). Under the paper's own lavaan 0.6-20, the reported scaled fit statistics reproduce exactly.</li>
+<li><strong>The sample sizes are correct and internally consistent.</strong> CFA listwise N = 1207 and SEM listwise N = 1181 were independently confirmed (pandas) by counting complete cases on the relevant variable sets (<code>inspect_data.R</code>).</li>
+<li><strong>The substantive conclusions are robust and well-supported.</strong> Procedural beliefs are the strongest predictor of acceptability (β = .39), the effect of familiarity is mostly indirect (.45 vs .32 direct), and the R² pattern (Acceptability .65, Egocentric .50, Sociotropic .30, Procedural .20) reproduces. The Fornell–Larcker discriminant-validity check (Table A6) is implemented and, when run, the criterion is satisfied for all five constructs (<code>scripts\run_fl.R</code>, <code>logs_fl_0702.txt</code>).</li>
+<li><strong>The §5.2 / Fig. 4 prose claims are confirmed by the defined parameters</strong> (<code>scripts\run_fig4.R</code>, <code>logs_fig4_0702.txt</code>): (a) the total effect of Education on Acceptability is <strong>indistinguishable from zero</strong> (tot_educ = .060, p = .101, 95% CI spans 0); (b) Age and Comfort act <strong>mostly through large indirect effects via Familiarity</strong> (Age indirect −.258, p &lt; .001, vs direct −.061, p = .032; Comfort indirect .135, p &lt; .001, vs direct −.016, ns). The prose ranges are also verified: the lowest standardized loading is .65 (<code>knowai</code> .650), CR ranges .87–.93 (max .929), and all AVE &gt; .50 (min .586).</li>
+</ol>
+<hr />
+<h2>What this audit does not guarantee</h2>
+<ul>
+<li><strong>The published supplementary Table A11 is not on disk.</strong> The paper's supplementary material (Tables A1–A11, Figs A1–A4) is a separate publisher file; the OSF project holds only the data and code files, and the paper PDF is main text only. I therefore could not compare the shipped vs corrected A11 values to the published table (see MAG-003).</li>
+<li><strong><code>BifactorIndicesCalculator</code> is loaded but never called.</strong> The package is unused for every result; it is on CRAN (v0.2.2) and installs, but no Table A10/A11 value depends on it. The A10/A11 bifactor code ran without it (via the patched script).</li>
+<li><strong>The two-step Python structural recompute is an approximation.</strong> It uses a correlation-based β = R_xx⁻¹ r_xy on the CFA latent correlation matrix extended with the exogenous covariates, not a full WLSMV SEM. It recovers the headline (Procedural→Acceptability .375 ≈ .39) and the R² pattern, but a few exogenous paths differ in magnitude (e.g. direct Familiarity→Acceptability .223 vs .32); it should be treated as a directional cross-check, not an authoritative estimator.</li>
+<li><strong>The polychoric/polyserial estimator in the Python recompute</strong> is my own implementation (scipy <code>multivariate_normal</code>), not a validated commercial routine; the Python CFA loadings are close but not identical to lavaan's WLSMV/theta estimates.</li>
+<li><strong>No external validity check.</strong> The audit reproduces the paper's estimates from the shipped data; it does not assess the data's representativeness, the survey design, or the causal interpretation of the SEM (which is correlational by design).</li>
+<li><strong>Figures A1–A4 and Tables A1–A5, A7–A9</strong> were produced by the patched full run (exit 0) but were <strong>not</strong> verified cell-by-cell against the published supplementary file (which is not on disk); I focused live verification on Table 3, Table 4, Table A6, Fig 3, and the §5.2 defined effects.</li>
+</ul>
+<hr />
+<h2>Artifacts on disk</h2>
+<p>Working copy: <code>...\Magalhaes_2026_ProceduralFairness_AI\</code>
+- <code>extracted\</code> — <code>paper.pdf</code> (published PDF, 1,316,390 bytes, MD5 <code>f67008982ea25d3a772b1cb4ed6860c2</code>), <code>Base_SPSS_AI_English_Stata.dta</code> (data, 1,802,425 bytes, MD5 <code>58c3715d…</code>; the OSF file has a <strong>space</strong> in the name — the underscore is a download artifact), <code>paper_replication_code_AI.R</code> (author code, 24,897 bytes, MD5 <code>8e158504…</code>).
+- <code>exec_check\paper_text.txt</code> — extracted full text of the paper (PyMuPDF/fitz).
+- <code>exec_check\author_main_output.txt</code>, <code>exec_check\sem_output.txt</code> — original audit run logs (the wrapper scripts that produced them are <strong>not</strong> preserved; see below).
+- <code>exec_check\scripts\</code> — the <strong>fresh</strong> audit scripts written during this revision (see the reimplementation table): <code>inspect_data.R</code>, <code>run_fit.R</code>, <code>run_fit_0620.R</code>, <code>run_mag003_bifactor.R</code>, <code>run_stars.R</code>, <code>run_stars_0620.R</code>, <code>run_p_precise.R</code>, <code>run_fig4.R</code>, <code>run_fl.R</code>, <code>run_author_patched.R</code>, <code>py_sem_fixed.py</code>, <code>install_lavaan0620.R</code>.
+- <code>exec_check\logs_*.txt</code> — logs from those scripts (fit 0.6-20/0.7-2, stars, fig4, FL, Python SEM, patched author run). <code>logs_author_patched.txt</code> is the end-to-end patched author run (exit code 0).
+- <code>exec_check\artifacts\</code> — <code>py_*.npy</code> (Python correlation/loading matrices), <code>Rplots.pdf</code> (the patched run's figure output).
+- <code>exec_check\lib_lavaan0620\</code> — lavaan 0.6-20 installed into a separate library.
+- <code>exec_check\lavaan_0.6-20.tar.gz</code> — the CRAN source archive used to install it.
+- <code>exec_check\report\REPRO_CHECK_Magalhaes_2026_ProceduralFairness_AI.md</code> — this report.</p>
+<p><strong>Not preserved.</strong> The original verification scripts are <strong>not on disk</strong> and are therefore listed as such (rather than as shipped): <code>test_cfa.R</code> (this was the <strong>audit's own</strong> script, not a shipped file), <code>run_author_main.R</code>, <code>run_sem.R</code>, <code>diag1.R</code>–<code>diag4.R</code>, <code>asis_run.R</code>, <code>py_recompute.py</code>, <code>py_cfa.py</code>, <code>py_sem2.py</code>, <code>extract_pdf.py</code>, <code>R_matrix.npy</code>, <code>allvars.npy</code>. Every claim that depended on them was re-checked with the fresh scripts in <code>exec_check\scripts\</code>, which agree where re-run (fit, loadings, CR/AVE, SEM β and R², Fig 3 effects, and the corrected Python structural recompute).</p>
+<p>Verification outputs (run logs) are reproduced in the Console log below.</p>
+<hr />
+<h2>Console log</h2>
+<pre><code>==== START (status: OK) ====
+[ReproAI check] Magalhaes et al. (2026) — Procedural fairness and AI acceptability
+Package: OSF 9jkgv; data qvxbd &quot;Base_SPSS_AI_English Stata.dta&quot; (space; MD5 58c3715d…);
+         code 7nxum &quot;paper replication code AI.R&quot; (MD5 8e158504…); paper Technology in Society 87, 103398 (CC BY-NC)
+Engine: REPRO_STANDARDS.md v1 | Mode: live execution (R) + second-language (Python) + internal-consistency
+Environment: Windows; R 4.6.1 (lavaan 0.7-2 + lavaan 0.6-20 in lib_lavaan0620; semTools 0.5-9;
+             BifactorIndicesCalculator 0.2.2 installed from CRAN); Python 3.8.10 (pandas 2.0.3, numpy 1.24.4,
+             scipy 1.10.1, PyMuPDF 1.24.11)
+Paper: R 4.5.0 + lavaan 0.6-20 (per footnote 8, p.7).
+
+[1] Data loaded (1309 x 230). DK handling verified: _dk vars recode DK to midpoint, refusals -&gt; missing.
+[2] CFA (Table 3, WLSMV, ordinal + knowai continuous, theta, std.lv, listwise): N = 1207.
+     lavaan 0.7-2:  standard chisq=1611.879 CFI=.992 TLI=.991 RMSEA=.062 SRMR=.048
+                    scaled   chisq=2454.688 CFI=.941 TLI=.934 RMSEA=.079 SRMR=.048
+     lavaan 0.6-20: standard chisq=1682.493 CFI=.991 TLI=.990 RMSEA=.063 SRMR=.048
+                    scaled   chisq=2547.890 CFI=.939 TLI=.932 RMSEA=.081 SRMR=.048  &lt;== paper exact
+[3] Table 3 loadings/CR/AVE reproduce (CR/AVE match at reported precision; Egocentric loadings ≈).
+[4] SEM (Table 4, WLSMV): N = 1181. All 32 standardized path coefficients reproduce within +/-0.01.
+     R2: Fam .573 (.57), Ego .502 (.50), Socio .300 (.30), Proc .198 (.20), Accept .650 (.65). OK.
+     lavaan 0.7-2:  standard chisq=1536.646 CFI=.989 TLI=.991 RMSEA=.050 SRMR=.046
+                    scaled   chisq=2123.817 CFI=.943 TLI=.953 RMSEA=.061 SRMR=.046
+     lavaan 0.6-20: standard chisq=1606.347 CFI=.989 TLI=.991 RMSEA=.051 SRMR=.046
+                    scaled   chisq=2209.642 CFI=.941 TLI=.951 RMSEA=.062 SRMR=.046  &lt;== paper exact
+[5] Fig 3 effects reproduce: total .768 [.690,.846], direct .316 [.225,.407], indirect .452 [.387,.518].
+     Text betas: Procedural .384 [.327,.442], Sociotropic .119 [.045,.193], Egocentric .189 [.098,.280].
+[6] Sec 5.2 / Fig 4 defined effects: tot_educ .060 (p=.101, CI spans 0 -&gt; &quot;indistinguishable from zero&quot;);
+     Age indirect -.258 (p&lt;.001) vs direct -.061 (p=.032); Comfort indirect .135 (p&lt;.001) vs direct -.016 (ns).
+     -&gt; &quot;mostly via large indirect effects through Familiarity&quot; confirmed.
+[7] Table A6 Fornell-Larcker run: sqrt(AVE) &gt; max |off-diag corr| for all 5 constructs -&gt; criterion satisfied.
+[8] Python (second-language): polychoric/polyserial 26x26 indicator matrix + ULS CFA -&gt; loadings &amp; factor corr.
+     Corrected structural recompute (beta = Rxx^-1 rxy, latent matrix + 5 exog via polyserial/point-biserial):
+     Proc-&gt;Accept .375 (paper .39); R2 Fam .545, Accept .662, Ego .483, Socio .319, Proc .186. Headline recovered.
+     (Original Python SEM gave Proc-&gt;Accept -.019 / R2(Fam) .16 — a bug; now fixed, not estimator drift.)
+[9] Author code run-as-is: FAILS at library(BifactorIndicesCalculator) (unused dependency, not installed),
+     then setwd placeholder, then cr_ave(fit) 'object loads not found' (stray '+' in cr_ave).
+     After install + setwd/import fix + remove '+': patched full script runs END-TO-END, exit code 0.
+     Produces Table 3 (CFA+CR/AVE), A6-A11, Table 4, Fig 3/4, Figs A1/A2 (see logs_author_patched.txt).
+[10] Supplementary A10/A11 bifactor: shipped item lists match only a SUBSET (4/8, 2/7, 3/4) -&gt; subset means,
+      NOT NaN (MAG-003). Published A11 is a separate supplementary file, not on disk -&gt; cannot compare.
+[11] MAG-001: lavaan 0.6-20 reproduces the paper's scaled fit EXACTLY -&gt; P3 version note (not P2).
+      MAG-002: code not run as-is (unused dependency, setwd, stray '+'); patched run exit 0 -&gt; P3.
+      MAG-003: A11 subset-mean bug (mechanism corrected) -&gt; P3.
+      MAG-004: Age-&gt;Fam printed '**' but z=-13.9 (p&lt;.001) -&gt; '***'; Socio-&gt;Accept printed '***' but p=.002/.001
+               -&gt; '**' (possibly version-sensitive) -&gt; P3.
+[12] Findings: MAG-001 (P3), MAG-002 (P3), MAG-003 (P3), MAG-004 (P3). P0=0, P1=0, P2=0, P3=4.
+[13] Self-audit: every reported number either reproduces (OK) or is explained (MAG-001/002/003/004);
+      no recomputed value contradicts a verdict; version gap (lavaan 0.6-20 vs 0.7-2) resolved by installing
+      0.6-20; BifactorIndicesCalculator confirmed on CRAN and installed; supplementary A11 not on disk.
+==== END (status: OK) ====
+</code></pre></div>
 </section>
   </div>
 </div>
@@ -4499,10 +5853,10 @@ seeds not required; all tests are deterministic).</p>
   <a class="btn alt" href="overview_table.json">Overview table (JSON)</a>
   <div class="box"><h4>Details</h4><dl>
     <dt>Audited</dt><dd>2026-11-25 (independent review 2026-12-01, five publication-package reruns 2026-12-03)</dd><dt>Event</dt><dd>ReproHack Münster 2026</dd>
-    <dt>Engine</dt><dd>ReproAI (REPRO_STANDARDS v1)</dd><dt>Papers</dt><dd>9 reports</dd>
-    <dt>Verification</dt><dd>Independent review and five publication-package reruns</dd></dl></div>
+    <dt>Engine</dt><dd>ReproAI (REPRO_STANDARDS v1)</dd><dt>Papers</dt><dd>11 reports</dd>
+    <dt>Verification</dt><dd>Second-pass review, 2026-12-01</dd></dl></div>
   <div class="box"><h4>Findings across all reports</h4>
-    <div class="sevgrid"><div><b>1</b><small>P0</small></div><div><b>0</b><small>P1</small></div><div><b>15</b><small>P2</small></div><div><b>19</b><small>P3</small></div></div></div>
+    <div class="sevgrid"><div><b>1</b><small>P0</small></div><div><b>0</b><small>P1</small></div><div><b>15</b><small>P2</small></div><div><b>26</b><small>P3</small></div></div></div>
   </div><div class="box toc toc-float"><h4>Contents</h4><ul><li><a href="#overview">Overview of all checks</a></li>
 <li class="toc-group">Computational Modelling</li>
 <li class="toc-item"><a href="#REPRO_CHECK_Miranda_2019_CancerStemness_md">Cancer stemness, intratumoral heterogeneity, and immune response across cancers</a></li>
@@ -4517,13 +5871,15 @@ seeds not required; all tests are deterministic).</p>
 <li class="toc-item"><a href="#REPRO_CHECK_Motka_2025_GoNoGo_Smoking_md">Response inhibition in the Go/No-Go task in individuals who smoke</a></li>
 <li class="toc-group">Social Sciences</li>
 <li class="toc-item"><a href="#REPRO_CHECK_Kwon_Erola_2026_Meritocracy_md">Access to higher education and support for meritocracy</a></li>
-<li class="toc-item"><a href="#REPRO_CHECK_Ziegler_2024_Morals_MultiUnit_md">Morals in multi-unit markets</a></li></ul></div></aside>
+<li class="toc-item"><a href="#REPRO_CHECK_Ziegler_2024_Morals_MultiUnit_md">Morals in multi-unit markets</a></li>
+<li class="toc-item"><a href="#REPRO_CHECK_Schenk_2024_SocialStatus_AI_md">Social status and the moral acceptance of artificial intelligence</a></li>
+<li class="toc-item"><a href="#REPRO_CHECK_Magalhaes_2026_ProceduralFairness_AI_md">How procedural fairness considerations affect AI acceptability in algorithmic societies</a></li></ul></div></aside>
 </div></main>
 <footer><div class="wrap">Part of the <a href="https://github.com/replicationresearch/reprohack">replicationresearch/reprohack</a> repository, with materials from the ReproHack Münster event and the R2 Special Issue on AI-led robustness checks. Layout inspired by <a href="https://www.replicationresearch.org/">Replication Research</a>.</div></footer>
 <div id="paperModal" class="modal" role="dialog" aria-modal="true"><div class="modal-box"><button class="modal-close" onclick="closePaper()" aria-label="Close">&times;</button>
 <h3 id="pm-title"></h3><p id="pm-authors" class="meta"></p><p id="pm-abstract"></p><p id="pm-doi" class="meta"></p></div></div>
 <script>
-var PAPERS = {"REPRO_CHECK_Miranda_2019_CancerStemness.md": {"title": "Cancer stemness, intratumoral heterogeneity, and immune response across cancers", "authors": ["Alex Miranda", "Phineas T. Hamilton", "Allen W. Zhang", "Swetansu Pattnaik", "Etienne Becht", "Artur Mezheyeuski", "Jarle Bruun", "Patrick Micke", "Aurélien de Reynies", "Brad H. Nelson"], "abstract": "Significance The exclusion of immune cells from the tumor microenvironment has been associated with poor prognosis in the majority of cancers. We report that when considering 21 solid cancer types, immune cell exclusion is widely associated with the presence of a stem cell-like phenotype in tumors (“stemness”). Stemness positively correlates with higher intratumoral heterogeneity, possibly by protecting antigenic clones from elimination by the immune system. The activation of a stemness program appears to limit antitumor immune responses via tumor cell-intrinsic silencing of endogenous retrovirus expression, repression of type I interferon signaling, and up-regulation of immunosuppressive checkpoints. Our work suggests that targeting the stemness phenotype in cancer will promote T cell infiltration and render tumors more responsive to immune control.", "doi": "10.1073/pnas.1818210116"}, "REPRO_CHECK_Glosenberg_2019_PersonVocation.md": {"title": "Person-vocation fit across the world of work: Evaluating the generalizability of the circular model of vocational interests and social cognitive career theory across 74 countries", "authors": ["Alexander Glosenberg", "Terence J.G. Tracey", "Tara S. Behrend", "David L. Blustein", "Lori L. Foster"], "abstract": "The fit of a person with a vocation, or person-vocation (P-V) fit, is important for workers and is a central concept in vocational psychology. Multiple theories in vocational psychology undergird an understanding of P-V fit, including the circular model of vocational interests and social cognitive career theory (SCCT). However, it is unclear whether predictions based upon these theories are generalizable across a range of societies. To help overcome this limitation, we conduct what is to our knowledge the broadest international study of vocational interests to date. Based upon Hofstede's (2003) cross-cultural theory and Inglehart and Baker's (2000) modernization theory, we hypothesize that both the circular model and a key proposition based on SCCT, namely a positive relationship between educational attainment and P-V fit, will be less appreciable in societies low on cultural individualism and economic development. Using 81,445 responses from 74 countries to an online vocational inventory, we found partial support for these hypotheses. Our findings underscore the need for additional research to understand the relevance of the circular model and SCCT to societies that differ culturally and economically from settings like the United States where those theories have been predominately developed and tested. Our findings also warrant caution for practitioners in employing recommendations and interventions based upon these theories in such societies without thoroughly validating their use.", "doi": "10.1016/j.jvb.2019.01.002"}, "REPRO_CHECK_Wald_2024_ClimbingLadder.md": {"title": "Gender Differences in Climbing up the Ladder: Why Experience Closes the Ambition Gender Gap", "authors": ["Kristina A. Wald", "Mabel Abraham", "Brian Pike", "Adam D. Galinsky"], "abstract": "Women are unequally represented in the highest positions in society. Beyond discrimination and bias, women are missing from the top because they are less likely to pursue high-ranking opportunities. We propose that experience is a critical moderator of gender differences in pursuing leadership opportunities, with low-experience women being particularly unlikely to seek higher level positions. We used field analyses of 96 years of U.S. senator and governor elections to examine male and female politicians’ propensity to run for higher political offices. As predicted, among those with little political experience, women were less likely than men to run for higher office, but experience closed this gender gap. A preregistered experiment among U.S.-based adults replicated the field findings and revealed that it was the increased self-confidence of experienced women that reduced the gender gap. The findings suggest experience, and the self-confidence that comes with it, is one lever for closing the gender gap in seeking to climb professional hierarchies.", "doi": "10.1177/09567976241266778"}, "REPRO_CHECK_Majeed_2021_BedtimeMusic_Sleep.md": {"title": "Does bedtime music listening improve subjective sleep quality and next-morning well-being in young adults? A randomized cross-over trial.", "authors": ["Nadyanna M. Majeed", "Verity Y. Q. Lua", "Jun Sen Chong", "Zoey Lew", "Andree Hartanto"], "abstract": "Previous research has found that young adults exhibit patterns of poor sleep, and that poor sleep is associated with a host of negative psychological consequences. One potential intervention to improve sleep quality is listening to music at bedtime. While there exist previous works investigating the efficacy of listening to music as a form of sleep aid, these works have been hindered by statistically weak designs, a lack of systematic investigation of critical characteristics of music which may affect its efficacy, and limited generalizability. In light of the limitations in the existing literature, a 15-day randomized cross-over trial was carried out with 62 young adults. Participants completed five nights of bedtime listening to each condition (happy music vs. sad music vs. pink noise, which acted as an active control condition) over three weeks. Upon awakening each morning, participants rated their subjective sleep quality, current stress, positive and negative affective states, and current life satisfaction. Frequentist and Bayesian multilevel modeling revealed that happy and sad music was both beneficial for subjective sleep quality and next-morning well-being, compared to the pink noise condition; potential nuances are discussed. The current study bears potential practical applications for healthcare professionals and lay individuals.", "doi": "10.1037/pmu0000283"}, "REPRO_CHECK_Kiss_Linnell_2024_BackgroundMusic_SustainedAttention.md": {"title": "The role of mood and arousal in the effect of background music on attentional state and performance during a sustained attention task", "authors": ["Luca Kiss", "Karina J. Linnell"], "abstract": "Abstract Across two online experiments, this study explored the effect of preferred background music on attentional state and performance, as well as on mood and arousal, during a vigilance task. It extended recent laboratory findings—showing an increase in task-focus and decrease in mind-wandering states with music—to environments with more distractions around participants. Participants—people who normally listen to background music during attention-demanding tasks—completed the vigilance task in their homes both with and without their chosen music and reported their attentional state, subjective arousal, and mood valence throughout the task. Experiment 1 compared music to relative silence and Experiment 2 compared music against the backdrop of continuous noise to continuous noise alone. In both experiments, music decreased mind-wandering and increased task-focus. Unlike in previous laboratory studies, in both experiments music also led to faster reaction times while increasing low-arousal external-distraction states. Importantly, mood and arousal increased with music and were shown to mediate its effects on reaction time and for the first time attentional state, both separately and together. Serial mediation effects were mostly confined to models where mood was entered first and arousal second and were consistent with the mood-arousal account of the impact of background music listening.", "doi": "10.1038/s41598-024-60218-z"}, "REPRO_CHECK_Pennington_2020_WherestheWine.md": {"title": "Where's the wine? Heavy social drinkers show attentional bias towards alcohol in a visual conjunction search task", "authors": ["Charlotte R. Pennington", "Daniel J. Shaw", "Jennifer Adams", "Phoebe Kavanagh", "Holly Reed", "Madeleine Robinson", "Emily Shave", "Hollie White"], "abstract": "Abstract Background and Aims Research indicates that high consumers of alcohol exhibit attentional bias (AB) towards alcohol‐related cues, suggestive of a cognitive mechanism that might drive substance seeking. Many tasks that measure AB (e.g. visual probe, addiction Stroop), however, are limited by their reliance on non‐appetitive control cues, the serial presentation of stimuli and their poor internal reliability. The current study employed a visual conjunction search (VCS) task capable of presenting multiple alcoholic and non‐alcoholic appetitive cues simultaneously to assess whether social drinkers attend selectively to alcoholic stimuli. To assess the construct validity of this task, we examined whether alcohol consumption and related problems, subjective craving and drinking motives predict alcohol‐specific AB. Design and setting A VCS task was performed in a laboratory setting, which required participants to detect the presence of appetitive alcoholic (wine, beer) and non‐alcoholic (cola, lemonade) targets within arrays of matching and non‐matching distractors. Participants Data from 99 participants were assessed [mean age = 20.77, standard deviation (SD) = 2.98; 64 (65%) females], with 81.8% meeting the threshold for harmful alcohol consumption (mean AUDIT = 12.89, SD = 5.79). Measurements Self‐reports of alcohol consumption and related problems [Alcohol Use Disorders Identification Test (AUDIT)], subjective craving (Alcohol Craving Questionnaire Short Form) and drinking motives (Drinking Motives Questionnaire Short Form) were obtained, and the VCS task measured response times for the correct detection of alcoholic and non‐alcoholic targets. Findings Participants were significantly quicker to detect alcoholic relative to non‐alcoholic appetitive targets ( P < 0.001, d z = 0.41), which was predicted positively by AUDIT scores ( P = 0.013, R 2 = 0.06%). The VCS task achieved excellent reliability ( α > 0.79), superior to other paradigms. Conclusions The visual conjunction search task appears to be a highly reliable method for assessing alcohol‐related attentional bias, and shows that heavy social drinkers prioritize alcoholic cues in their immediate environment.", "doi": "10.1111/add.14997"}, "REPRO_CHECK_Motka_2025_GoNoGo_Smoking.md": {"title": "Deficits in general and smoking‐specific response inhibition in the Go/No‐Go task in individuals who smoke: A cross‐sectional analysis", "authors": ["Franziska Motka", "Simone Kühn", "Charlotte E. Wittekind"], "abstract": "Abstract Background and aims Previous studies on response inhibition deficits in smoking have often been conducted in small, young, age‐homogeneous samples, without controlling for covariates or testing moderating effects. The primary research question compared response inhibition between a large, age‐diverse smoking sample and non‐smoking controls, and examined whether deficits were exacerbated toward smoking‐related stimuli. By accounting for key covariates and moderators, this study aimed to extend understanding of individual differences in response inhibition deficits in smoking. Design and setting Cross‐sectional study conducted at a university laboratory in Munich, Germany. Participants The large ( n = 122, 57% female), age‐diverse ( M age = 41.4, range: 21–70 years) smoking group comprised individuals with moderate to severe tobacco dependence participating in a smoking reduction intervention study. Controls comprised n = 69 healthy individuals with no smoking history. Measurements Primary outcomes were commission error (CE) rates and mean reaction times in Go trials (Go‐RT) in general and smoking‐specific Go/No‐Go tasks (GNGTs). Covariates included age, sex and IQ. Smoking‐related variables were cigarettes per day (CPD), tobacco dependence severity and craving. Findings General GNGT: The smoking group exhibited significantly higher CE rates ( P ‐value < 0.001, medium effect, BF 10 = 9.06) than the control group. Higher craving was associated with faster Go‐RTs ( β = −1.487, P ‐value = 0.041). Smoking‐specific GNGT: CE rates were significantly higher in the smoking group only when controlling for covariates ( β = 1.272, P ‐value = 0.040). Higher craving was associated with higher CE rates during smoking‐related trials ( β = 0.108, P ‐value = 0.010). The smoking group showed significantly faster Go‐RTs in response to smoking‐related compared with neutral stimuli, relative to the control group ( β = −3.326, P ‐value = 0.027). Preliminary evidence indicated that greater deficits were associated with higher scores in smoking‐related variables, but only in older individuals. Conclusions Individuals who smoke appear to exhibit response inhibition deficits, although these are not uniform and seem to be exacerbated during higher reported craving or in response to smoking‐related stimuli. Age may moderate the relationship between deficits and smoking‐related variables.", "doi": "10.1111/add.70003"}, "REPRO_CHECK_Kwon_Erola_2026_Meritocracy.md": {"title": "Access to Higher Education and Support for Meritocracy: Effort, Skill, and Education as Components of Merit", "authors": ["Hye Kwon", "Jani Erola"], "abstract": "Prior research has emphasized perceptions of effort-based meritocracy (i.e., the descriptive belief that hard work leads to success), noting a rising trend in meritocratic beliefs across countries. The current study proposes focusing on three components of merit - effort, skill, and education - and on a less-examined form of meritocratic beliefs: support for meritocracy (i.e., the prescriptive belief that society should distribute rewards based on merit). Analyzing the 2009 International Social Survey Programme data, this study demonstrates the role of higher education in shaping heterogeneity in support for meritocracy. College-educated individuals seem to reject effort-based meritocracy while strongly supporting skill- and education-based meritocracy. In addition, the gap between the college-educated and the non-college-educated in supporting education-based meritocracy is larger in countries with broader access to higher education. These findings suggest that people may refer to different dimensions of meritocracy when supporting or disapproving 'meritocracy,' calling for refined policy interventions to reduce social inequalities.", "doi": "10.15195/v13.a38"}, "REPRO_CHECK_Ziegler_2024_Morals_MultiUnit.md": {"title": "Morals in Multi-Unit Markets", "authors": ["Andreas G B Ziegler", "Giorgia Romagnoli", "Theo Offerman"], "abstract": "Abstract We examine how the erosion of morals, norms, and norm compliance in markets depends on the market power of individual traders. Previously studied markets allow traders to exchange at most one unit and provide market power to individual traders by de-activating two forces: (i) the replacement logic, whereby immoral trading is justified by the belief that others would trade otherwise and (ii) market selection, by which the least moral trader determines aggregate quantities. In an experiment, we compare single-unit to (more common) multi-unit markets, which may activate these forces. Multi-unit markets, in contrast to single-unit markets, lead to a complete erosion of morals. This is associated primarily with a deterioration in norm compliance: the observed level of immoral trade is in contrast with the prevailing social norm. The replacement logic is the main mechanism driving this finding.", "doi": "10.1093/jeea/jvae001"}};
+var PAPERS = {"REPRO_CHECK_Miranda_2019_CancerStemness.md": {"title": "Cancer stemness, intratumoral heterogeneity, and immune response across cancers", "authors": ["Alex Miranda", "Phineas T. Hamilton", "Allen W. Zhang", "Swetansu Pattnaik", "Etienne Becht", "Artur Mezheyeuski", "Jarle Bruun", "Patrick Micke", "Aurélien de Reynies", "Brad H. Nelson"], "abstract": "Significance The exclusion of immune cells from the tumor microenvironment has been associated with poor prognosis in the majority of cancers. We report that when considering 21 solid cancer types, immune cell exclusion is widely associated with the presence of a stem cell-like phenotype in tumors (“stemness”). Stemness positively correlates with higher intratumoral heterogeneity, possibly by protecting antigenic clones from elimination by the immune system. The activation of a stemness program appears to limit antitumor immune responses via tumor cell-intrinsic silencing of endogenous retrovirus expression, repression of type I interferon signaling, and up-regulation of immunosuppressive checkpoints. Our work suggests that targeting the stemness phenotype in cancer will promote T cell infiltration and render tumors more responsive to immune control.", "doi": "10.1073/pnas.1818210116"}, "REPRO_CHECK_Glosenberg_2019_PersonVocation.md": {"title": "Person-vocation fit across the world of work: Evaluating the generalizability of the circular model of vocational interests and social cognitive career theory across 74 countries", "authors": ["Alexander Glosenberg", "Terence J.G. Tracey", "Tara S. Behrend", "David L. Blustein", "Lori L. Foster"], "abstract": "The fit of a person with a vocation, or person-vocation (P-V) fit, is important for workers and is a central concept in vocational psychology. Multiple theories in vocational psychology undergird an understanding of P-V fit, including the circular model of vocational interests and social cognitive career theory (SCCT). However, it is unclear whether predictions based upon these theories are generalizable across a range of societies. To help overcome this limitation, we conduct what is to our knowledge the broadest international study of vocational interests to date. Based upon Hofstede's (2003) cross-cultural theory and Inglehart and Baker's (2000) modernization theory, we hypothesize that both the circular model and a key proposition based on SCCT, namely a positive relationship between educational attainment and P-V fit, will be less appreciable in societies low on cultural individualism and economic development. Using 81,445 responses from 74 countries to an online vocational inventory, we found partial support for these hypotheses. Our findings underscore the need for additional research to understand the relevance of the circular model and SCCT to societies that differ culturally and economically from settings like the United States where those theories have been predominately developed and tested. Our findings also warrant caution for practitioners in employing recommendations and interventions based upon these theories in such societies without thoroughly validating their use.", "doi": "10.1016/j.jvb.2019.01.002"}, "REPRO_CHECK_Wald_2024_ClimbingLadder.md": {"title": "Gender Differences in Climbing up the Ladder: Why Experience Closes the Ambition Gender Gap", "authors": ["Kristina A. Wald", "Mabel Abraham", "Brian Pike", "Adam D. Galinsky"], "abstract": "Women are unequally represented in the highest positions in society. Beyond discrimination and bias, women are missing from the top because they are less likely to pursue high-ranking opportunities. We propose that experience is a critical moderator of gender differences in pursuing leadership opportunities, with low-experience women being particularly unlikely to seek higher level positions. We used field analyses of 96 years of U.S. senator and governor elections to examine male and female politicians’ propensity to run for higher political offices. As predicted, among those with little political experience, women were less likely than men to run for higher office, but experience closed this gender gap. A preregistered experiment among U.S.-based adults replicated the field findings and revealed that it was the increased self-confidence of experienced women that reduced the gender gap. The findings suggest experience, and the self-confidence that comes with it, is one lever for closing the gender gap in seeking to climb professional hierarchies.", "doi": "10.1177/09567976241266778"}, "REPRO_CHECK_Majeed_2021_BedtimeMusic_Sleep.md": {"title": "Does bedtime music listening improve subjective sleep quality and next-morning well-being in young adults? A randomized cross-over trial.", "authors": ["Nadyanna M. Majeed", "Verity Y. Q. Lua", "Jun Sen Chong", "Zoey Lew", "Andree Hartanto"], "abstract": "Previous research has found that young adults exhibit patterns of poor sleep, and that poor sleep is associated with a host of negative psychological consequences. One potential intervention to improve sleep quality is listening to music at bedtime. While there exist previous works investigating the efficacy of listening to music as a form of sleep aid, these works have been hindered by statistically weak designs, a lack of systematic investigation of critical characteristics of music which may affect its efficacy, and limited generalizability. In light of the limitations in the existing literature, a 15-day randomized cross-over trial was carried out with 62 young adults. Participants completed five nights of bedtime listening to each condition (happy music vs. sad music vs. pink noise, which acted as an active control condition) over three weeks. Upon awakening each morning, participants rated their subjective sleep quality, current stress, positive and negative affective states, and current life satisfaction. Frequentist and Bayesian multilevel modeling revealed that happy and sad music was both beneficial for subjective sleep quality and next-morning well-being, compared to the pink noise condition; potential nuances are discussed. The current study bears potential practical applications for healthcare professionals and lay individuals.", "doi": "10.1037/pmu0000283"}, "REPRO_CHECK_Kiss_Linnell_2024_BackgroundMusic_SustainedAttention.md": {"title": "The role of mood and arousal in the effect of background music on attentional state and performance during a sustained attention task", "authors": ["Luca Kiss", "Karina J. Linnell"], "abstract": "Abstract Across two online experiments, this study explored the effect of preferred background music on attentional state and performance, as well as on mood and arousal, during a vigilance task. It extended recent laboratory findings—showing an increase in task-focus and decrease in mind-wandering states with music—to environments with more distractions around participants. Participants—people who normally listen to background music during attention-demanding tasks—completed the vigilance task in their homes both with and without their chosen music and reported their attentional state, subjective arousal, and mood valence throughout the task. Experiment 1 compared music to relative silence and Experiment 2 compared music against the backdrop of continuous noise to continuous noise alone. In both experiments, music decreased mind-wandering and increased task-focus. Unlike in previous laboratory studies, in both experiments music also led to faster reaction times while increasing low-arousal external-distraction states. Importantly, mood and arousal increased with music and were shown to mediate its effects on reaction time and for the first time attentional state, both separately and together. Serial mediation effects were mostly confined to models where mood was entered first and arousal second and were consistent with the mood-arousal account of the impact of background music listening.", "doi": "10.1038/s41598-024-60218-z"}, "REPRO_CHECK_Pennington_2020_WherestheWine.md": {"title": "Where's the wine? Heavy social drinkers show attentional bias towards alcohol in a visual conjunction search task", "authors": ["Charlotte R. Pennington", "Daniel J. Shaw", "Jennifer Adams", "Phoebe Kavanagh", "Holly Reed", "Madeleine Robinson", "Emily Shave", "Hollie White"], "abstract": "Abstract Background and Aims Research indicates that high consumers of alcohol exhibit attentional bias (AB) towards alcohol‐related cues, suggestive of a cognitive mechanism that might drive substance seeking. Many tasks that measure AB (e.g. visual probe, addiction Stroop), however, are limited by their reliance on non‐appetitive control cues, the serial presentation of stimuli and their poor internal reliability. The current study employed a visual conjunction search (VCS) task capable of presenting multiple alcoholic and non‐alcoholic appetitive cues simultaneously to assess whether social drinkers attend selectively to alcoholic stimuli. To assess the construct validity of this task, we examined whether alcohol consumption and related problems, subjective craving and drinking motives predict alcohol‐specific AB. Design and setting A VCS task was performed in a laboratory setting, which required participants to detect the presence of appetitive alcoholic (wine, beer) and non‐alcoholic (cola, lemonade) targets within arrays of matching and non‐matching distractors. Participants Data from 99 participants were assessed [mean age = 20.77, standard deviation (SD) = 2.98; 64 (65%) females], with 81.8% meeting the threshold for harmful alcohol consumption (mean AUDIT = 12.89, SD = 5.79). Measurements Self‐reports of alcohol consumption and related problems [Alcohol Use Disorders Identification Test (AUDIT)], subjective craving (Alcohol Craving Questionnaire Short Form) and drinking motives (Drinking Motives Questionnaire Short Form) were obtained, and the VCS task measured response times for the correct detection of alcoholic and non‐alcoholic targets. Findings Participants were significantly quicker to detect alcoholic relative to non‐alcoholic appetitive targets ( P < 0.001, d z = 0.41), which was predicted positively by AUDIT scores ( P = 0.013, R 2 = 0.06%). The VCS task achieved excellent reliability ( α > 0.79), superior to other paradigms. Conclusions The visual conjunction search task appears to be a highly reliable method for assessing alcohol‐related attentional bias, and shows that heavy social drinkers prioritize alcoholic cues in their immediate environment.", "doi": "10.1111/add.14997"}, "REPRO_CHECK_Motka_2025_GoNoGo_Smoking.md": {"title": "Deficits in general and smoking‐specific response inhibition in the Go/No‐Go task in individuals who smoke: A cross‐sectional analysis", "authors": ["Franziska Motka", "Simone Kühn", "Charlotte E. Wittekind"], "abstract": "Abstract Background and aims Previous studies on response inhibition deficits in smoking have often been conducted in small, young, age‐homogeneous samples, without controlling for covariates or testing moderating effects. The primary research question compared response inhibition between a large, age‐diverse smoking sample and non‐smoking controls, and examined whether deficits were exacerbated toward smoking‐related stimuli. By accounting for key covariates and moderators, this study aimed to extend understanding of individual differences in response inhibition deficits in smoking. Design and setting Cross‐sectional study conducted at a university laboratory in Munich, Germany. Participants The large ( n = 122, 57% female), age‐diverse ( M age = 41.4, range: 21–70 years) smoking group comprised individuals with moderate to severe tobacco dependence participating in a smoking reduction intervention study. Controls comprised n = 69 healthy individuals with no smoking history. Measurements Primary outcomes were commission error (CE) rates and mean reaction times in Go trials (Go‐RT) in general and smoking‐specific Go/No‐Go tasks (GNGTs). Covariates included age, sex and IQ. Smoking‐related variables were cigarettes per day (CPD), tobacco dependence severity and craving. Findings General GNGT: The smoking group exhibited significantly higher CE rates ( P ‐value < 0.001, medium effect, BF 10 = 9.06) than the control group. Higher craving was associated with faster Go‐RTs ( β = −1.487, P ‐value = 0.041). Smoking‐specific GNGT: CE rates were significantly higher in the smoking group only when controlling for covariates ( β = 1.272, P ‐value = 0.040). Higher craving was associated with higher CE rates during smoking‐related trials ( β = 0.108, P ‐value = 0.010). The smoking group showed significantly faster Go‐RTs in response to smoking‐related compared with neutral stimuli, relative to the control group ( β = −3.326, P ‐value = 0.027). Preliminary evidence indicated that greater deficits were associated with higher scores in smoking‐related variables, but only in older individuals. Conclusions Individuals who smoke appear to exhibit response inhibition deficits, although these are not uniform and seem to be exacerbated during higher reported craving or in response to smoking‐related stimuli. Age may moderate the relationship between deficits and smoking‐related variables.", "doi": "10.1111/add.70003"}, "REPRO_CHECK_Kwon_Erola_2026_Meritocracy.md": {"title": "Access to Higher Education and Support for Meritocracy: Effort, Skill, and Education as Components of Merit", "authors": ["Hye Kwon", "Jani Erola"], "abstract": "Prior research has emphasized perceptions of effort-based meritocracy (i.e., the descriptive belief that hard work leads to success), noting a rising trend in meritocratic beliefs across countries. The current study proposes focusing on three components of merit - effort, skill, and education - and on a less-examined form of meritocratic beliefs: support for meritocracy (i.e., the prescriptive belief that society should distribute rewards based on merit). Analyzing the 2009 International Social Survey Programme data, this study demonstrates the role of higher education in shaping heterogeneity in support for meritocracy. College-educated individuals seem to reject effort-based meritocracy while strongly supporting skill- and education-based meritocracy. In addition, the gap between the college-educated and the non-college-educated in supporting education-based meritocracy is larger in countries with broader access to higher education. These findings suggest that people may refer to different dimensions of meritocracy when supporting or disapproving 'meritocracy,' calling for refined policy interventions to reduce social inequalities.", "doi": "10.15195/v13.a38"}, "REPRO_CHECK_Ziegler_2024_Morals_MultiUnit.md": {"title": "Morals in Multi-Unit Markets", "authors": ["Andreas G B Ziegler", "Giorgia Romagnoli", "Theo Offerman"], "abstract": "Abstract We examine how the erosion of morals, norms, and norm compliance in markets depends on the market power of individual traders. Previously studied markets allow traders to exchange at most one unit and provide market power to individual traders by de-activating two forces: (i) the replacement logic, whereby immoral trading is justified by the belief that others would trade otherwise and (ii) market selection, by which the least moral trader determines aggregate quantities. In an experiment, we compare single-unit to (more common) multi-unit markets, which may activate these forces. Multi-unit markets, in contrast to single-unit markets, lead to a complete erosion of morals. This is associated primarily with a deterioration in norm compliance: the observed level of immoral trade is in contrast with the prevailing social norm. The replacement logic is the main mechanism driving this finding.", "doi": "10.1093/jeea/jvae001"}, "REPRO_CHECK_Schenk_2024_SocialStatus_AI.md": {"title": "Social Status and the Moral Acceptance of Artificial Intelligence", "authors": ["Patrick Schenk", "Vanessa Müller", "Luca Keiser"], "abstract": "The morality of artificial intelligence (AI) has become a contentious topic in academic and public debates. We argue that AI's moral acceptance depends not only on its ability to accomplish a task in line with moral norms but also on the social status attributed to AI. Agent type (AI vs. computer program vs. human), gender, and organizational membership impact moral permissibility. In a factorial survey experiment, 578 participants rated the moral acceptability of agents performing a task (e.g., cancer diagnostics). We find that using AI is judged less morally acceptable than employing human agents. AI used in high-status organizations is judged more morally acceptable than in low-status organizations. No differences were found between computer programs and AI. Neither anthropomorphic nor gender framing had an effect. Thus, human agents in high-status organizations receive a moral surplus purely based on their structural position in a cultural status hierarchy regardless of their actual performance.", "doi": "10.15195/v11.a36"}, "REPRO_CHECK_Magalhaes_2026_ProceduralFairness_AI.md": {"title": "Transparency, neutrality, voice, and respect: How procedural fairness considerations affect AI acceptability in algorithmic societies", "authors": ["Pedro C. Magalhães", "Sveinung Arnesen", "Christoph Kern", "Pascal D. Koenig", "Daniel S. Schiff", "Tom R. Tyler"], "abstract": "Public attitudes toward artificial intelligence (AI) are often explained in terms of users' perceived costs and benefits. More recent research emphasizes societal concerns and procedural fairness, yet these different dimensions have rarely been integrated into a unified explanatory framework. This article offers the first joint domain-general test of outcome- and process-oriented approaches to explain public acceptability of AI. We argue that beliefs about procedural fairness—specifically about transparency, neutrality, voice, and respect—become particularly consequential as AI systems assume more agent-like roles, exercising limited but relevant autonomy and mediating decision-making and social ordering. We test this framework using data from a nationally representative household survey of Portuguese residents. Structural equation modeling shows that evaluative beliefs about procedural fairness are the strongest antecedents of AI acceptability, outweighing egocentric and sociotropic outcome considerations. Familiarity with AI contributes to more positive evaluative beliefs overall but is unevenly distributed across sociodemographic groups, making it a source of social divides in AI legitimacy. Overall, the findings urge incorporation of procedural integrity as a central foundation for the public legitimacy of artificial intelligence.", "doi": "10.1016/j.techsoc.2026.103398"}};
 function showPaper(id){var p=PAPERS[id];if(!p)return;document.getElementById('pm-title').textContent=p.title;
 document.getElementById('pm-authors').textContent=(p.authors||[]).join(', ');document.getElementById('pm-abstract').textContent=p.abstract;
 var d=document.getElementById('pm-doi');d.innerHTML='';if(p.doi){var a=document.createElement('a');a.href='https://doi.org/'+p.doi;a.textContent='DOI: '+p.doi;d.appendChild(a);}

@@ -227,6 +227,49 @@
     "P2": 2,
     "P3": 0
    }
+  },
+  {
+   "group": "Social Sciences",
+   "members": "Lea Ostendorf, Hannah Sophia Röhricht",
+   "target": "https://sociologicalscience.com/articles-v11-36-989/",
+   "data": "Zenodo record 13850549 (concept DOI 10.5281/zenodo.13850548)",
+   "repro_report": "REPRO_CHECK_Schenk_2024_SocialStatus_AI.md",
+   "report_path": "C:\\Users\\lroesele.IVV5NET\\Claude_Code\\ReproAI\\ReproHack\\Social Sciences\\exec_check\\report\\REPRO_CHECK_Schenk_2024_SocialStatus_AI.md",
+   "summary": "FULL reproduction package (Zenodo). Live run regenerates both result CSVs identically (at the files' two-decimal precision); Table 3 values and stars match; pooled AICs and ICCs reproduce. P2 (3): prose typo, Table 3 column label 'M6: All' is actually the M5 interaction model, and one post-hoc F (0.4674) belongs to the AI-only model, not M1 (M1 gives 0.0474). P3 (6): label imprecision, per-vignette imputation of respondent-level income and education, R version drift, archived dependency carEx, figure rendering.",
+   "short_title": "Social status and the moral acceptance of artificial intelligence",
+   "paper": {
+    "doi": "10.15195/v11.a36",
+    "title": "Social Status and the Moral Acceptance of Artificial Intelligence",
+    "authors": [
+     "Patrick Schenk",
+     "Vanessa Müller",
+     "Luca Keiser"
+    ],
+    "abstract": "The morality of artificial intelligence (AI) has become a contentious topic in academic and public debates. We argue that AI's moral acceptance depends not only on its ability to accomplish a task in line with moral norms but also on the social status attributed to AI. Agent type (AI vs. computer program vs. human), gender, and organizational membership impact moral permissibility. In a factorial survey experiment, 578 participants rated the moral acceptability of agents performing a task (e.g., cancer diagnostics). We find that using AI is judged less morally acceptable than employing human agents. AI used in high-status organizations is judged more morally acceptable than in low-status organizations. No differences were found between computer programs and AI. Neither anthropomorphic nor gender framing had an effect. Thus, human agents in high-status organizations receive a moral surplus purely based on their structural position in a cultural status hierarchy regardless of their actual performance."
+   }
+  },
+  {
+   "group": "Social Sciences",
+   "members": "Lea Ostendorf, Hannah Sophia Röhricht",
+   "target": "https://doi.org/10.1016/j.techsoc.2026.103398",
+   "data": "OSF project 9jkgv (data qvxbd: Base_SPSS_AI_English Stata.dta; code 7nxum: paper replication code AI.R)",
+   "repro_report": "REPRO_CHECK_Magalhaes_2026_ProceduralFairness_AI.md",
+   "report_path": "C:\\Users\\lroesele.IVV5NET\\Claude_Code\\ReproHack\\Social Sciences\\Magalhaes 2026 Procedural fairness AI acceptability\\exec_check\\report\\REPRO_CHECK_Magalhaes_2026_ProceduralFairness_AI.md",
+   "summary": "FULL deposit (OSF 9jkgv: Stata data + R lavaan code). Live re-run of author R (lavaan 0.6-20 and 0.7-2) plus independent Python recompute: Table 3 (CFA, N=1207), Table 4 (SEM, N=1181, all 32 standardized coefficients) and Fig 3 effects reproduce; the paper's own-version scaled fit (chi2 2547.89/2209.64; CFI .939/.941; RMSEA .081/.062) reproduces exactly under lavaan 0.6-20. P3 (4): the author R code does not run as-is (unused BifactorIndicesCalculator dependency, setwd placeholder, stray + in cr_ave); A10/A11 bifactor item-name typos yield subset means; Table 4 significance stars are inconsistent with the reproduced p-values (Age->Familiarity -.34** should be ***; Sociotropic->Acceptability .12*** should be **).",
+   "short_title": "How procedural fairness considerations affect AI acceptability in algorithmic societies",
+   "paper": {
+    "doi": "10.1016/j.techsoc.2026.103398",
+    "title": "Transparency, neutrality, voice, and respect: How procedural fairness considerations affect AI acceptability in algorithmic societies",
+    "authors": [
+     "Pedro C. Magalhães",
+     "Sveinung Arnesen",
+     "Christoph Kern",
+     "Pascal D. Koenig",
+     "Daniel S. Schiff",
+     "Tom R. Tyler"
+    ],
+    "abstract": "Public attitudes toward artificial intelligence (AI) are often explained in terms of users' perceived costs and benefits. More recent research emphasizes societal concerns and procedural fairness, yet these different dimensions have rarely been integrated into a unified explanatory framework. This article offers the first joint domain-general test of outcome- and process-oriented approaches to explain public acceptability of AI. We argue that beliefs about procedural fairness—specifically about transparency, neutrality, voice, and respect—become particularly consequential as AI systems assume more agent-like roles, exercising limited but relevant autonomy and mediating decision-making and social ordering. We test this framework using data from a nationally representative household survey of Portuguese residents. Structural equation modeling shows that evaluative beliefs about procedural fairness are the strongest antecedents of AI acceptability, outweighing egocentric and sociotropic outcome considerations. Familiarity with AI contributes to more positive evaluative beliefs overall but is unevenly distributed across sociodemographic groups, making it a source of social divides in AI legitimacy. Overall, the findings urge incorporation of procedural integrity as a central foundation for the public legitimacy of artificial intelligence."
+   }
   }
  ]
 }
