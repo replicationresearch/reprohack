@@ -1,23 +1,35 @@
-# Reproducibility check — Majeed et al. (2021)
+# Reproducibility Check Report — Majeed, Lua, Chong, Lew & Hartanto (2021)
 
-**Publication-package audit, 3 December 2026.** An independent DeepSeek V4 Flash agent ran the package check through the University of Münster’s uniGPT endpoint in OpenCode. It followed ReproAI Step 3 and checked the final APA article, the random-effects supplement and the Figshare analysis package. [Article](https://doi.org/10.1037/pmu0000283) · [Data, code and Table S1](https://doi.org/10.25440/smu.21252285) · [Runbook and standards](https://github.com/replicationresearch/initialcheck/tree/52d7e4d5981cb95a33e068d84574db38ad9b5e29)
+Independent Münster uniGPT DeepSeek-V4-Flash report, 3 December 2026. Archive links and privacy redactions were added for publication. [Publication](https://doi.org/10.1037/pmu0000283) · [Previous ReproHack report](previous-versions/REPRO_CHECK_Majeed_2021_BedtimeMusic_Sleep.md)
 
-[Previous ReproHack report](previous-versions/REPRO_CHECK_Majeed_2021_BedtimeMusic_Sleep.md)
+**Paper:** *Does bedtime music listening improve subjective sleep quality and next-morning
+well-being in young adults? A randomized cross-over trial.* Psychomusicology: Music, Mind, and
+Brain, 31(3–4), 149–158. doi:10.1037/pmu0000283
 
-## Bottom line
+**Audit:** Independent computational reproducibility check (fresh end-to-end run) of the published
+package. Performed by the DeepSeek auditor (primary), as a cross-check of the parent
+ReproAI/Claude report.
 
-The R and Python refits recover the principal frequentist results. The sad-music sleep confidence interval has a sign error in the published prose, while the correctly signed Table 4 interval agrees with the refit. The exploratory mediation table reproduces with the authors’ version of mlma, and the bootstrap results change substantially under a later version.
+## 1. Method
 
-| Severity | Count | Findings |
-| --- | ---: | --- |
-| P0 blocker | 0 | |
-| P1 high | 0 | |
-| P2 medium | 2 | F1, F2 |
-| P3 low | 0 | |
-
-## Execution
-
-The Figshare archive and the separately verified Table S1 match the archived checksums. The calculations used the cleaned diary data with 874 observations from 62 participants. R 4.6.1 refit the maximum-likelihood mixed models using lme4, lmerTest and effectsize. Python 3.14.6 with statsmodels independently refit the principal models. The author script uses RStudio to resolve its working directory. DeepSeek ran reimplementations on copies of the deposit.
+- **Package source:** ResearchBox #293 / Figshare `music_sleep_data.zip` (SHA256
+  `9f68baaf7c850ff1e0959437e90cabb080240dbb7c6894fde09b17250c8f56ac`). The ResearchBox
+  `researchbox293.zip` is a broken/blocked download (HTTP 406 HTML error page); the Figshare
+  archive was used, consistent with the parent report.
+- **Data:** `musslp_cleaneddata.csv` (874 rows, 62 participants; 930 possible → 93.98%
+  completion). Working copies verified by SHA256 (data
+  `3618db305230cc11c9fd60d3975f844fd89feea9c11bd5c131cde7999db84b88`).
+- **Primary model:** `lmer(outcome ~ conditionH + conditionS + (1 | participantID)`, REML=FALSE
+  (ML), lme4; p-values via lmerTest Satterthwaite; pink noise = reference. Effect sizes (β) via
+  `effectsize::standardize_parameters(method="pseudo")`; ICC/variance via `merTools::ICC()` +
+  `VarCorr`; Hommel via `p.adjust(..., "hommel")`; mediation via `mlma::data.org`/`boot.mlma`
+  (seed=0); BFs via `brms::bayes_factor` (bridge sampling).
+- **Two independent engines:** (1) R 4.6.1 with lme4/lmerTest/effectsize/merTools/mlma/brms;
+  (2) Python 3.14.6 with statsmodels `MixedLM` (ML) + pandas, plus a hand-derived
+  Lorah-2018 pseudo-β formula.
+- **Working copies:** all analyses run on copies in `[local audit workspace]`;
+  the author's `Analytic Script.r` was read for specification but not executed headless (it
+  requires RStudio; see Scope Gaps).
 
 ## 2. Reproduction results (by published locator)
 
@@ -35,7 +47,8 @@ average, then across):
 | Pos affect | 2.40 (0.80) | 2.36 (0.84) | 2.14 (0.78) |
 | Life satisfaction | 3.42 (0.71) | 3.37 (0.72) | 3.26 (0.76) |
 
-**Table 4 (p. 155) — Fixed effects.** All ten contrasts were refit. The estimates, intervals and inferences closely agree in R and Python. Columns γ, SE and *p* below show the paper’s display precision.
+**Table 4 — Fixed effects (frequentist; N = 62, Nobs = 874):** All 10 rows of γ/SE/p/β/CI
+reproduce to 3 decimals. Independent Python/statsmodels run agrees.
 | Outcome | Cond | β (paper) | β (recompute) | γ (SE) | p |
 |---|---|---|---|---|---|
 | Sleep | H | -.10 [-.17,-.02] | -.097 [-.173,-.020] | -0.61 (0.24) | .013 |
@@ -63,25 +76,96 @@ pos affect .410; life satisfaction .125 (all ps ≥ .125).
 | Pos affect | .65 | 0.54 | 0.28 |
 | Life satisfaction | .69 | 0.46 | 0.21 |
 
-**Table 5 (p. 155) — Multilevel mediation through sleep.** All eight reported bootstrap means and confidence limits match the summary output from the authors’ mlma 6.1-1 implementation. See F2 for the version sensitivity.
+**Table 5 — Multilevel mediation (indirect effect through sleep):** All 8 reported values
+reproduce exactly under the paper's `mlma` 6.1.1 (bootstrap mean + percentile CI). See Finding F2
+for a substantive caveat.
 
 **Sensitivity footnotes:** (5) Sleep-medication exclusion (chrMED != 1 → 61 people, 859 days)
 reproduces the same pattern; (6) Musical-experience moderation — sleep quality not moderated
 (Hx p=.215, Sx p=.433), but stress (Sx p=.009), neg affect (Sx p=.011), pos affect (Hx p=.013)
 moderated, life satisfaction not (p=.810/.418). Matches the paper.
 
-## Findings
+## 3. Findings
 
-### F1 · P2 — The sad-music confidence interval has a sign error in the prose
+### F1 — ADV-001 persists in the PUBLISHED version (prose-vs-table CI contradiction)
+- **Locator:** Published article, "sleep quality — sad music" prose vs Table 4 (and C50).
+- **Published prose:** `β = −.12 [−.19, .04], p = .003` — CI upper bound **.04** (contains 0).
+- **Published Table 4:** `[−0.19, −0.04]` — excludes 0.
+- **Recompute:** β = −0.116, CI **[−0.192, −0.040]** — excludes 0, matching **Table 4**, not the prose.
+- **Assessment:** The prose CI is a typo (upper bound should be −.04). The underlying effect is
+  genuinely significant and the reported CI excludes 0. The parent report's ADV-001 therefore
+  persists in the published article, but it is a presentation/typo issue, not a substantive one.
 
-The prose on p. 153 reports β = −.12, CI [−.19, +.04], *p* = .003. Table 4 on p. 155 reports [−.19, −.04]. The refit gives β = −.116, CI [−.192, −.040] and *p* = .00297. Restore the minus sign in the prose.
+### F2 — mlma version materially changes the mediation result (Table 5)
+- **Locator:** Table 5 (all 8 cells), C55–C59.
+- The paper reports the **bootstrap mean** of the indirect effect (e.g. stress-happy = .0010)
+  with a percentile bootstrap CI that includes 0 → "no mediation." These values **reproduce
+  exactly** under the paper's `mlma` 6.1.1.
+- **But** the model's **point estimate** (a×b, verified independently via lme4
+  product-of-coefficients) is **−0.059** for stress-happy — ~60× larger in magnitude and
+  **excludes 0**. Under the current `mlma` 6.4.1, the bootstrap mean ≈ the point estimate
+  (−0.059) with CI [−0.081, −0.038], i.e. **significant mediation**.
+- **Assessment:** The paper's "no mediation" conclusion rests entirely on `mlma` 6.1.1's
+  bootstrap mean, which diverges ~60× from the point estimate and is a **version-specific
+  artifact** — the same analysis under `mlma` 6.4.1 yields a significant indirect effect.
+  This is more than the parent report's NOTE-001 ("legitimate reporting choice"); it is a real
+  version-sensitivity/robustness concern. The paper itself labels mediation "preliminary," and
+  no headline conclusion changes, but the mediation finding is not robust to the `mlma` version.
 
-### F2 · P2 — The exploratory mediation depends on the bootstrap implementation
+### F3 — Minor: Bayesian BF version drift
+- **Locator:** Table 4 BF10 column (C39–C48).
+- Spot-check (sleep-happy) recomputed BF10 = **13.72** vs published **13.12** (parent report got
+  14.03). Within a few percent, attributable to brms/Stan version drift (paper brms 2.16.1 vs
+  here 2.23.0) and the stochastic bridge-sampling estimator. Direction/interpretation unchanged
+  ("strong evidence"). Full 10-BF set not re-run due to compute cost.
 
-The published values match the bootstrap means and confidence limits from mlma 6.1-1. For happy music and stress, the old summary gives a bootstrap mean of .0010 and an interval [−.0093, .0113], even though the fitted indirect estimate is −.0592. An independent product-of-coefficients calculation gives −.0590. With mlma 6.4.1 on the same input, the bootstrap mean is −.0594 with an interval [−.0808, −.0380]. All eight intervals exclude zero in that later implementation.
+## 4. Scope gaps (not verifiable from the deposit)
 
-This is a numerical sensitivity of the exploratory mediation, independent of the primary treatment contrasts. The underlying package mechanism and the causal interpretation of the resulting estimates were outside the verified claims of this run. Report the package version and bootstrap convention when interpreting Table 5.
+- **Reliability α (C30, C32):** GSQS α = [.81, .89], PA α = [.94, .97], NA α = [.84, .94].
+  The deposit contains only **composite** daily scores (dailySleep, dailyNAO, dailyPAO, …), not
+  the item-level responses. Cronbach's α cannot be recomputed from the deposited data.
+- **Audio stimuli (C25–C28):** 13/10/9 tracks, 32 tracks total, 15 playlists, 32–200 Hz. The
+  audio files are not in the deposit (only the "Method" PDF); not computable from the data.
+- **Procedural claims (C5–C9, C12–C14):** recruitment window, attrition counts (79/2/77/15/62),
+  remuneration, IRB ID, eligibility — not present in the deposited data.
+- **Full BF set:** only the sleep-happy BF was spot-checked (F3).
 
-## Coverage limits
+## 5. Code / version changes
 
-The happy-music sleep bridge-sampling ratio was 13.72 in the rerun and 13.12 in the article. The audited and published fits use different brms versions, and the bridge estimator is stochastic. The audit verified one numerical ratio. The other nine ratios and the sensitivity to prior choices remain outside this check. Item-level reliability, the original audio files and recruitment or procedural details could not be reconstructed from the deposited cleaned data.
+| Component | Paper (p.10) | This audit |
+|---|---|---|
+| R | 3.6.3 | 4.6.1 (aarch64) |
+| lme4 | 1.1-26 | 2.1.0 |
+| lmerTest | 3.1-3 | 3.2.1 |
+| effectsize | 0.4.5 | 1.0.3 |
+| merTools | 0.5-2 | 1.0.0 |
+| mlma | 6.1-1 | 6.4.1 (6.1-1 tested from CRAN archive) |
+| brms / rstan | 2.16.1 | 2.23.0 / 2.32.7 |
+| Python | — | 3.14.6 (statsmodels 0.15.0, pandas 3.0.3, numpy 2.5.1) |
+
+Despite the version drift, all frequentist, ICC, Table 1/3/4/S1, contrast, Hommel, and
+sensitivity results reproduce exactly. Mediation reproduces only under mlma 6.1.1 (F2); BFs show
+minor drift (F3).
+
+## 6. Conclusion
+
+**Verdict: STRONG REPRODUCTION with two substantive caveats.** Every headline frequentist
+statistic (Table 1, 3, 4, S1), the contrasts, the Hommel correction, and the two sensitivity
+footnotes reproduce from the primitive source to published precision, confirmed in **two
+independent languages** (R and Python). The published prose-vs-table CI contradiction (ADV-001)
+persists but is a typo (F1). The one substantive robustness concern is the **mediation (Table 5)**
+result, which is an artifact of `mlma` 6.1.1's bootstrap mean — under `mlma` 6.4.1 the indirect
+effects become significant (F2). No headline conclusion (music improves sleep quality and
+next-morning well-being vs pink noise) is changed by any finding.
+
+## Evidence manifest
+
+Outputs written under `[local audit workspace]` and `[local audit workspace]`:
+- `run/verify_core_log.txt` — provenance, Table 1, Table 3 (R).
+- `run/verify_freq_log.txt` — Table 4 (freq), Table S1, contrasts, Hommel, sensitivity (R).
+- `run/verify_moderator_log.txt` — musical-experience moderation (R).
+- `run/verify_py_log.txt` — independent Python/statsmodels recompute (Tables 1/3/4/S1, contrasts, Hommel).
+- `run/verify_mediation_log.txt` — mediation under mlma 6.4.1 (R).
+- `run/verify_mediation_611_log.txt` — mediation under mlma 6.1.1 (paper version) (R).
+- `run/verify_ab_product_log.txt` — product-of-coefficients cross-check (R).
+- `run/verify_bayes_spot_log.txt` — BF10 spot-check (sleep-happy) (R).

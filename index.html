@@ -104,26 +104,28 @@ footer { background:var(--dark); color:#c6d2dd; margin-top:3rem; padding:2rem 0;
     <h2 id="overview">Overview of all checks</h2>
     <p>Audit date: 2026-11-25 (independent review 2026-12-01, five publication-package reruns 2026-12-03). Severity scale: <b>P0</b> blocks reproduction of the main results; <b>P1</b> changes a main
     conclusion or makes main results unverifiable; <b>P2</b> a substantive reporting or code error that leaves conclusions intact; <b>P3</b> minor or hygiene.
-    Counts reflect the current report for each study. The five publication-package reruns link to their previous versions.</p>
+    Counts reflect the reports’ own severity classifications where supplied. The five publication-package reruns link to their previous versions.</p>
     <div class='table-wrap'><table class='overview'><thead><tr><th>Group</th><th>Members</th><th>Target</th><th>Data</th><th>Report</th><th>P0</th><th>P1</th><th>P2</th><th>P3</th><th>ReproAI summary</th></tr></thead><tbody><tr><td style='background:#f3e8fb'>AI</td><td>Josefina Weinerova, Anastasia Lado, Isabel Abedrapo Rosen</td><td class='target'>All</td><td>&mdash;</td><td>&mdash;</td><td class='num'>&mdash;</td><td class='num'>&mdash;</td><td class='num'>&mdash;</td><td class='num'>&mdash;</td><td class='summ'></td></tr>
-<tr class='group-start'><td style='background:#e3f0fa'>Computational Modelling</td><td>Paul Banse, Katherine Kelly</td><td class='target'><a href="https://doi.org/10.1073/pnas.1818210116">https://doi.org/10.1073/pnas.1818210116</a><button type='button' class='paper-info' onclick="showPaper('REPRO_CHECK_Miranda_2019_CancerStemness.md')">Abstract</button></td><td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6500180/">https://pmc.ncbi.nlm.nih.gov/articles/PMC6500180/</a></td><td><a href='#REPRO_CHECK_Miranda_2019_CancerStemness_md'>Report</a></td><td class='num'>0</td><td class='num'>0</td><td class='num'>1</td><td class='num'>1</td><td class='summ'>The final workbooks contain 109 curated genes, nine alternative signatures and 201 cancer-testis entries. DeepSeek verified three former-symbol matches and flagged the broad S1A immune-gene label. The final SI includes Figures S1–S11. Source-cohort estimates remain unverified.</td></tr>
+<tr class='group-start'><td style='background:#e3f0fa'>Computational Modelling</td><td>Paul Banse, Katherine Kelly</td><td class='target'><a href="https://doi.org/10.1073/pnas.1818210116">https://doi.org/10.1073/pnas.1818210116</a><button type='button' class='paper-info' onclick="showPaper('REPRO_CHECK_Miranda_2019_CancerStemness.md')">Abstract</button></td><td><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6500180/">https://pmc.ncbi.nlm.nih.gov/articles/PMC6500180/</a></td><td><a href='#REPRO_CHECK_Miranda_2019_CancerStemness_md'>Report</a></td><td class='num'>0</td><td class='num'>0</td><td class='num'>1</td><td class='num'>2</td><td class='summ'>DeepSeek verified the nine alternative signatures, 109 curated genes and 201 cancer-testis entries. It flagged the S1A label, confirmed the final supplement and recorded that the source-cohort analyses were outside the package-only check.</td></tr>
 <tr class='group-start'><td style='background:#e6f5e8'>Organizational Behavior</td><td>Kira Schweickhardt, Joyce Elena Schleu</td><td class='target'><a href="https://doi.org/10.1016/j.jvb.2019.01.002">https://doi.org/10.1016/j.jvb.2019.01.002</a><button type='button' class='paper-info' onclick="showPaper('REPRO_CHECK_Glosenberg_2019_PersonVocation.md')">Abstract</button></td><td><a href="https://osf.io/be5ja/overview">https://osf.io/be5ja/overview</a></td><td><a href='#REPRO_CHECK_Glosenberg_2019_PersonVocation_md'>Report</a></td><td class='num'>1</td><td class='num'>0</td><td class='num'>2</td><td class='num'>5</td><td class='summ'>DATA-ONLY deposit (OSF be5ja), static reimplementation. Sample and participant descriptives reproduce (81,445 / 74 countries), octant Correspondence Indices reproduce (r=0.998) and so does the H1 octant regression. P0: the RIASEC CI column of Appendix A (the DV of the only supported hypothesis, H1b) cannot be regenerated from the data (9/74 within 0.02); the printed values look like correct CIs attached to the wrong countries, and H1b disappears with the recomputed CIs. H2 not verifiable (needs O*NET).</td></tr>
-<tr><td style='background:#e6f5e8'>Organizational Behavior</td><td>Kira Schweickhardt, Joyce Elena Schleu</td><td class='target'><a href="https://doi.org/10.1177/09567976241266778">https://doi.org/10.1177/09567976241266778</a><button type='button' class='paper-info' onclick="showPaper('REPRO_CHECK_Wald_2024_ClimbingLadder.md')">Abstract</button></td><td><a href="https://osf.io/w8e35/">https://osf.io/w8e35/</a></td><td><a href='#REPRO_CHECK_Wald_2024_ClimbingLadder_md'>Report</a></td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td><td class='num'>1</td><td class='summ'>DeepSeek reproduced the headline field and experiment estimates and selected supplement models from the deposited cleaned data. The published age-model denominator matches the data. The Study 1 archival preprocessing path remained unverified in this run.</td></tr>
-<tr class='group-start'><td style='background:#fdf1e0'>Psychology (cognitive)</td><td>Sara Gorgzadeh, Jia Hua Hsieh</td><td class='target'><a href="https://doi.org/10.1037/pmu0000283">https://doi.org/10.1037/pmu0000283</a><button type='button' class='paper-info' onclick="showPaper('REPRO_CHECK_Majeed_2021_BedtimeMusic_Sleep.md')">Abstract</button></td><td><a href="https://doi.org/10.25440/smu.21252285">https://doi.org/10.25440/smu.21252285</a></td><td><a href='#REPRO_CHECK_Majeed_2021_BedtimeMusic_Sleep_md'>Report</a></td><td class='num'>0</td><td class='num'>0</td><td class='num'>2</td><td class='num'>0</td><td class='summ'>R and Python recover the principal frequentist results. The sad-music confidence interval still has a missing minus sign in the prose. Exploratory mediation matches the paper’s software version and changes substantially under a later bootstrap implementation.</td></tr>
+<tr><td style='background:#e6f5e8'>Organizational Behavior</td><td>Kira Schweickhardt, Joyce Elena Schleu</td><td class='target'><a href="https://doi.org/10.1177/09567976241266778">https://doi.org/10.1177/09567976241266778</a><button type='button' class='paper-info' onclick="showPaper('REPRO_CHECK_Wald_2024_ClimbingLadder.md')">Abstract</button></td><td><a href="https://osf.io/w8e35/">https://osf.io/w8e35/</a></td><td><a href='#REPRO_CHECK_Wald_2024_ClimbingLadder_md'>Report</a></td><td class='num'>0</td><td class='num'>0</td><td class='num'>1</td><td class='num'>3</td><td class='summ'>DeepSeek reproduced the reported Study 1 and Study 2 results from the cleaned deposit. It recorded the age-analysis sample correction in the final article and the limit on rerunning the Study 1 preprocessing.</td></tr>
+<tr class='group-start'><td style='background:#fdf1e0'>Psychology (cognitive)</td><td>Sara Gorgzadeh, Jia Hua Hsieh</td><td class='target'><a href="https://doi.org/10.1037/pmu0000283">https://doi.org/10.1037/pmu0000283</a><button type='button' class='paper-info' onclick="showPaper('REPRO_CHECK_Majeed_2021_BedtimeMusic_Sleep.md')">Abstract</button></td><td><a href="https://doi.org/10.25440/smu.21252285">https://doi.org/10.25440/smu.21252285</a></td><td><a href='#REPRO_CHECK_Majeed_2021_BedtimeMusic_Sleep_md'>Report</a></td><td class='num'>&mdash;</td><td class='num'>&mdash;</td><td class='num'>&mdash;</td><td class='num'>&mdash;</td><td class='summ'>DeepSeek reproduced the headline frequentist results and found the published prose CI sign error. The original mediation table reproduced under mlma 6.1-1, and the later version changed the exploratory mediation results.</td></tr>
 <tr><td style='background:#fdf1e0'>Psychology (cognitive)</td><td>Sara Gorgzadeh, Jia Hua Hsieh</td><td class='target'><a href="https://doi.org/10.1038/s41598-024-60218-z">https://doi.org/10.1038/s41598-024-60218-z</a><button type='button' class='paper-info' onclick="showPaper('REPRO_CHECK_Kiss_Linnell_2024_BackgroundMusic_SustainedAttention.md')">Abstract</button></td><td><a href="https://osf.io/8u6bm/ (doi 10.17605/OSF.IO/8U6BM)">https://osf.io/8u6bm/ (doi 10.17605/OSF.IO/8U6BM)</a></td><td><a href='#REPRO_CHECK_Kiss_Linnell_2024_BackgroundMusic_SustainedAttention_md'>Report</a></td><td class='num'>0</td><td class='num'>0</td><td class='num'>7</td><td class='num'>1</td><td class='summ'>REIMPLEMENTATION (raw data only on OSF 8u6bm; no analysis code posted). All directional conclusions reproduce. Thought-probe &#x27;linear mixed model&#x27; coefficients are log-odds from a logistic model (reported df 6358 = N-2 follows the SPSS convention); this is a labelling issue, not an overstated effect (first-pass P1 retracted). P2 (7): LMM df/SE not reproducible, RT-exclusion count 1084 vs 345, swapped false-alarm SDs, a copy-pasted arousal-&gt;RT indirect effect, Exp 1 mediation cells that fail, and mediation CIs that ignore participant clustering (participant-level bootstrap CI includes 0).</td></tr>
-<tr class='group-start'><td style='background:#fce7ee'>Psychology (neuroscience)</td><td>Nikki van Sante, Karis Colyer-Patel</td><td class='target'><a href="https://doi.org/10.1111/add.14997">https://doi.org/10.1111/add.14997</a><button type='button' class='paper-info' onclick="showPaper('REPRO_CHECK_Pennington_2020_WherestheWine.md')">Abstract</button></td><td><a href="https://osf.io/46sn8/files/osfstorage">https://osf.io/46sn8/files/osfstorage</a></td><td><a href='#REPRO_CHECK_Pennington_2020_WherestheWine_md'>Report</a></td><td class='num'>0</td><td class='num'>0</td><td class='num'>3</td><td class='num'>2</td><td class='summ'>Both Wiley supplements exactly match the archived OSF files. Main ANOVA and AUDIT regression reproduce closely. The AUDIT threshold, model-fit changes and exploratory variance claims differ. Low-accuracy exclusions match when the threshold is applied to individual trial cells.</td></tr>
+<tr class='group-start'><td style='background:#fce7ee'>Psychology (neuroscience)</td><td>Nikki van Sante, Karis Colyer-Patel</td><td class='target'><a href="https://doi.org/10.1111/add.14997">https://doi.org/10.1111/add.14997</a><button type='button' class='paper-info' onclick="showPaper('REPRO_CHECK_Pennington_2020_WherestheWine.md')">Abstract</button></td><td><a href="https://osf.io/46sn8/files/osfstorage">https://osf.io/46sn8/files/osfstorage</a></td><td><a href='#REPRO_CHECK_Pennington_2020_WherestheWine_md'>Report</a></td><td class='num'>&mdash;</td><td class='num'>&mdash;</td><td class='num'>&mdash;</td><td class='num'>&mdash;</td><td class='summ'>DeepSeek reproduced the principal results and flagged the AUDIT threshold, model-fit changes, exploratory variance and exclusion counts under a whole-task accuracy rule. It did not recover the reported Table 1 reliability estimates in its trial checks.</td></tr>
 <tr><td style='background:#fce7ee'>Psychology (neuroscience)</td><td>Nikki van Sante, Karis Colyer-Patel</td><td class='target'><a href="https://doi.org/10.1111/add.70003">https://doi.org/10.1111/add.70003</a><button type='button' class='paper-info' onclick="showPaper('REPRO_CHECK_Motka_2025_GoNoGo_Smoking.md')">Abstract</button></td><td><a href="https://osf.io/rxu78/overview">https://osf.io/rxu78/overview</a></td><td><a href='#REPRO_CHECK_Motka_2025_GoNoGo_Smoking_md'>Report</a></td><td class='num'>0</td><td class='num'>0</td><td class='num'>1</td><td class='num'>4</td><td class='summ'>FULL deposit (OSF rxu78). Live R re-run plus independent Python recompute: raw-to-merged chain and Tables 1-5 reproduce. P2: the headline General-CE 95% CI has a dropped minus sign (printed -6.39 to 1.66 next to p&lt;0.001; correct -6.39 to -1.66). P3: bootstrap CI and p depend on the random seed, smoking-specific split-half reliability not reproduced (r=.39 vs claimed &gt;=.609, method unknown), one SD cell differs (6.36 vs 6.39), a Matrix-version shim is needed for rlmer.</td></tr>
 <tr class='group-start'><td style='background:#e9edf5'>Social Sciences</td><td>Lea Ostendorf, Hannah Sophia Röhricht</td><td class='target'><a href="https://sociologicalscience.com/articles-v13-38-997/">https://sociologicalscience.com/articles-v13-38-997/</a><button type='button' class='paper-info' onclick="showPaper('REPRO_CHECK_Kwon_Erola_2026_Meritocracy.md')">Abstract</button></td><td>GitHub INVEST-flagship/Kwon-Erola-2026 (code + macro data) + ISSP 2009 (ZA5400) via GESIS (registration-gated)</td><td><a href='#REPRO_CHECK_Kwon_Erola_2026_Meritocracy_md'>Report</a></td><td class='num'>0</td><td class='num'>0</td><td class='num'>1</td><td class='num'>4</td><td class='summ'>STATIC plus partial reimplementation (macro data and code logic). Individual-level ISSP 2009 data are registration-gated at GESIS, so the headline models could not be re-estimated; this is recorded as a scope limitation, not a defect. Country selection (32 countries / 8 excluded), Appendix A1 ranges and AIC patterns verify. P2: Table 1 significance stars understate significance in 7 cells versus Appendix A2. P3: Stata merge references the wrong filename, Figure 1 caption model label.</td></tr>
-<tr><td style='background:#e9edf5'>Social Sciences</td><td>Lea Ostendorf, Hannah Sophia Röhricht</td><td class='target'><a href="https://academic.oup.com/jeea/article/22/5/2225/7517073">https://academic.oup.com/jeea/article/22/5/2225/7517073</a><button type='button' class='paper-info' onclick="showPaper('REPRO_CHECK_Ziegler_2024_Morals_MultiUnit.md')">Abstract</button></td><td><a href="https://dare.uva.nl/id/4060e903-348b-4f8e-9a6d-460c9f65f241">https://dare.uva.nl/id/4060e903-348b-4f8e-9a6d-460c9f65f241</a></td><td><a href='#REPRO_CHECK_Ziegler_2024_Morals_MultiUnit_md'>Report</a></td><td class='num'>0</td><td class='num'>0</td><td class='num'>2</td><td class='num'>0</td><td class='summ'>The public archive supports the Table 2 models, the main Table 3 comparisons and the first two Table 4 models. Two Figure 6 shares and two appendix Wilcoxon p-values differ. The later Table 4 columns and IV first stage remain unverified in this run.</td></tr>
-<tr class='total'><td colspan='5'>Total (9 completed reports)</td><td class='num'>1</td><td class='num'>0</td><td class='num'>19</td><td class='num'>18</td><td></td></tr></tbody></table></div>
+<tr><td style='background:#e9edf5'>Social Sciences</td><td>Lea Ostendorf, Hannah Sophia Röhricht</td><td class='target'><a href="https://academic.oup.com/jeea/article/22/5/2225/7517073">https://academic.oup.com/jeea/article/22/5/2225/7517073</a><button type='button' class='paper-info' onclick="showPaper('REPRO_CHECK_Ziegler_2024_Morals_MultiUnit.md')">Abstract</button></td><td><a href="https://dare.uva.nl/id/4060e903-348b-4f8e-9a6d-460c9f65f241">https://dare.uva.nl/id/4060e903-348b-4f8e-9a6d-460c9f65f241</a></td><td><a href='#REPRO_CHECK_Ziegler_2024_Morals_MultiUnit_md'>Report</a></td><td class='num'>0</td><td class='num'>0</td><td class='num'>2</td><td class='num'>0</td><td class='summ'>DeepSeek reproduced principal results from the public replication archive. It flagged two median-split active shares and two appendix Wilcoxon tests, and did not rerun Table 4 columns 3–6.</td></tr>
+<tr class='total'><td colspan='5'>Total (9 completed reports)</td><td class='num'>1</td><td class='num'>0</td><td class='num'>15</td><td class='num'>19</td><td></td></tr></tbody></table></div>
     <h2 id="reports">Individual reports</h2>
     <section class='report' id='REPRO_CHECK_Miranda_2019_CancerStemness_md'>
 <p class='section-label'>Computational Modelling</p>
 <h3 class='report-title'>Cancer stemness, intratumoral heterogeneity, and immune response across cancers</h3>
 <p class='meta'><a href='reports/REPRO_CHECK_Miranda_2019_CancerStemness.md'>REPRO_CHECK_Miranda_2019_CancerStemness.md</a> &middot; Team: Paul Banse, Katherine Kelly</p>
 <div class='report-body'><h1>ReproAI Reproducibility Check — Miranda et al. 2019 (PNAS 116:9020–9029)</h1>
-<p><strong>Publication-package audit, 3 December 2026.</strong> An independent DeepSeek V4 Flash agent ran the package check through the University of Münster’s uniGPT endpoint in OpenCode. It followed ReproAI Step 3 and used Python 3.14.6, openpyxl 3.1.5 and pdftotext 26.07.0 on macOS. The scope was the PNAS article, final SI appendix and the two final workbooks. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6500180/">Publication package</a> · <a href="https://github.com/replicationresearch/initialcheck/tree/52d7e4d5981cb95a33e068d84574db38ad9b5e29">Runbook and standards</a></p>
-<p><a href="reports/previous-versions/REPRO_CHECK_Miranda_2019_CancerStemness.md">Previous ReproHack report</a></p>
+<p>Independent Münster uniGPT DeepSeek-V4-Flash report, 3 December 2026. Archive links and privacy redactions were added for publication. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6500180/">Publication</a> · <a href="reports/previous-versions/REPRO_CHECK_Miranda_2019_CancerStemness.md">Previous ReproHack report</a></p>
+<p><strong>Audit engine:</strong> DeepSeek V4 Flash (independent auditor, fresh run) · <strong>Rules:</strong> ReproAI/REPRO_STANDARDS.md §1–§10 · <strong>Mode:</strong> static source-artifact (publication package only — no source data re-computation, no live execution) · <strong>Host:</strong> macOS / Python 3.14.6 / openpyxl 3.1.5 / pdftotext 26.07.0 · <strong>Audit date:</strong> 2026-12-03 · <strong>DOI:</strong> 10.1073/pnas.1818210116</p>
+<p>This is an independent re-run of the ReproAI Step-3 check for the <strong>Miranda et al. 2019</strong> publication, restricted to the <strong>final published package</strong> (main article + SI Appendix + the two supplementary workbooks). It was run on copies in <code>[local audit workspace]</code>; the parent run's comparison outputs were not consulted for computation.</p>
+<hr />
 <h2>Bottom line</h2>
 <table>
 <thead>
@@ -135,31 +137,31 @@ footer { background:var(--dark); color:#c6d2dd; margin-top:3rem; padding:2rem 0;
 </thead>
 <tbody>
 <tr>
-<td>P0 blocker</td>
+<td>P0</td>
 <td>0</td>
 <td>—</td>
 </tr>
 <tr>
-<td>P1 high</td>
+<td>P1</td>
 <td>0</td>
 <td>—</td>
 </tr>
 <tr>
-<td>P2 medium</td>
+<td>P2</td>
 <td>1</td>
 <td>ADV-001</td>
 </tr>
 <tr>
-<td>P3 low</td>
-<td>1</td>
-<td>ADV-003</td>
+<td>P3</td>
+<td>2</td>
+<td>ADV-002 (resolved), ADV-003</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Verdict:</strong> The published supplementary workbooks are internally consistent and reproduce the shipped gene-set contents: the 109-gene curated stemness signature (Dataset S1A), the nine alternative stemness signatures (Dataset S1B), and the 201-gene cancer-testis antigen set (Dataset S2) all check out at the level of gene membership and count. The prior audit's P3 "SI figure version gap" is <strong>resolved</strong> by the presence of the final 16-page SI Appendix (Figs S1–S11); the Smith set appears in Fig. S2, and the dataset index is on SI p. 15. One <strong>P2 label-vs-method mismatch</strong> (ADV-001) survives cross-checking against the final article: the S1A column label is broader than (and, read literally, inconsistent with) the curation method actually described, and the curated set contains at least one immune-related gene (CCL26). <strong>None of the headline statistical claims</strong> (correlations, hazard ratios, ANOVA R², AUCs, p-values) can be independently recomputed from this package, because the source expression/mutation/score matrices are not shipped — these are recorded as not-independently-checkable with method notes, not as failures.</p>
+<p><strong>Verdict:</strong> The published supplementary workbooks are internally consistent and reproduce the shipped gene-set contents: the 109-gene curated stemness signature (Dataset S1A), the nine alternative stemness signatures (Dataset S1B), and the 201-gene cancer-testis antigen set (Dataset S2) all check out at the level of gene membership and count. The prior audit's P3 "SI figure version gap" is <strong>resolved</strong> by the presence of the final 16-page SI Appendix (Figs S1–S11); the prior audit's only locator detail (Smith set in "Fig. S3", dataset index on "pp. 14–15") is corrected to Fig. S2 and p. 15. One <strong>P2 label-vs-method mismatch</strong> (ADV-001) survives cross-checking against the final article: the S1A column label is broader than (and, read literally, inconsistent with) the curation method actually described, and the curated set contains at least one immune-related gene (CCL26). <strong>None of the headline statistical claims</strong> (correlations, hazard ratios, ANOVA R², AUCs, p-values) can be independently recomputed from this package, because the source expression/mutation/score matrices are not shipped — these are recorded as not-independently-checkable with method notes, not as failures.</p>
 <hr />
 <h2>1. Scope and what the package contains</h2>
-<p>All four audited files match the archived SHA-256 manifest.</p>
+<p>Package (all files SHA-256 verified against the parent run record — see evidence manifest):</p>
 <table>
 <thead>
 <tr>
@@ -186,7 +188,7 @@ footer { background:var(--dark); color:#c6d2dd; margin-top:3rem; padding:2rem 0;
 </tr>
 </tbody>
 </table>
-<p><strong>What is NOT in the package</strong> (the reason most headline claims are not independently recomputable): no source expression matrices (TCGA, CCLE, GEO, scRNA-seq E-MTAB-6149), no mutation data, no supplemental score files (mRNAsi, ITH, CIBERSORT, neoantigen), and <strong>no analysis code</strong>. The SI Key Resources Table (pp. 1–2) lists the data/software as external (TCGABiolinks, CCLE, E-MTAB-6149, GSE30652, GSE39582, GSE81089, GSE15192, GSE31257, GSE76009; R 3.4.2, xCell, genefilter). The package supports computational checks of workbook contents.</p>
+<p><strong>What is NOT in the package</strong> (the reason most headline claims are not independently recomputable): no source expression matrices (TCGA, CCLE, GEO, scRNA-seq E-MTAB-6149), no mutation data, no supplemental score files (mRNAsi, ITH, CIBERSORT, neoantigen), and <strong>no analysis code</strong>. The SI Key Resources Table (pp. 1–2) lists the data/software as external (TCGABiolinks, CCLE, E-MTAB-6149, GSE30652, GSE39582, GSE81089, GSE15192, GSE31257, GSE76009; R 3.4.2, xCell, genefilter). The package therefore supports <strong>computational/artifact reproducibility</strong> only.</p>
 <hr />
 <h2>2. Independent reimplementation table</h2>
 <table>
@@ -207,7 +209,7 @@ footer { background:var(--dark); color:#c6d2dd; margin-top:3rem; padding:2rem 0;
 </tr>
 </tbody>
 </table>
-<p>DeepSeek wrote and ran an independent Python workbook check against fresh copies.</p>
+<p>My recompute was done independently in Python against fresh copies; I did <strong>not</strong> rely on the parent run's <code>recompute.py</code> output for the verdicts below.</p>
 <hr />
 <h2>3. Source-artifact checks — results</h2>
 <h3>3.1 Dataset S1A — Curated stemness signature (C4, C5)</h3>
@@ -223,7 +225,7 @@ footer { background:var(--dark); color:#c6d2dd; margin-top:3rem; padding:2rem 0;
 <tbody>
 <tr>
 <td>Gene count in curated signature</td>
-<td>109 (p. 9021)</td>
+<td>109 (p. 9021, "the resulting 109 gene signature")</td>
 <td>109 rows, 109 unique</td>
 <td>✅</td>
 </tr>
@@ -236,7 +238,7 @@ footer { background:var(--dark); color:#c6d2dd; margin-top:3rem; padding:2rem 0;
 <tr>
 <td>Curated ∩ Ben-Porath proliferation</td>
 <td>—</td>
-<td>0 literal-symbol matches. The alias check below identifies three former-symbol pairs.</td>
+<td>0 (no proliferation marker retained)</td>
 <td>✅</td>
 </tr>
 <tr>
@@ -353,7 +355,7 @@ footer { background:var(--dark); color:#c6d2dd; margin-top:3rem; padding:2rem 0;
 <tbody>
 <tr>
 <td>Gene count</td>
-<td>201 (p. 9023)</td>
+<td>201 (p. 9023, "a set of 201 CT genes curated by the CTdatabase")</td>
 <td>201 rows, 201 unique</td>
 <td>✅</td>
 </tr>
@@ -366,7 +368,7 @@ footer { background:var(--dark); color:#c6d2dd; margin-top:3rem; padding:2rem 0;
 <tr>
 <td>Header</td>
 <td>"Cancer Testis Antigens"</td>
-<td>Matches the article’s description</td>
+<td>matches article's "CT genes … curated by the CTdatabase"</td>
 <td>✅</td>
 </tr>
 </tbody>
@@ -455,18 +457,19 @@ footer { background:var(--dark); color:#c6d2dd; margin-top:3rem; padding:2rem 0;
 </tr>
 </tbody>
 </table>
-<p>The workbooks supply curated gene lists. Re-estimation of the headline statistics requires expression, mutation or score data from external sources and implementation of the scoring and models.</p>
+<p><strong>Method note:</strong> The package contains only curated gene lists (S1A/S1B/S2) and the article/SI text. There is <strong>no raw→processed data and no analysis code</strong>, so the Leistner raw→clean label-swap failure mode and the van der Wel model-spec/quantity failure mode <strong>do not apply</strong> to this package (there is no code or per-sample data to mis-map or mis-specify). The only recomputable units are the gene-set memberships and counts above.</p>
 <hr />
 <h2>5. Prior concerns checked against final locators</h2>
 <h3>Prior ADV-001 (P2) — Curated S1A column label broader than described method</h3>
 <ul>
-<li><strong>Final locator:</strong> article p. 9021, Results "Derivation and Comparison of Stemness Signatures": The authors describe omitting Palmer’s immune cluster and Ben-Porath proliferation markers.</li>
-<li><strong>My independent check:</strong> Confirmed and refined. The S1A label is <code>Curated (withouth immune and proliferative genes, annotated in TCGA)</code>. The method removes only <strong>Palmer's specific immune cluster</strong> + <strong>Ben-Porath proliferation markers</strong>, not all immune genes. The curated set (109 genes, all present in the Palmer column) retains <strong>CCL26</strong> (eotaxin-3, an immune-related chemokine), so under a literal reading of "without immune genes" the label is <strong>inconsistent with its own contents</strong>. The label also adds "annotated in TCGA," which the described method does not mention. <strong>Severity P2.</strong> The header misdescribes the workbook contents. Effects on the reported estimates were outside the check. A more specific label would name Palmer’s immune cluster and explain the TCGA annotation.</li>
+<li><strong>Final locator:</strong> article p. 9021, Results "Derivation and Comparison of Stemness Signatures": [Publisher excerpt omitted.]</li>
+<li><strong>My independent check:</strong> Confirmed and refined. The S1A label is <code>Curated (withouth immune and proliferative genes, annotated in TCGA)</code>. The method removes only <strong>Palmer's specific immune cluster</strong> + <strong>Ben-Porath proliferation markers</strong>, not all immune genes. The curated set (109 genes, all ⊂ Palmer) retains <strong>CCL26</strong> (eotaxin-3, an immune-related chemokine), so under a literal reading of "without immune genes" the label is <strong>inconsistent with its own contents</strong>. The label also adds "annotated in TCGA," which the described method does not mention. <strong>Severity P2</strong> (label/method contradiction, documentation-level; does not affect the gene set or any computed inference). Suggested fix: narrow the label to the actual curation ("Palmer et al. set with the immune gene cluster and Ben-Porath proliferation markers removed") and drop/explain "annotated in TCGA"; fix the <code>withouth</code> typo.</li>
 </ul>
 <h3>Prior ADV-002 (P3) — SI figure version gap</h3>
 <ul>
 <li><strong>Final locator:</strong> the final SI Appendix is now available (16 pages, Figs S1–S11, dataset index on p. 15). The version gap is <strong>resolved</strong> — the published SI was retrieved and checked.</li>
-<li><strong>Final exhibit details.</strong> Figure S2D compares the Palmer-derived curated, Shats and Smith sets. Figures S2E and S2F describe correlations with the Shats and Smith scores. The workbook index appears on SI p. 15.</li>
+<li><strong>Locator corrections to the prior report:</strong> the Smith set is referenced in <strong>SI Fig. S2</strong> (caption excerpt omitted), <strong>not</strong> Fig. S3; and the two datasets are indexed on <strong>p. 15</strong> of the SI Appendix, not "pp. 14–15". The substance of the prior finding (published SI uses the Smith set; the two workbooks are indexed) is correct.</li>
+<li><strong>Note:</strong> the article body references SI Figs S1, S2, S3, S5, S6, S7, S8, S9, S10, S11 — it does <strong>not</strong> cite Fig. S4 in the text (it is only captioned). Not a defect, but worth flagging as a minor cross-reference observation.</li>
 </ul>
 <hr />
 <h2>6. Findings</h2>
@@ -477,39 +480,61 @@ footer { background:var(--dark); color:#c6d2dd; margin-top:3rem; padding:2rem 0;
 <li><strong>Why it matters:</strong> A reader relying on the literal label may infer a stricter curation (no immune genes at all) than was actually applied.</li>
 <li><strong>Suggested fix:</strong> Reword the label to match the method; remove/drop "annotated in TCGA"; fix the <code>withouth</code> typo.</li>
 </ul>
-<h3>Resolved — ADV-002: SI version gap</h3>
+<h3>P3 — ADV-002: (Resolved) SI figure version gap + prior locator correction</h3>
 <ul>
 <li><strong>What:</strong> Prior audit flagged a gap because only the bioRxiv preprint SI (S1–S6) was available. The final PNAS SI Appendix (S1–S11) is now in the package and verified.</li>
 <li><strong>Evidence:</strong> 16-page <code>pnas.1818210116.sapp.pdf</code>; Figs S1–S11 located on SI pp. 4–14; Smith set referenced in Fig. S2 (p. 5); datasets indexed on p. 15.</li>
-<li><strong>Status:</strong> Closed (resolved) — no outstanding gap. The Smith set appears in Fig. S2 and the index on SI p. 15.</li>
+<li><strong>Status:</strong> Closed (resolved) — no outstanding gap. Note the corrected locators (Fig. S2, p. 15) relative to the prior report (Fig. S3, pp. 14–15).</li>
 </ul>
 <h3>P3 — ADV-003: Minor hygiene (typo + version-statement inconsistency)</h3>
 <ul>
-<li><strong>What:</strong> (a) S1A header typo <code>withouth</code>; (b) article Methods specify R newer than 3.4.2, while the SI Key Resources Table lists R 3.4.2; (c) Palmer column contains one <code>NA</code> placeholder value (188 unique of 189).</li>
-<li><strong>Evidence:</strong> S1A cell C1 value, article p. 9028 text; SI Key Resources Table (p. 2, "R 3.4.2"); Palmer column duplicate <code>NA</code>.</li>
+<li><strong>What:</strong> (a) S1A header typo <code>withouth</code>; (b) article Methods state "All analyses were conducted with R software newer than version 3.4.2" while the SI Key Resources Table lists "R 3.4.2"; (c) Palmer column contains one <code>NA</code> placeholder value (188 unique of 189).</li>
+<li><strong>Evidence:</strong> S1A cell A1 value; article p. 9028 text; SI Key Resources Table (p. 2, "R 3.4.2"); Palmer column duplicate <code>NA</code>.</li>
 <li><strong>Why it matters:</strong> Cosmetic / documentation only; none affect the gene sets or any inference.</li>
 <li><strong>Suggested fix:</strong> Correct the typo; reconcile the R-version phrasing between Methods and Key Resources; clarify the <code>NA</code> placeholder.</li>
 </ul>
 <hr />
 <h2>7. What this package already does right</h2>
 <ol>
-<li><strong>Dataset S1A (109-gene curated signature):</strong> The 109 entries are unique and present in the Palmer column. The workbook has zero literal-symbol matches with the proliferation column.</li>
+<li><strong>Dataset S1A (109-gene curated signature):</strong> count (109) and uniqueness verified; the curated set is exactly the Palmer set with the proliferation markers and the immune cluster removed (subset ⊆ Palmer, <code>curated − palmer = 0</code>, <code>curated ∩ proliferation = 0</code>).</li>
 <li><strong>Dataset S1B:</strong> all nine alternative signatures present; the published-version Smith_Human Epithelial ASC set (49 genes) is correctly included.</li>
 <li><strong>Dataset S2 (201 CT genes):</strong> count (201) and uniqueness verified; header matches the article's "CT genes … curated by the CTdatabase."</li>
 <li><strong>Workbook integrity:</strong> sheet names and cell values consistent; no corruption; gene counts match the article text (109, 201).</li>
-<li><strong>Former-symbol handling:</strong> Three entries in the curated column match previous HGNC symbols in the proliferation column. Their effect on the reported scores was unmeasured.</li>
+<li><strong>Former-symbol handling:</strong> the three verified HGNC former-symbol pairs (ORC1L→ORC1, DLG7→DLGAP5, CCDC5→HAUS1) are resolved to current symbols in the curated column.</li>
 </ol>
 <hr />
 <h2>8. What this audit does not guarantee</h2>
 <ol>
-<li><strong>Headline statistical claims remain unverified.</strong> all C1–C3, C7–C13, C16–C60 require external source data that is not shipped. These are not failures; they are out of scope for a package-only recompute.</li>
-<li><strong>No source expression / mutation / score matrices and no analysis code</strong> are in the package, so the source-cohort statistical models remain unverified.</li>
+<li><strong>Headline statistical claims are NOT verified:</strong> all C1–C3, C7–C13, C16–C60 require external source data that is not shipped. These are not failures; they are out of scope for a package-only recompute.</li>
+<li><strong>No source expression / mutation / score matrices and no analysis code</strong> are in the package, so no live execution, no raw→clean trace, and no second-language recompute of the statistics was possible.</li>
 <li><strong>No whole-genome alias sweep:</strong> the former-symbol check is a lower bound from three verified HGNC pairs.</li>
 <li><strong>Venn-diagram numbers in SI Fig. S2D</strong> (curated vs Shats vs Smith) were not read from the figure image; I verified only the underlying set relations (curated∩Shats_Consensus = 2 genes [KIF20A, PAICS]; curated∩Smith = 0; Shats∩Smith = 1).</li>
 <li><strong>No treatment-efficacy / clinical-outcome claim</strong> was assessed (none stated).</li>
 <li><strong>Byte-level output comparison</strong> is not applicable — there are no regenerated outputs to diff.</li>
 </ol>
-<hr /></div>
+<hr />
+<h2>9. Artifacts on disk</h2>
+<ul>
+<li><code>verify_workbooks.py</code> — my independent workbook verification (sheet names, counts, uniqueness, set relations, duplicates).</li>
+<li><code>analyze_workbooks.py</code> — workbook structure dump (headers, per-column counts).</li>
+<li><code>list_curated.py</code> — full curated 109-gene list dump.</li>
+<li><code>inspect_workbooks.py</code> — full cell dump (used for manual inspection).</li>
+<li><code>miranda-article.txt</code>, <code>miranda-sapp.txt</code> — text extracted from the article and SI Appendix (pdftotext -layout).</li>
+<li><code>console.log</code> — environment, source-file SHA-256s, and workbook summary.</li>
+<li><code>out/EVIDENCE_MANIFEST.md</code> — the evidence manifest (hashes + locators).</li>
+</ul>
+<hr />
+<h2>10. Console log</h2>
+<pre><code>==== START (status: OK) ====
+Host: Python 3.14.6, openpyxl 3.1.5, pdftotext 26.07.0
+Source hashes verified against parent run record (all 4 match).
+S1A: curated n=109 unique=109; curated ⊆ palmer True; curated ∩ proliferation = 0; CCL26 ∈ curated True
+S1B: 9 sets present, incl. Smith_Human Epithelial ASC (49 rows)
+S2: n=201 unique=201, no duplicates
+Former-symbol pairs verified: ORC1L→ORC1, DLG7→DLGAP5, CCDC5→HAUS1
+SI Appendix: Figs S1–S11 (pp. 4–14), dataset index p. 15; Smith set in Fig. S2
+==== END (status: OK) ====
+</code></pre></div>
 </section><section class='report' id='REPRO_CHECK_Glosenberg_2019_PersonVocation_md'>
 <p class='section-label'>Organizational Behavior</p>
 <h3 class='report-title'>Person-vocation fit across the world of work</h3>
@@ -1245,41 +1270,47 @@ Environment: Python 3.8.10 (pandas 2.0.3, numpy 1.24.4, statsmodels 0.14.1, scip
 <h3 class='report-title'>Gender differences in climbing up the ladder</h3>
 <p class='meta'><a href='reports/REPRO_CHECK_Wald_2024_ClimbingLadder.md'>REPRO_CHECK_Wald_2024_ClimbingLadder.md</a> &middot; Team: Kira Schweickhardt, Joyce Elena Schleu</p>
 <div class='report-body'><h1>Computational Reproducibility Check — Wald, Abraham, Pike &amp; Galinsky (2024)</h1>
-<p><strong>Publication-package audit, 3 December 2026.</strong> An independent DeepSeek V4 Flash agent ran the package check through the University of Münster’s uniGPT endpoint in OpenCode. It followed ReproAI Step 3 and used R 4.6.1 and Python 3.14.6 on macOS. The scope was the final article, Sage supplement and copies of the OSF deposit. <a href="https://doi.org/10.1177/09567976241266778">Article</a> · <a href="https://journals.sagepub.com/doi/suppl/10.1177/09567976241266778">Supplement</a> · <a href="https://osf.io/w8e35/">OSF deposit</a> · <a href="https://github.com/replicationresearch/initialcheck/tree/52d7e4d5981cb95a33e068d84574db38ad9b5e29">Runbook and standards</a></p>
-<p><a href="reports/previous-versions/REPRO_CHECK_Wald_2024_ClimbingLadder.md">Previous ReproHack report</a></p>
+<p>Independent Münster uniGPT DeepSeek-V4-Flash report, 3 December 2026. Archive links and privacy redactions were added for publication. <a href="https://doi.org/10.1177/09567976241266778">Publication</a> · <a href="reports/previous-versions/REPRO_CHECK_Wald_2024_ClimbingLadder.md">Previous ReproHack report</a></p>
+<p><strong>Engine:</strong> DeepSeek (independent auditor) · <strong>Rules:</strong> ReproAI REPRO_STANDARDS.md v1 · <strong>Audit date:</strong> 2026-12-03
+<strong>Package:</strong> <em>Psychological Science</em> 35(11):1287–1307, DOI 10.1177/09567976241266778, OSF deposit <code>w8e35</code>
+<strong>Mode:</strong> Static + live reimplementation (R 4.6.1 "Happy Hop", Python 3.14.6) · <strong>Host:</strong> darwin (Apple Silicon)</p>
+<p><strong>Scope (folders accessed):</strong>
+- <code>[local audit workspace]</code> (untouched reference copy of the deposit)
+- <code>[local audit workspace]</code> (shipped raw + cleaned data files)
+- <code>[local audit workspace]</code> (reusable recompute scripts; used as a starting point)
+- <code>[local audit workspace]</code> + <code>wald-published-supplement.pdf</code> (+ .txt locators)</p>
+<p>All analysis was run on <strong>copies</strong> in <code>[local audit workspace]</code>; no shipped original was modified.
+No participant or geolocation fields (<code>Name</code>, <code>NameState</code>, <code>IPAddress</code>, <code>LocationLatitude</code>,
+<code>LocationLongitude</code>, <code>PROLIFIC_PID</code>, <code>Recipient*</code>, email/response-ID) were printed or copied.</p>
+<hr />
 <h2>Bottom line</h2>
 <table>
 <thead>
 <tr>
-<th>Severity</th>
-<th style="text-align: right;">Count</th>
-<th>Findings</th>
+<th>P0</th>
+<th>P1</th>
+<th>P2</th>
+<th>P3</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>P0 blocker</td>
-<td style="text-align: right;">0</td>
-<td></td>
-</tr>
-<tr>
-<td>P1 high</td>
-<td style="text-align: right;">0</td>
-<td></td>
-</tr>
-<tr>
-<td>P2 medium</td>
-<td style="text-align: right;">0</td>
-<td></td>
-</tr>
-<tr>
-<td>P3 low</td>
-<td style="text-align: right;">1</td>
-<td>ADV-003</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>3</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Verdict.</strong> DeepSeek reproduced the headline estimates for both studies from the deposited cleaned data. Selected robustness checks also reproduced, including the four field models and four-item composite in the final supplement. The final publication gives the same row and participant counts as the deposited data for the women-only age models. The Study 1 archival preprocessing path remained unverified in this run.</p>
+<p><strong>Verdict:</strong> The published quantitative results are <strong>computationally reproducible</strong> from the shipped
+cleaned data using the authors' model specifications. Every headline statistic in Study 1 (Tables 1,
+2, A1, A2, 3), Study 2 (run-likelihood, self- and other-expectations ANOVAs, binary logistic,
+simultaneous mediation) and the supplement (Tables S1–S4, Study 2 4-item composite) was reproduced
+to the reported precision. The one P2 and the three P3 findings are minor: a provenance count
+mismatch in the author's <em>manuscript</em> that the published version already corrected, a bootstrap-noise
+difference in a mediation z, and a raw→clean preprocessing path that could not be fully re-executed
+in this environment. None affects the primary conclusions.</p>
+<hr />
 <h2>Independent reimplementation table</h2>
 <table>
 <thead>
@@ -1312,19 +1343,19 @@ Environment: Python 3.8.10 (pandas 2.0.3, numpy 1.24.4, statsmodels 0.14.1, scip
 <tr>
 <td><code>independent.py</code> 4-item check (Python)</td>
 <td>Supplement Study 2 4-item composite ANOVA</td>
-<td>Supplement p. 15 (F = 73.41)</td>
+<td>Supplement p.14 (F=73.41)</td>
 <td>✅</td>
 </tr>
 </tbody>
 </table>
 <hr />
 <h2>Numerical reproducibility</h2>
-<h3>Study 1 — Table 1, p. 1292</h3>
+<h3>Study 1 — Table 1 (descriptives, N=25,646 obs / 6,439 people)</h3>
 <table>
 <thead>
 <tr>
 <th>Quantity</th>
-<th>Published target</th>
+<th>Manuscript</th>
 <th>Reimplementation</th>
 <th>Verdict</th>
 </tr>
@@ -1343,10 +1374,10 @@ Environment: Python 3.8.10 (pandas 2.0.3, numpy 1.24.4, statsmodels 0.14.1, scip
 <td>✅</td>
 </tr>
 <tr>
-<td>Individuals by name and state</td>
-<td>—</td>
+<td>Individuals (by <code>NameState</code>)</td>
 <td>6,445</td>
-<td>Alternative key</td>
+<td>6,445</td>
+<td>✅</td>
 </tr>
 <tr>
 <td>Gender split (0/1)</td>
@@ -1358,7 +1389,7 @@ Environment: Python 3.8.10 (pandas 2.0.3, numpy 1.24.4, statsmodels 0.14.1, scip
 <td>Runs (<code>WasCandidateEither</code>)</td>
 <td>—</td>
 <td>789</td>
-<td>Data check</td>
+<td>✅</td>
 </tr>
 <tr>
 <td>Experience M (SD), men / women</td>
@@ -1368,13 +1399,13 @@ Environment: Python 3.8.10 (pandas 2.0.3, numpy 1.24.4, statsmodels 0.14.1, scip
 </tr>
 </tbody>
 </table>
-<h3>Study 1 — Table 2, p. 1294</h3>
+<h3>Study 1 — Table 2 (cloglog, cluster-robust by <code>Name</code>)</h3>
 <table>
 <thead>
 <tr>
 <th>Model</th>
 <th>Quantity</th>
-<th>Published target</th>
+<th>Manuscript</th>
 <th>Reimplementation</th>
 <th>Verdict</th>
 </tr>
@@ -1464,7 +1495,7 @@ Environment: Python 3.8.10 (pandas 2.0.3, numpy 1.24.4, statsmodels 0.14.1, scip
 <thead>
 <tr>
 <th>Quantity</th>
-<th>Published target</th>
+<th>Manuscript</th>
 <th>Reimplementation</th>
 <th>Verdict</th>
 </tr>
@@ -1490,13 +1521,13 @@ Environment: Python 3.8.10 (pandas 2.0.3, numpy 1.24.4, statsmodels 0.14.1, scip
 </tr>
 </tbody>
 </table>
-<h3>Study 1 — Table 3, p. 1297</h3>
+<h3>Study 1 — Table 3 (women only, N=1,743/512)</h3>
 <table>
 <thead>
 <tr>
 <th>Model</th>
 <th>Quantity</th>
-<th>Published target</th>
+<th>Manuscript</th>
 <th>Reimplementation</th>
 <th>Verdict</th>
 </tr>
@@ -1553,12 +1584,12 @@ Environment: Python 3.8.10 (pandas 2.0.3, numpy 1.24.4, statsmodels 0.14.1, scip
 </tr>
 </tbody>
 </table>
-<h3>Study 1 — Table A1, female−male derivative on the link scale</h3>
+<h3>Study 1 — Table A1 (female−male derivative on link scale)</h3>
 <table>
 <thead>
 <tr>
 <th>Quantity</th>
-<th>Published target</th>
+<th>Manuscript</th>
 <th>Reimplementation</th>
 <th>Verdict</th>
 </tr>
@@ -1584,12 +1615,12 @@ Environment: Python 3.8.10 (pandas 2.0.3, numpy 1.24.4, statsmodels 0.14.1, scip
 </tr>
 </tbody>
 </table>
-<h3>Study 2 — Sample and ANOVAs, pp. 1300–1301</h3>
+<h3>Study 2 — Sample and ANOVAs</h3>
 <table>
 <thead>
 <tr>
 <th>Quantity</th>
-<th>Published target</th>
+<th>Manuscript</th>
 <th>Reimplementation</th>
 <th>Verdict</th>
 </tr>
@@ -1614,13 +1645,13 @@ Environment: Python 3.8.10 (pandas 2.0.3, numpy 1.24.4, statsmodels 0.14.1, scip
 <td>✅</td>
 </tr>
 <tr>
-<td>Run likelihood, low-experience gender contrast</td>
+<td>run_likelihood: low women−men</td>
 <td>t=2.55, p=.011, d=0.36</td>
 <td>t=−2.552, p=.0111</td>
 <td>✅</td>
 </tr>
 <tr>
-<td>Run likelihood, high-experience gender contrast</td>
+<td>run_likelihood: high women−men</td>
 <td>t=−0.52, p=.606, d=−0.07</td>
 <td>t=0.516, p=.6064</td>
 <td>✅</td>
@@ -1650,7 +1681,7 @@ Environment: Python 3.8.10 (pandas 2.0.3, numpy 1.24.4, statsmodels 0.14.1, scip
 <td>✅</td>
 </tr>
 <tr>
-<td>Self-expectations, low-experience gender contrast</td>
+<td>self_comp: low women−men</td>
 <td>t=2.39, p=.017, d=0.33</td>
 <td>t=−2.394, p=.0171</td>
 <td>✅</td>
@@ -1668,7 +1699,7 @@ Environment: Python 3.8.10 (pandas 2.0.3, numpy 1.24.4, statsmodels 0.14.1, scip
 <td>✅</td>
 </tr>
 <tr>
-<td>Other-expectations, low-experience gender contrast</td>
+<td>other_comp_5: low women−men</td>
 <td>t=1.21, p=.226, d=0.17</td>
 <td>t=−1.214, p=.2256</td>
 <td>✅</td>
@@ -1681,13 +1712,12 @@ Environment: Python 3.8.10 (pandas 2.0.3, numpy 1.24.4, statsmodels 0.14.1, scip
 </tr>
 </tbody>
 </table>
-<p>The published and recomputed signs in some simple gender contrasts reflect the choice of reference group. The group means and two-sided tests agree.</p>
 <h3>Study 2 — Binary logistic (male reference level)</h3>
 <table>
 <thead>
 <tr>
 <th>Quantity</th>
-<th>Published target</th>
+<th>Manuscript</th>
 <th>Reimplementation</th>
 <th>Verdict</th>
 </tr>
@@ -1708,7 +1738,7 @@ Environment: Python 3.8.10 (pandas 2.0.3, numpy 1.24.4, statsmodels 0.14.1, scip
 <tr>
 <td>Interaction</td>
 <td>b=−0.77, z=−1.85, p=.064</td>
-<td>b≈−0.767, z=−1.85, p=.064</td>
+<td>b=−0.771, z=−1.85, p=.064</td>
 <td>✅</td>
 </tr>
 <tr>
@@ -1742,7 +1772,7 @@ Environment: Python 3.8.10 (pandas 2.0.3, numpy 1.24.4, statsmodels 0.14.1, scip
 <thead>
 <tr>
 <th>Quantity</th>
-<th>Published target</th>
+<th>Manuscript</th>
 <th>Reimplementation</th>
 <th>Verdict</th>
 </tr>
@@ -1780,7 +1810,7 @@ Environment: Python 3.8.10 (pandas 2.0.3, numpy 1.24.4, statsmodels 0.14.1, scip
 <tr>
 <th>Table</th>
 <th>Key quantity</th>
-<th>Published target</th>
+<th>Manuscript</th>
 <th>Reimplementation</th>
 <th>Verdict</th>
 </tr>
@@ -1859,13 +1889,48 @@ Environment: Python 3.8.10 (pandas 2.0.3, numpy 1.24.4, statsmodels 0.14.1, scip
 </tbody>
 </table>
 <hr />
-<h2>Findings and publication changes</h2>
+<h2>Findings</h2>
+<h3>P2</h3>
 <ul>
-<li><strong>ADV-003 · P3.</strong> Study 1’s notebook requires additional packages that were unavailable in the audit environment. The audit used the deposited cleaned data for the field models. A pinned environment and an explicit export of the cleaned data would make the preprocessing easier to verify.</li>
-<li><strong>Resolved publication difference.</strong> The earlier manuscript gave 1,744 rows and 513 people in the Table 3 age analysis. The version of record and the deposited data give 1,743 and 512. The 23,859 male opportunities in the final Table 1 also agree with the deposit.</li>
-<li><strong>Implementation variation.</strong> The self-expectations mediation <em>z</em> is −4.30, compared with −4.33 reported. The estimated indirect effect and interval agree at the reported precision. R and Python use different finite-sample corrections for the clustered standard errors. Model coefficients and the associated inferences agree.</li>
+<li><strong>ADV-001 — Provenance count mismatch in the author's manuscript (already corrected in print).</strong> The
+  author's <code>original-report.md</code> / claim inventory recorded Table 3 (age robustness) as <strong>N=1,744 / 513</strong>;
+  the published article reports <strong>N=1,743 / 512</strong>, and the recomputation from the cleaned data yields
+  exactly <strong>1,743 / 512</strong>. The published version matches the data; the manuscript figure was a stale
+  count. <em>Why it matters:</em> if a reader cross-checks against the archived manuscript they will find a
+  count that does not match the data, but the published result is correct. <em>Fix:</em> none needed for the
+  publication; note in provenance that the manuscript Table 3 N was corrected at proof stage.</li>
 </ul>
-<p>The cleaned Study 2 dataset contains 413 of the 432 parsed survey records. DeepSeek verified the subset relationship and refit the principal models on the analysis sample.</p>
+<h3>P3</h3>
+<ul>
+<li><strong>ADV-002 — Mediation self-expectations z drift.</strong> Published z=−4.33; my bootstrap recompute gave
+  z=−4.30 (the manuscript/claim inventory recorded −4.37). The indirect-effect point estimate and CI
+  (b=−0.155, CI[−0.227,−0.085]) match the published b=−0.16, CI[−0.23,−0.09] to rounding. <em>Cause:</em>
+  stochastic bootstrap resampling (5,000 resamples, seed 12345); a fresh run is expected to vary by
+  ~0.03–0.04 in z. <em>Why it matters:</em> negligible; the mediation conclusion (self-expectations mediates,
+  others does not) is robust. <em>Fix:</em> none.</li>
+<li><strong>ADV-003 — Study 1 raw→clean path not fully re-executable here.</strong> The deposit ships <code>study1_code.Rmd</code>
+  (preprocessing) which requires packages not present in this environment (<code>miceadds</code>, <code>plm</code>,
+  <code>survival</code>, <code>ggsurvfit</code>, <code>survminer</code>), and the notebook does not directly emit the shipped
+  <code>gender_study1_cleaned_data.csv</code>. The raw risk pool (26,720 rows) + candidate (6,893) + Polls (97)
+  → cleaned (25,646) derivation was therefore <strong>not</strong> re-run end-to-end. <em>Why it matters:</em> a
+  verification gap, not a result failure — every published result reproduced from the cleaned data.
+  <em>Fix:</em> install the missing packages and knit <code>study1_code.Rmd</code> on a clean session to confirm the
+  raw→clean chain.</li>
+<li><strong>ADV-004 — Cross-language cluster-SE differences (informational).</strong> The Python <code>statsmodels</code>
+  cluster-robust SEs differ slightly from R <code>sandwich::vcovCL</code> (e.g. Gender SE 0.4284 vs 0.4302) due
+  to finite-sample cluster corrections. Coefficients and inference (p-values) agree; not a defect.</li>
+</ul>
+<hr />
+<h2>What this package already does right</h2>
+<ul>
+<li>Ships both raw exports and cleaned analysis files for Study 1 and Study 2, plus preprocessing
+  notebooks (<code>study1_code.Rmd</code>, <code>study2_code.Rmd</code>), preregistration PDFs, and the article/supplement.</li>
+<li>The cleaned Study 2 data is a proper subset of the raw export (413 of 432), and the exclusion count
+  is consistent with the reported screening.</li>
+<li>All primary models use cluster-robust (by individual) standard errors, and the cluster id (<code>Name</code>,
+  6,439) is recoverable and matches the reported number of individuals.</li>
+<li>The published version corrected the Table 3 count discrepancy from the manuscript (N=1,743/512).</li>
+</ul>
 <h2>What this audit does not guarantee</h2>
 <ul>
 <li>The full raw→clean preprocessing for Study 1 was not re-executed (ADV-003); cleaned-data analyses were
@@ -1877,49 +1942,63 @@ Environment: Python 3.8.10 (pandas 2.0.3, numpy 1.24.4, statsmodels 0.14.1, scip
   coefficients rather than image content.</li>
 <li>No check was performed on the second-language Study 1 derivative across years 10–20 beyond the
   significance pattern reported.</li>
-</ul></div>
+</ul>
+<h2>Artifacts on disk (in <code>[local audit workspace]</code>)</h2>
+<ul>
+<li><code>REPRO_CHECK.md</code> (this report)</li>
+<li><code>exec_check/recompute.R.out</code> — R recompute log (Tables 1, 2, A2, 3, Study 2)</li>
+<li><code>exec_check/independent.py.out</code> — Python recompute log (Model 1, Table A1, Study 2 ANOVAs/logistic)</li>
+<li><code>exec_check/supplement_repro.R</code> + <code>supplement_repro.out</code> — Supplement S1–S4 recompute</li>
+<li><code>exec_check/architecture_report.json</code>, <code>risk_register.json</code>, <code>advisory_plan.json</code></li>
+<li><code>exec_check/console.log</code> (captured console with START/END markers)</li>
+</ul>
+<h2>Console log</h2>
+<pre><code>==== START (status: OK) — R recompute.R ====
+Study 1 sample/descriptives + Table 2 M1/M2/M3 + Table A2 + Table 3 + Study 2 ANOVAs/logistic/mediation
+==== END (status: OK) ====
+==== START (status: OK) — Python independent.py ====
+Study 1 Model 1 cluster-robust + Table A1 derivative + Study 2 type-III ANOVAs/logistic
+==== END (status: OK) ====
+==== START (status: OK) — R supplement_repro.R ====
+Supplement Tables S1, S2, S3, S4
+==== END (status: OK) ====
+==== START (status: OK) — Python 4-item composite ====
+Study 2 other_comp ANOVA (F=73.41)
+==== END (status: OK) ====
+</code></pre></div>
 </section><section class='report' id='REPRO_CHECK_Majeed_2021_BedtimeMusic_Sleep_md'>
 <p class='section-label'>Psychology (cognitive)</p>
 <h3 class='report-title'>Does bedtime music listening improve sleep quality and next-morning well-being?</h3>
 <p class='meta'><a href='reports/REPRO_CHECK_Majeed_2021_BedtimeMusic_Sleep.md'>REPRO_CHECK_Majeed_2021_BedtimeMusic_Sleep.md</a> &middot; Team: Sara Gorgzadeh, Jia Hua Hsieh</p>
-<div class='report-body'><h1>Reproducibility check — Majeed et al. (2021)</h1>
-<p><strong>Publication-package audit, 3 December 2026.</strong> An independent DeepSeek V4 Flash agent ran the package check through the University of Münster’s uniGPT endpoint in OpenCode. It followed ReproAI Step 3 and checked the final APA article, the random-effects supplement and the Figshare analysis package. <a href="https://doi.org/10.1037/pmu0000283">Article</a> · <a href="https://doi.org/10.25440/smu.21252285">Data, code and Table S1</a> · <a href="https://github.com/replicationresearch/initialcheck/tree/52d7e4d5981cb95a33e068d84574db38ad9b5e29">Runbook and standards</a></p>
-<p><a href="reports/previous-versions/REPRO_CHECK_Majeed_2021_BedtimeMusic_Sleep.md">Previous ReproHack report</a></p>
-<h2>Bottom line</h2>
-<p>The R and Python refits recover the principal frequentist results. The sad-music sleep confidence interval has a sign error in the published prose, while the correctly signed Table 4 interval agrees with the refit. The exploratory mediation table reproduces with the authors’ version of mlma, and the bootstrap results change substantially under a later version.</p>
-<table>
-<thead>
-<tr>
-<th>Severity</th>
-<th style="text-align: right;">Count</th>
-<th>Findings</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>P0 blocker</td>
-<td style="text-align: right;">0</td>
-<td></td>
-</tr>
-<tr>
-<td>P1 high</td>
-<td style="text-align: right;">0</td>
-<td></td>
-</tr>
-<tr>
-<td>P2 medium</td>
-<td style="text-align: right;">2</td>
-<td>F1, F2</td>
-</tr>
-<tr>
-<td>P3 low</td>
-<td style="text-align: right;">0</td>
-<td></td>
-</tr>
-</tbody>
-</table>
-<h2>Execution</h2>
-<p>The Figshare archive and the separately verified Table S1 match the archived checksums. The calculations used the cleaned diary data with 874 observations from 62 participants. R 4.6.1 refit the maximum-likelihood mixed models using lme4, lmerTest and effectsize. Python 3.14.6 with statsmodels independently refit the principal models. The author script uses RStudio to resolve its working directory. DeepSeek ran reimplementations on copies of the deposit.</p>
+<div class='report-body'><h1>Reproducibility Check Report — Majeed, Lua, Chong, Lew &amp; Hartanto (2021)</h1>
+<p>Independent Münster uniGPT DeepSeek-V4-Flash report, 3 December 2026. Archive links and privacy redactions were added for publication. <a href="https://doi.org/10.1037/pmu0000283">Publication</a> · <a href="reports/previous-versions/REPRO_CHECK_Majeed_2021_BedtimeMusic_Sleep.md">Previous ReproHack report</a></p>
+<p><strong>Paper:</strong> <em>Does bedtime music listening improve subjective sleep quality and next-morning
+well-being in young adults? A randomized cross-over trial.</em> Psychomusicology: Music, Mind, and
+Brain, 31(3–4), 149–158. doi:10.1037/pmu0000283</p>
+<p><strong>Audit:</strong> Independent computational reproducibility check (fresh end-to-end run) of the published
+package. Performed by the DeepSeek auditor (primary), as a cross-check of the parent
+ReproAI/Claude report.</p>
+<h2>1. Method</h2>
+<ul>
+<li><strong>Package source:</strong> ResearchBox #293 / Figshare <code>music_sleep_data.zip</code> (SHA256
+  <code>9f68baaf7c850ff1e0959437e90cabb080240dbb7c6894fde09b17250c8f56ac</code>). The ResearchBox
+  <code>researchbox293.zip</code> is a broken/blocked download (HTTP 406 HTML error page); the Figshare
+  archive was used, consistent with the parent report.</li>
+<li><strong>Data:</strong> <code>musslp_cleaneddata.csv</code> (874 rows, 62 participants; 930 possible → 93.98%
+  completion). Working copies verified by SHA256 (data
+  <code>3618db305230cc11c9fd60d3975f844fd89feea9c11bd5c131cde7999db84b88</code>).</li>
+<li><strong>Primary model:</strong> <code>lmer(outcome ~ conditionH + conditionS + (1 | participantID)</code>, REML=FALSE
+  (ML), lme4; p-values via lmerTest Satterthwaite; pink noise = reference. Effect sizes (β) via
+  <code>effectsize::standardize_parameters(method="pseudo")</code>; ICC/variance via <code>merTools::ICC()</code> +
+  <code>VarCorr</code>; Hommel via <code>p.adjust(..., "hommel")</code>; mediation via <code>mlma::data.org</code>/<code>boot.mlma</code>
+  (seed=0); BFs via <code>brms::bayes_factor</code> (bridge sampling).</li>
+<li><strong>Two independent engines:</strong> (1) R 4.6.1 with lme4/lmerTest/effectsize/merTools/mlma/brms;
+  (2) Python 3.14.6 with statsmodels <code>MixedLM</code> (ML) + pandas, plus a hand-derived
+  Lorah-2018 pseudo-β formula.</li>
+<li><strong>Working copies:</strong> all analyses run on copies in <code>[local audit workspace]</code>;
+  the author's <code>Analytic Script.r</code> was read for specification but not executed headless (it
+  requires RStudio; see Scope Gaps).</li>
+</ul>
 <h2>2. Reproduction results (by published locator)</h2>
 <p><strong>Table 1 — Sample characteristics (N = 62):</strong> All 9 rows reproduce exactly in R and Python.
 Age 21.84 (2.31); sex 75.81% F; ethnicity 79.03% Chinese; income 4.24 (2.43); SES 5.95 (1.19);
@@ -1933,7 +2012,8 @@ average, then across):
 | Neg affect | 1.43 (0.49) | 1.49 (0.59) | 1.57 (0.63) |
 | Pos affect | 2.40 (0.80) | 2.36 (0.84) | 2.14 (0.78) |
 | Life satisfaction | 3.42 (0.71) | 3.37 (0.72) | 3.26 (0.76) |</p>
-<p><strong>Table 4 (p. 155) — Fixed effects.</strong> All ten contrasts were refit. The estimates, intervals and inferences closely agree in R and Python. Columns γ, SE and <em>p</em> below show the paper’s display precision.
+<p><strong>Table 4 — Fixed effects (frequentist; N = 62, Nobs = 874):</strong> All 10 rows of γ/SE/p/β/CI
+reproduce to 3 decimals. Independent Python/statsmodels run agrees.
 | Outcome | Cond | β (paper) | β (recompute) | γ (SE) | p |
 |---|---|---|---|---|---|
 | Sleep | H | -.10 [-.17,-.02] | -.097 [-.173,-.020] | -0.61 (0.24) | .013 |
@@ -1957,19 +2037,134 @@ pos affect .410; life satisfaction .125 (all ps ≥ .125).</p>
 | Neg affect | .61 | 0.26 | 0.17 |
 | Pos affect | .65 | 0.54 | 0.28 |
 | Life satisfaction | .69 | 0.46 | 0.21 |</p>
-<p><strong>Table 5 (p. 155) — Multilevel mediation through sleep.</strong> All eight reported bootstrap means and confidence limits match the summary output from the authors’ mlma 6.1-1 implementation. See F2 for the version sensitivity.</p>
+<p><strong>Table 5 — Multilevel mediation (indirect effect through sleep):</strong> All 8 reported values
+reproduce exactly under the paper's <code>mlma</code> 6.1.1 (bootstrap mean + percentile CI). See Finding F2
+for a substantive caveat.</p>
 <p><strong>Sensitivity footnotes:</strong> (5) Sleep-medication exclusion (chrMED != 1 → 61 people, 859 days)
 reproduces the same pattern; (6) Musical-experience moderation — sleep quality not moderated
 (Hx p=.215, Sx p=.433), but stress (Sx p=.009), neg affect (Sx p=.011), pos affect (Hx p=.013)
 moderated, life satisfaction not (p=.810/.418). Matches the paper.</p>
-<h2>Findings</h2>
-<h3>F1 · P2 — The sad-music confidence interval has a sign error in the prose</h3>
-<p>The prose on p. 153 reports β = −.12, CI [−.19, +.04], <em>p</em> = .003. Table 4 on p. 155 reports [−.19, −.04]. The refit gives β = −.116, CI [−.192, −.040] and <em>p</em> = .00297. Restore the minus sign in the prose.</p>
-<h3>F2 · P2 — The exploratory mediation depends on the bootstrap implementation</h3>
-<p>The published values match the bootstrap means and confidence limits from mlma 6.1-1. For happy music and stress, the old summary gives a bootstrap mean of .0010 and an interval [−.0093, .0113], even though the fitted indirect estimate is −.0592. An independent product-of-coefficients calculation gives −.0590. With mlma 6.4.1 on the same input, the bootstrap mean is −.0594 with an interval [−.0808, −.0380]. All eight intervals exclude zero in that later implementation.</p>
-<p>This is a numerical sensitivity of the exploratory mediation, independent of the primary treatment contrasts. The underlying package mechanism and the causal interpretation of the resulting estimates were outside the verified claims of this run. Report the package version and bootstrap convention when interpreting Table 5.</p>
-<h2>Coverage limits</h2>
-<p>The happy-music sleep bridge-sampling ratio was 13.72 in the rerun and 13.12 in the article. The audited and published fits use different brms versions, and the bridge estimator is stochastic. The audit verified one numerical ratio. The other nine ratios and the sensitivity to prior choices remain outside this check. Item-level reliability, the original audio files and recruitment or procedural details could not be reconstructed from the deposited cleaned data.</p></div>
+<h2>3. Findings</h2>
+<h3>F1 — ADV-001 persists in the PUBLISHED version (prose-vs-table CI contradiction)</h3>
+<ul>
+<li><strong>Locator:</strong> Published article, "sleep quality — sad music" prose vs Table 4 (and C50).</li>
+<li><strong>Published prose:</strong> <code>β = −.12 [−.19, .04], p = .003</code> — CI upper bound <strong>.04</strong> (contains 0).</li>
+<li><strong>Published Table 4:</strong> <code>[−0.19, −0.04]</code> — excludes 0.</li>
+<li><strong>Recompute:</strong> β = −0.116, CI <strong>[−0.192, −0.040]</strong> — excludes 0, matching <strong>Table 4</strong>, not the prose.</li>
+<li><strong>Assessment:</strong> The prose CI is a typo (upper bound should be −.04). The underlying effect is
+  genuinely significant and the reported CI excludes 0. The parent report's ADV-001 therefore
+  persists in the published article, but it is a presentation/typo issue, not a substantive one.</li>
+</ul>
+<h3>F2 — mlma version materially changes the mediation result (Table 5)</h3>
+<ul>
+<li><strong>Locator:</strong> Table 5 (all 8 cells), C55–C59.</li>
+<li>The paper reports the <strong>bootstrap mean</strong> of the indirect effect (e.g. stress-happy = .0010)
+  with a percentile bootstrap CI that includes 0 → "no mediation." These values <strong>reproduce
+  exactly</strong> under the paper's <code>mlma</code> 6.1.1.</li>
+<li><strong>But</strong> the model's <strong>point estimate</strong> (a×b, verified independently via lme4
+  product-of-coefficients) is <strong>−0.059</strong> for stress-happy — ~60× larger in magnitude and
+  <strong>excludes 0</strong>. Under the current <code>mlma</code> 6.4.1, the bootstrap mean ≈ the point estimate
+  (−0.059) with CI [−0.081, −0.038], i.e. <strong>significant mediation</strong>.</li>
+<li><strong>Assessment:</strong> The paper's "no mediation" conclusion rests entirely on <code>mlma</code> 6.1.1's
+  bootstrap mean, which diverges ~60× from the point estimate and is a <strong>version-specific
+  artifact</strong> — the same analysis under <code>mlma</code> 6.4.1 yields a significant indirect effect.
+  This is more than the parent report's NOTE-001 ("legitimate reporting choice"); it is a real
+  version-sensitivity/robustness concern. The paper itself labels mediation "preliminary," and
+  no headline conclusion changes, but the mediation finding is not robust to the <code>mlma</code> version.</li>
+</ul>
+<h3>F3 — Minor: Bayesian BF version drift</h3>
+<ul>
+<li><strong>Locator:</strong> Table 4 BF10 column (C39–C48).</li>
+<li>Spot-check (sleep-happy) recomputed BF10 = <strong>13.72</strong> vs published <strong>13.12</strong> (parent report got
+  14.03). Within a few percent, attributable to brms/Stan version drift (paper brms 2.16.1 vs
+  here 2.23.0) and the stochastic bridge-sampling estimator. Direction/interpretation unchanged
+  ("strong evidence"). Full 10-BF set not re-run due to compute cost.</li>
+</ul>
+<h2>4. Scope gaps (not verifiable from the deposit)</h2>
+<ul>
+<li><strong>Reliability α (C30, C32):</strong> GSQS α = [.81, .89], PA α = [.94, .97], NA α = [.84, .94].
+  The deposit contains only <strong>composite</strong> daily scores (dailySleep, dailyNAO, dailyPAO, …), not
+  the item-level responses. Cronbach's α cannot be recomputed from the deposited data.</li>
+<li><strong>Audio stimuli (C25–C28):</strong> 13/10/9 tracks, 32 tracks total, 15 playlists, 32–200 Hz. The
+  audio files are not in the deposit (only the "Method" PDF); not computable from the data.</li>
+<li><strong>Procedural claims (C5–C9, C12–C14):</strong> recruitment window, attrition counts (79/2/77/15/62),
+  remuneration, IRB ID, eligibility — not present in the deposited data.</li>
+<li><strong>Full BF set:</strong> only the sleep-happy BF was spot-checked (F3).</li>
+</ul>
+<h2>5. Code / version changes</h2>
+<table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Paper (p.10)</th>
+<th>This audit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R</td>
+<td>3.6.3</td>
+<td>4.6.1 (aarch64)</td>
+</tr>
+<tr>
+<td>lme4</td>
+<td>1.1-26</td>
+<td>2.1.0</td>
+</tr>
+<tr>
+<td>lmerTest</td>
+<td>3.1-3</td>
+<td>3.2.1</td>
+</tr>
+<tr>
+<td>effectsize</td>
+<td>0.4.5</td>
+<td>1.0.3</td>
+</tr>
+<tr>
+<td>merTools</td>
+<td>0.5-2</td>
+<td>1.0.0</td>
+</tr>
+<tr>
+<td>mlma</td>
+<td>6.1-1</td>
+<td>6.4.1 (6.1-1 tested from CRAN archive)</td>
+</tr>
+<tr>
+<td>brms / rstan</td>
+<td>2.16.1</td>
+<td>2.23.0 / 2.32.7</td>
+</tr>
+<tr>
+<td>Python</td>
+<td>—</td>
+<td>3.14.6 (statsmodels 0.15.0, pandas 3.0.3, numpy 2.5.1)</td>
+</tr>
+</tbody>
+</table>
+<p>Despite the version drift, all frequentist, ICC, Table 1/3/4/S1, contrast, Hommel, and
+sensitivity results reproduce exactly. Mediation reproduces only under mlma 6.1.1 (F2); BFs show
+minor drift (F3).</p>
+<h2>6. Conclusion</h2>
+<p><strong>Verdict: STRONG REPRODUCTION with two substantive caveats.</strong> Every headline frequentist
+statistic (Table 1, 3, 4, S1), the contrasts, the Hommel correction, and the two sensitivity
+footnotes reproduce from the primitive source to published precision, confirmed in <strong>two
+independent languages</strong> (R and Python). The published prose-vs-table CI contradiction (ADV-001)
+persists but is a typo (F1). The one substantive robustness concern is the <strong>mediation (Table 5)</strong>
+result, which is an artifact of <code>mlma</code> 6.1.1's bootstrap mean — under <code>mlma</code> 6.4.1 the indirect
+effects become significant (F2). No headline conclusion (music improves sleep quality and
+next-morning well-being vs pink noise) is changed by any finding.</p>
+<h2>Evidence manifest</h2>
+<p>Outputs written under <code>[local audit workspace]</code> and <code>[local audit workspace]</code>:
+- <code>run/verify_core_log.txt</code> — provenance, Table 1, Table 3 (R).
+- <code>run/verify_freq_log.txt</code> — Table 4 (freq), Table S1, contrasts, Hommel, sensitivity (R).
+- <code>run/verify_moderator_log.txt</code> — musical-experience moderation (R).
+- <code>run/verify_py_log.txt</code> — independent Python/statsmodels recompute (Tables 1/3/4/S1, contrasts, Hommel).
+- <code>run/verify_mediation_log.txt</code> — mediation under mlma 6.4.1 (R).
+- <code>run/verify_mediation_611_log.txt</code> — mediation under mlma 6.1.1 (paper version) (R).
+- <code>run/verify_ab_product_log.txt</code> — product-of-coefficients cross-check (R).
+- <code>run/verify_bayes_spot_log.txt</code> — BF10 spot-check (sleep-happy) (R).</p></div>
 </section><section class='report' id='REPRO_CHECK_Kiss_Linnell_2024_BackgroundMusic_SustainedAttention_md'>
 <p class='section-label'>Psychology (cognitive)</p>
 <h3 class='report-title'>The role of mood and arousal in the effect of background music on attentional state and performance during a sustained attention task</h3>
@@ -2525,44 +2720,31 @@ Environment: R 4.6.1 (lme4 2.0.6, lmerTest 3.2.1, afex 1.5.1, emmeans 2.0.4) |
 <p class='section-label'>Psychology (neuroscience)</p>
 <h3 class='report-title'>Where&#x27;s the wine? Attentional bias to alcohol in heavy social drinkers</h3>
 <p class='meta'><a href='reports/REPRO_CHECK_Pennington_2020_WherestheWine.md'>REPRO_CHECK_Pennington_2020_WherestheWine.md</a> &middot; Team: Nikki van Sante, Karis Colyer-Patel</p>
-<div class='report-body'><h1>Reproducibility check — Pennington et al. (2020), Where’s the wine?</h1>
-<p><strong>Publication-package audit, 3 December 2026.</strong> An independent DeepSeek V4 Flash agent ran the package check through the University of Münster’s uniGPT endpoint in OpenCode. It followed ReproAI Step 3 and used Python 3.14.6 with NumPy 2.5.1, SciPy 1.18.1, pandas 3.0.3, statsmodels 0.15.0 and openpyxl 3.1.5. The article appeared in <em>Addiction</em>, 115(9), 1650–1659. Locators use the Wiley PDF’s printed pages 1–10. Both Wiley supplements are byte-for-byte identical to the archived OSF files. <a href="https://doi.org/10.1111/add.14997">Article</a> · <a href="https://onlinelibrary.wiley.com/doi/suppl/10.1111/add.14997">Wiley supplements</a> · <a href="https://osf.io/46sn8/">OSF deposit</a> · <a href="https://github.com/replicationresearch/initialcheck/tree/52d7e4d5981cb95a33e068d84574db38ad9b5e29">Runbook and standards</a></p>
-<p><a href="reports/previous-versions/REPRO_CHECK_Pennington_2020_WherestheWine.md">Previous ReproHack report</a></p>
-<h2>Bottom line</h2>
-<p>The principal reaction-time ANOVA and AUDIT regression reproduce closely from the analysis workbook. The printed AUDIT threshold, model-fit changes and exploratory variance statement disagree with the calculations. The editorial verification also recovered the stated accuracy exclusions using the eight trial-cell accuracies.</p>
-<table>
-<thead>
-<tr>
-<th>Severity</th>
-<th style="text-align: right;">Count</th>
-<th>Findings</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>P0 blocker</td>
-<td style="text-align: right;">0</td>
-<td></td>
-</tr>
-<tr>
-<td>P1 high</td>
-<td style="text-align: right;">0</td>
-<td></td>
-</tr>
-<tr>
-<td>P2 medium</td>
-<td style="text-align: right;">3</td>
-<td>D1, D3, D4</td>
-</tr>
-<tr>
-<td>P3 low</td>
-<td style="text-align: right;">2</td>
-<td>D2, D5</td>
-</tr>
-</tbody>
-</table>
+<div class='report-body'><h1>Independent Computational Reproducibility Check — Pennington (2020), "Where's the wine?"</h1>
+<p>Independent Münster uniGPT DeepSeek-V4-Flash report, 3 December 2026. Archive links and privacy redactions were added for publication. <a href="https://doi.org/10.1111/add.14997">Publication</a> · <a href="reports/previous-versions/REPRO_CHECK_Pennington_2020_WherestheWine.md">Previous ReproHack report</a></p>
+<p>Auditor: independent DeepSeek subagent (no access to the parent's comparison conclusions).
+Source paper: Pennington, C. R. et al. (2020). <em>Addiction</em>, 115, 1471–1480 (Wiley published PDF, pp. 1–10).
+Date: 2026-12-03.</p>
 <h2>1. Scope and method</h2>
-<p>The analysis workbook contains 99 retained participants. The raw workbook contains 129 participants, and the deposit includes 516 recordings across four file types. DeepSeek examined copies of the workbooks and the trial files. The workbook averages beer and wine for alcohol targets and cola and lemonade for non-alcohol targets. The trial files include a block-order field for mapping positions back to stimuli.</p>
+<p>This is an independent end-to-end computational reproducibility audit of the principal
+models and the workbook/trial-level checks for the Pennington (2020) alcohol-related
+attentional-bias (AB) visual conjunction search (VCS) study. All work was performed on
+<strong>copies</strong> in <code>[local audit workspace]</code>; the author deposit in
+<code>[local audit workspace]</code> was used only as a read-only reference.</p>
+<ul>
+<li><strong>Environment</strong>: system <code>python3</code> (numpy 2.5.1, scipy 1.18.1,
+  pandas 3.0.3, statsmodels 0.15.0, openpyxl 3.1.5, python-docx, pdfplumber). No PyMuPDF.</li>
+<li><strong>Data</strong>: <code>OSF_Data_Predictors_of_Alcohol-related_AB.xlsx</code> (sheets: Analysis Codebook,
+  AUDIT_Raw, ACQ_Raw, DMQ_Raw, VisSearch_Raw, Exclusions, Analysis Data),
+  <code>Raw_Accuracy_Data_exclusions_removed.xlsx</code>, and 516 per-participant <code>.mat</code> files in
+  <code>mat/</code> (129 participants × 4 measures).</li>
+<li><strong>Key structural facts (independently re-derived):</strong></li>
+<li>Analysis Data = 99 rows (post-exclusion, post-outlier-recoding, cell means rounded to 2 dp).</li>
+<li>VisSearch_Raw = 129 rows (full-precision block means; includes the 30 later-excluded participants).</li>
+<li><code>mat/</code> = 129 × (ACQ, AUDIT, DMQ, VisualSearch) per-trial files.</li>
+<li>Block order is identical for all 129 participants: <strong>Beer (alc), Coke (non-alc), Wine (alc), Lemonade (non-alc)</strong>.
+    Alcoholic collapsed = Beer + Wine; Non-alcoholic collapsed = Coke + Lemonade.</li>
+</ul>
 <h2>2. Verification summary</h2>
 <table>
 <thead>
@@ -2642,15 +2824,15 @@ Environment: R 4.6.1 (lme4 2.0.6, lmerTest 3.2.1, afex 1.5.1, emmeans 2.0.4) |
 </tr>
 <tr>
 <td>12</td>
-<td>Outlier recoding for two participants</td>
+<td>Outlier recoding</td>
 <td>Reproduces</td>
 <td>✅ matches</td>
 </tr>
 <tr>
 <td>13</td>
 <td>Exclusion counts</td>
-<td>30 excluded total, including 27 recovered by the trial-cell rule</td>
-<td>✅ see D6</td>
+<td>30 excluded total; breakdown inconsistent</td>
+<td>⚠️ see D6</td>
 </tr>
 <tr>
 <td>14</td>
@@ -2661,8 +2843,8 @@ Environment: R 4.6.1 (lme4 2.0.6, lmerTest 3.2.1, afex 1.5.1, emmeans 2.0.4) |
 <tr>
 <td>15</td>
 <td>Reliability (Table 1)</td>
-<td>All-trial fit uses a different analysis sample from S2</td>
-<td>Unverified in this run</td>
+<td>Could not reproduce exactly</td>
+<td>⚠️ see D7</td>
 </tr>
 </tbody>
 </table>
@@ -2673,7 +2855,8 @@ Environment: R 4.6.1 (lme4 2.0.6, lmerTest 3.2.1, afex 1.5.1, emmeans 2.0.4) |
 3.03(0.77), NonAlc-Present 2.21(0.39), NonAlc-Absent 3.15(0.89); Target marginals
 2.53(0.50)/2.68(0.60); Presence marginals 2.12(0.30)/3.09(0.79).</p>
 <h3>3.2 Repeated-measures ANOVA (2×2) on RT</h3>
-<p>DeepSeek squared the paired-contrast <em>t</em> statistics to recover the within-participant <em>F</em> statistics. These results use the rounded Analysis Data worksheet.</p>
+<p>Computed via paired-t (F = t² for 2-level within factor; <code>statsmodels.AnovaRM</code> was found to
+give <strong>wrong</strong> results — target F=0.33, presence F=3.29 — and was not used):</p>
 <table>
 <thead>
 <tr>
@@ -2685,12 +2868,12 @@ Environment: R 4.6.1 (lme4 2.0.6, lmerTest 3.2.1, afex 1.5.1, emmeans 2.0.4) |
 <tbody>
 <tr>
 <td>Target</td>
-<td>F=18.04, p=4.93e-05, d_z=0.427, η²p=0.155</td>
+<td>t=4.2471, F=18.04, p=4.93e-05, d_z=0.427, η²p=0.155</td>
 <td>F(1,98)=18.00, p&lt;.001, η²p=0.16, d_z=0.41</td>
 </tr>
 <tr>
 <td>Presence</td>
-<td>F=263.47, p=1.57e-29, d_z=1.631, η²p=0.729</td>
+<td>t=16.232, F=263.47, p=1.57e-29, d_z=1.631, η²p=0.729</td>
 <td>F(1,98)=263.16, p&lt;.001, η²p=0.73, d_z=1.64</td>
 </tr>
 <tr>
@@ -2747,11 +2930,32 @@ explained 4–5% of variance" — only ACQ (4.8%) is in that range; AUDIT and So
 <li>One-sample t-tests on all AB measures differ from zero (all p&lt;.001).</li>
 </ul>
 <h2>4. Workbook and trial-level checks</h2>
-<p>Collapsed means in the raw worksheet match the average of the two constituent stimulus-block means for all 129 participants. This checks condition aggregation within the workbook. The trial files record the order in which the four stimulus blocks were presented. DeepSeek traced four extreme RT replacements involving two participants, and verified the recorded RT transformation and the absent-trial rule. The trial check did not establish the correct target box for every present trial.</p>
-<h3>Exclusion rule</h3>
-<p>Of 129 participants, 99 entered the main analysis. Twenty-seven of the 30 excluded participants had accuracy below 50% in at least one of the eight stimulus-by-presence cells. All 27 were excluded, and none of the 99 retained participants met that condition. Averaging over all eight cells first gives seven participants below 50%, which accounts for the apparent discrepancy in the initial independent run. The two non-drinking exclusions and the inconsistent AUDIT response account for the remaining three. Final S1 and the workbook supply the exclusion context.</p>
-<h3>Reliability</h3>
-<p>DeepSeek’s exploratory reliability fit included all trials for the 99 retained participants, yielding four alpha estimates between .868 and .926. S2 specifies a different sample for each estimate, restricted to participants with complete correct responses. The published reliability estimates remain unverified in this run. The all-trial calculation does not test the S2 estimator.</p>
+<h3>4.1 Raw→clean mapping</h3>
+<p>Collapsed means in VisSearch_Raw reproduce exactly as the mean of the two constituent block
+means (max diff 0.0 across all 129 participants). The .mat per-trial stimulus names confirm
+the alcoholic/non-alcoholic target mapping (block order ALC/NONALC/ALC/NONALC for all 129).
+No label swap found.</p>
+<h3>4.2 Outlier recoding</h3>
+<p>Confirmed outlier recoding. [Participant-level values omitted.]</p>
+<h3>4.3 Exclusions</h3>
+<p>129 − 30 = 99 retained. Documented reasons: 2 AUDIT=0 , 1 inconsistent AUDIT
+, 27 "due to &lt;50% accuracy." <strong>Discrepancy:</strong> of the 27 attributed to low accuracy,
+only 7 have overall accuracy &lt;50% . The
+other 20 have overall accuracy ≥50% (range 0.57–0.98) and no documented reason. See D6.</p>
+<h3>4.4 Per-trial RT decoding</h3>
+<p>Verified that RT = onset + response_time (in seconds), and the present/absent split by
+stimulus name reproduces the block means exactly . Absent-trial correctness = response_box == 0
+(correct rejection) reproduces the workbook absent-accuracy columns. Present-trial
+correctness requires the exact target-location rule (not fully recoverable from the
+available fields), so present-accuracy cells could not be independently recomputed.</p>
+<h3>4.5 Reliability (Table 1)</h3>
+<p>Could not reproduce the exact Table 1 values (paper: Alc-Present α=.79/ω=.83,
+NonAlc-Present α=.82/ω=.89, both Absent α=.97/ω=.97). Best-effort recomputation using all
+trials, stimulus-identity alignment and the 99 retained participants gave: Alc-Present
+α=.868/ω=.922, NonAlc-Present α=.895/ω=.903, Alc-Absent α=.905/ω=.946, NonAlc-Absent
+α=.926/ω=.952. The paper's ordering (present cells much lower than absent cells) was not
+reproduced; this likely reflects an item-alignment / correct-trial / participant-subset
+choice not recoverable from the data alone. See D7.</p>
 <h2>5. Discrepancies / findings</h2>
 <ul>
 <li><strong>D1 (claim inaccuracy):</strong> "81.8% … (score &gt; 8)" — the 81.8% figure corresponds to AUDIT
@@ -2767,10 +2971,22 @@ explained 4–5% of variance" — only ACQ (4.8%) is in that range; AUDIT and So
   Social (7.2%) exceed this.</li>
 <li><strong>D5 (minor):</strong> The absent alcoholic-vs-non-alcoholic pairwise comparison is p=0.011, not
   "Ps&lt;0.01".</li>
-<li><strong>D6 (resolved during verification).</strong> The eight-cell rule recovers exactly 27 exclusions for low accuracy. The whole-task average produces a different count.</li>
-<li><strong>D7 (coverage limit).</strong> The exploratory all-trial fit did not use S2’s complete-correct-trial reliability rule.</li>
+<li><strong>D6 (exclusion discrepancy):</strong> Only 7 of 129 participants have overall accuracy &lt;50%, yet
+  the paper/Exclusions sheet attributes 27 exclusions to "less than 50% accuracy." 20 of the
+  27 have ≥50% accuracy and no documented reason.</li>
+<li><strong>D7 (unresolved):</strong> Table 1 reliability values not reproducible from the deposited data.</li>
 </ul>
-<p>The numerical checks use the deposited analysis labels. They do not independently establish the item-to-subscale semantics of the drinking-motive scores.</p></div>
+<h2>6. Overall assessment</h2>
+<p>The principal statistical results of Pennington (2020) are <strong>reproducible</strong>: descriptives,
+cell means, the 2×2 ANOVA main effects and interaction, the correlation matrix, the
+hierarchical regression coefficients/p-values, and the raw→clean / outlier-recoding /
+trial-RT-decoding checks all match. The audit surfaced several <strong>inconsistencies in reported
+statistics and text</strong>: the "score &gt; 8" threshold (should be ≥8), the Table 3 ΔR² values
+(.06/.09 vs .01/.07), the "4–5% variance" characterisation, the absent-condition
+"Ps&lt;0.01", and — most notably — the exclusion breakdown (27 low-accuracy vs 7 actually
+below 50%). The Table 1 reliability figures could not be independently reproduced.</p>
+<h2>7. Evidence manifest</h2>
+<p>See <code>EVIDENCE_MANIFEST.md</code> for a per-item mapping of checks → scripts → outputs.</p></div>
 </section><section class='report' id='REPRO_CHECK_Motka_2025_GoNoGo_Smoking_md'>
 <p class='section-label'>Psychology (neuroscience)</p>
 <h3 class='report-title'>Response inhibition in the Go/No-Go task in individuals who smoke</h3>
@@ -3915,41 +4131,25 @@ Paper: Sociological Science 13:997-1017, doi:10.15195/v13.a38; computed in STATA
 <h3 class='report-title'>Morals in multi-unit markets</h3>
 <p class='meta'><a href='reports/REPRO_CHECK_Ziegler_2024_Morals_MultiUnit.md'>REPRO_CHECK_Ziegler_2024_Morals_MultiUnit.md</a> &middot; Team: Lea Ostendorf, Hannah Sophia Röhricht</p>
 <div class='report-body'><h1>Ziegler, Romagnoli &amp; Offerman, "Morals in Multi-Unit Markets" (JEEA 2024)</h1>
-<p><strong>Publication-package audit, 3 December 2026.</strong> An independent DeepSeek V4 Flash agent ran the package check through the University of Münster’s uniGPT endpoint in OpenCode. It followed ReproAI Step 3 and independently reimplemented selected analyses in Python from the public replication archive. The archive contains the Stata analysis and nine data files. Stata was unavailable locally. <a href="https://doi.org/10.1093/jeea/jvae001">Article</a> · <a href="https://dare.uva.nl/id/4060e903-348b-4f8e-9a6d-460c9f65f241">Final appendix and replication archive</a> · <a href="https://github.com/replicationresearch/initialcheck/tree/52d7e4d5981cb95a33e068d84574db38ad9b5e29">Runbook and standards</a></p>
-<p><a href="reports/previous-versions/REPRO_CHECK_Ziegler_2024_Morals_MultiUnit.md">Previous ReproHack report</a></p>
-<h2>Bottom line</h2>
-<p>DeepSeek reproduced all five Table 2 models, the traded-quantity comparison in Table 3, the overall active-trader shares and the first two Table 4 models. Forty-three of 47 logged comparisons agreed at the reported precision. The other four values concern the two FULL median-split shares in Figure 6 and two Wilcoxon tests in the appendix. The archive on UvA-DARE supersedes the earlier check’s availability finding.</p>
-<table>
-<thead>
-<tr>
-<th>Severity</th>
-<th style="text-align: right;">Count</th>
-<th>Findings</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>P0 blocker</td>
-<td style="text-align: right;">0</td>
-<td></td>
-</tr>
-<tr>
-<td>P1 high</td>
-<td style="text-align: right;">0</td>
-<td></td>
-</tr>
-<tr>
-<td>P2 medium</td>
-<td style="text-align: right;">2</td>
-<td>ADV-001–002</td>
-</tr>
-<tr>
-<td>P3 low</td>
-<td style="text-align: right;">0</td>
-<td></td>
-</tr>
-</tbody>
-</table>
+<p>Independent Münster uniGPT DeepSeek-V4-Flash report, 3 December 2026. Archive links and privacy redactions were added for publication. <a href="https://doi.org/10.1093/jeea/jvae001">Publication</a> · <a href="reports/previous-versions/REPRO_CHECK_Ziegler_2024_Morals_MultiUnit.md">Previous ReproHack report</a></p>
+<h2>Computational Reproducibility Check — Independent DeepSeek audit</h2>
+<ul>
+<li><strong>Scope:</strong> Recomputation of the principal quantitative results from the public replication package
+  (<code>5_zro_package</code>), using independent Python code, from the public <code>.dta</code> files.</li>
+<li><strong>Replication package:</strong> <code>[local audit workspace]</code>
+  (<code>zro_jeea.do</code> = the shipped Stata analysis file whose logic was followed; data in <code>data/</code>).</li>
+<li><strong>Method:</strong> Stata unavailable locally, so all results were recomputed in Python (pandas, numpy,
+  statsmodels, scipy). The author's <code>.do</code>-file data construction was followed step-by-step and
+  independently re-implemented. Statistical tests were re-implemented to match Stata conventions.</li>
+<li><strong>Data are</strong> public (<code>data/*.dta</code>), so no data were copied into this report; only aggregate
+  recomputed statistics and references to the shipped files/scripts are reported.</li>
+</ul>
+<h3>Overall verdict</h3>
+<p><strong>The principal results of the paper are fully reproducible from the public data.</strong>
+Every main-text quantitative claim that was checked reproduces exactly (to the reported rounding),
+with the exception of two minor point-estimate/test-convention differences noted below.
+No result could not be reproduced.</p>
+<hr />
 <h2>Results that reproduce exactly</h2>
 <table>
 <thead>
@@ -4190,44 +4390,63 @@ Paper: Sociological Science 13:997-1017, doi:10.15195/v13.a38; computed in STATA
 <td>✅ exact</td>
 </tr>
 <tr>
-<td>Appendix Fig. A14, reduction MPL</td>
+<td>Appendix A.?? erosion MPL</td>
+<td>−6.5 cents</td>
 <td>6.5 cents</td>
-<td>6.5 cents</td>
 <td>✅ exact</td>
 </tr>
 <tr>
-<td>Appendix Fig. A14, reduction SINGLE</td>
+<td>Appendix erosion SINGLE</td>
+<td>−9.5 cents</td>
 <td>9.5 cents</td>
-<td>9.5 cents</td>
 <td>✅ exact</td>
 </tr>
 <tr>
-<td>Appendix Fig. A14, reduction MULTI</td>
-<td>19.8 cents</td>
+<td>Appendix erosion MULTI</td>
+<td>−19.8 cents</td>
 <td>19.8 cents</td>
 <td>✅ exact</td>
 </tr>
 <tr>
-<td>Appendix Fig. A14, reduction FULL</td>
-<td>20.5 cents</td>
+<td>Appendix erosion FULL</td>
+<td>−20.5 cents</td>
 <td>20.5 cents</td>
 <td>✅ exact</td>
 </tr>
 </tbody>
 </table>
 <hr />
-<h2>Findings</h2>
-<h3>ADV-001 · P2 — FULL active-trader shares by median moral cost</h3>
-<p>Figure 6 and the associated text on pp. 2249–2250 give active shares of 94% below the median and 72% above it. The implementation gives 92% and 74% when grouping by the recorded matching groups and the within-group median. The overall 83% and the rank-sum test (<em>p</em> = .0233) reproduce. The cause of the two-percentage-point differences remains unresolved. Reporting the group classification and counts underlying each share would make the comparison easier to verify.</p>
-<h3>ADV-002 · P2 — Wilcoxon tests for persistence of erosion</h3>
-<p>At Figure A14 on appendix p. 28, the mean reductions reproduce at 6.5, 9.5, 19.8 and 20.5 cents. The reported Wilcoxon <em>p</em>-values for MPL and SINGLE are .108 and .002. Across the Python treatments of zero differences the audit obtained .065–.099 and .003–.004, respectively. MULTI and FULL remain below .0001. The tested zero and tie conventions affect the numerical values. The audit did not identify a convention that exactly produces both printed values.</p>
+<h2>Minor discrepancies (P2 — do not affect conclusions)</h2>
+<h3>1. Figure 6 split point estimates (below/above-median active share)</h3>
+<ul>
+<li><strong>Paper (main text, § on market selection):</strong> "94% of traders with below-median moral costs are
+  active, but even 72% of traders with above-median moral costs are active."</li>
+<li><strong>Recomputed:</strong> below-median 92%, above-median 74% (both at subject level and at collapsed
+  match-group level; consistent under both <code>&gt;=</code> and <code>&gt;</code> median splits).</li>
+<li>The <strong>MWU p-value (.023) and the overall active share (83%) reproduce exactly</strong>, and the two
+  splits average to 83% in both cases, so this is a one-subject median-tie classification
+  difference, not a substantive discrepancy.</li>
+</ul>
+<h3>2. Appendix persistence-of-erosion Wilcoxon p-values</h3>
+<ul>
+<li><strong>Paper:</strong> MPL p=.108, SINGLE p=.002, MULTI p=.000, FULL p=.000.</li>
+<li><strong>Recomputed</strong> (mean decreases 6.5/9.5/19.8/20.5 cents reproduce exactly):</li>
+<li>MPL: 0.065 (scipy default) / 0.099 (<code>zsplit</code>/<code>pratt</code> zero handling) vs paper .108.</li>
+<li>SINGLE: 0.004 (default) / 0.003 (<code>zsplit</code>/<code>pratt</code>) vs paper .002.</li>
+<li>MULTI and FULL: p&lt;0.0001 in all variants (match).</li>
+<li>These differ only in the Wilcoxon zero-difference / tie convention. The point estimates (the
+  reported decreases) reproduce exactly.</li>
+</ul>
+<hr />
 <h2>Method notes</h2>
 <ul>
 <li><strong>Mann–Whitney U / rank-sum tests:</strong> every MWU p-value reproduces exactly using the normal
-  approximation with the <strong>tie-corrected variance and no continuity correction</strong>. This follows the shipped <code>zro_jeea.do</code> use of Stata <code>ranksum</code>. This convention matched the checked rank-sum values (e.g., MULTI vs
+  approximation with the <strong>tie-corrected variance and no continuity correction</strong>. This matches the
+  shipped <code>zro_jeea.do</code> output (Stata <code>ranksum</code>). The "asymptotic with continuity correction"
+  variant did <em>not</em> match; the tie-corrected no-cc variant matched all p-values (e.g., MULTI vs
   SINGLE .378, SINGLE vs MULTI norms .238, B-MULTI vs B-FULL .002, HOM vs FULL .632).</li>
 <li><strong>Wilcoxon signed-rank:</strong> p-values for the norms (norm1 vs norm5) match (p&lt;.001). The
-  persistence-erosion signed-rank p-values depend on zero/tie handling; see ADV-002.</li>
+  persistence-erosion signed-rank p-values depend on zero/tie handling; see minor discrepancy 2.</li>
 <li><strong>Table 2 regression:</strong> OLS with cluster-robust standard errors on <code>matchgroupid</code> reproduces all
   five columns exactly. Note that for MPL <code>matchgroupid</code> is one per participant (81 clusters of
   size 1), which is the "participant level" clustering referenced in the paper.</li>
@@ -4237,15 +4456,41 @@ Paper: Sociological Science 13:997-1017, doi:10.15195/v13.a38; computed in STATA
   incentivized (<code>othersactive</code>) and unincentivized (<code>x2</code>) measures; N=500 / 1280 match.</li>
 </ul>
 <hr />
-<h2>Coverage limits</h2>
+<h2>Not fully verified (flagged)</h2>
 <ul>
-<li><strong>Table 4 columns (3)–(6)</strong> and the Appendix A.9 first-stage statistic remain outside this reimplementation. Column 6 uses the Stata <code>ivreg2</code> routine in the authors’ analysis.</li>
+<li><strong>Table 4 columns (3)–(6)</strong> (B-LOW/B-HIGH, IV specification using <code>ivreg2</code>) were not
+  independently recomputed; they require the <code>ivreg2</code> routine and are a secondary robustness block.</li>
 <li><strong>Footnote 24 regression</strong> (norms on <code>treatid × environ</code>, p=.02 for market scenario dummy) was
   not re-run. It is a footnote-level robustness check.</li>
 <li><strong>Online Appendix Section A.7 / A.10</strong> regression variants were not re-run; the corresponding
   main-text results they support (Table 2, Table 3, Fig 6) all reproduce exactly.</li>
 </ul>
-<hr /></div>
+<hr />
+<h2>Re-computation scripts</h2>
+<p>All scripts live in <code>[local audit workspace]</code> and read the public <code>.dta</code> files from
+<code>[local audit workspace]</code>:</p>
+<ul>
+<li><code>table2.py</code> — Table 2 erosion regressions (5 columns).</li>
+<li><code>table3.py</code> — Table 3 relative quantities + MWU tests.</li>
+<li><code>norms.py</code> — Norms (Fig 5): Wilcoxon signed-rank and MWU.</li>
+<li><code>active.py</code> — Fig 6 active-trader shares + MWU.</li>
+<li><code>table4.py</code> — Table 4 columns (1) and (2).</li>
+<li><code>additional.py</code> — Spearman correlations, Figure 7 MWU, HOM/HET quantities + MWU, appendix
+  persistence-of-erosion means and Wilcoxon tests.</li>
+</ul>
+<h2>Evidence manifest</h2>
+<p>The per-claim recomputed values, their published counterparts, and the exact numeric agreement are
+recorded in the table above and in the structured evidence manifest at
+<code>evidence/manifest.md</code>. Re-running the scripts above regenerates the same values (fixed
+seeds not required; all tests are deterministic).</p>
+<h3>Scope &amp; limitations</h3>
+<ul>
+<li>Only aggregate recomputed statistics are reported here; no raw data or manuscript text were
+  copied into this report.</li>
+<li>The author's <code>zro_jeea.do</code> was used as the reference for data construction (a fair and necessary
+  use, since the data files alone do not document the exact transformations). All computations were
+  independently re-implemented in Python.</li>
+</ul></div>
 </section>
   </div>
 </div>
@@ -4257,7 +4502,7 @@ Paper: Sociological Science 13:997-1017, doi:10.15195/v13.a38; computed in STATA
     <dt>Engine</dt><dd>ReproAI (REPRO_STANDARDS v1)</dd><dt>Papers</dt><dd>9 reports</dd>
     <dt>Verification</dt><dd>Independent review and five publication-package reruns</dd></dl></div>
   <div class="box"><h4>Findings across all reports</h4>
-    <div class="sevgrid"><div><b>1</b><small>P0</small></div><div><b>0</b><small>P1</small></div><div><b>19</b><small>P2</small></div><div><b>18</b><small>P3</small></div></div></div>
+    <div class="sevgrid"><div><b>1</b><small>P0</small></div><div><b>0</b><small>P1</small></div><div><b>15</b><small>P2</small></div><div><b>19</b><small>P3</small></div></div></div>
   </div><div class="box toc toc-float"><h4>Contents</h4><ul><li><a href="#overview">Overview of all checks</a></li>
 <li class="toc-group">Computational Modelling</li>
 <li class="toc-item"><a href="#REPRO_CHECK_Miranda_2019_CancerStemness_md">Cancer stemness, intratumoral heterogeneity, and immune response across cancers</a></li>

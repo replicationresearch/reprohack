@@ -48,10 +48,12 @@ for r in rows:
     rp = r.get("repro_report")
     path = os.path.join(REPORTS, rp) if rp else None
     counts = None
-    if rp and path and os.path.exists(path):
+    has_report = rp and path and os.path.exists(path)
+    if has_report:
         content = open(path, encoding='utf-8', errors='replace').read()
-        counts = count_severity(content)
-        for s in SEVS: totals[s] += counts[s]
+        counts = r["severity_counts"] if "severity_counts" in r else count_severity(content)
+        if counts is not None:
+            for s in SEVS: totals[s] += counts[s]
         shutil.copyfile(path, os.path.join(OUTDIR, "reports", rp))
         a = anchor_for(rp)
         body = md.convert(content); md.reset()
@@ -70,7 +72,7 @@ for r in rows:
     info = ""
     if r.get('paper') and rp:
         info = f"<button type='button' class='paper-info' onclick=\"showPaper('{esc(rp)}')\">Abstract</button>"
-    rcell = f"<a href='#{anchor_for(rp)}'>Report</a>" if counts else "&mdash;"
+    rcell = f"<a href='#{anchor_for(rp)}'>Report</a>" if has_report else "&mdash;"
     sev = "".join(f"<td class='num'>{counts[s] if counts else '&mdash;'}</td>" for s in SEVS)
     cls = " class='group-start'" if prev is not None and r['group'] != prev else ""
     prev = r['group']
