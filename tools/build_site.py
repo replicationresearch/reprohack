@@ -16,6 +16,8 @@ if os.path.isdir(os.path.join(ROOT, ARCHIVE)):
 
 with open(DATA, encoding='utf-8') as f:
     data = json.load(f)
+with open(os.path.join(ROOT, "tools", "codex_comparisons.json"), encoding='utf-8') as f:
+    comparisons = json.load(f)
 data["rows"] = [r for r in data["rows"] if not r.get("hidden")]  # hidden = unlisted pending author permission
 rows = data["rows"]
 
@@ -59,12 +61,21 @@ for r in rows:
         body = md.convert(content); md.reset()
         body = body.replace('href="previous-versions/', 'href="reports/previous-versions/')
         title = r.get("short_title") or r.get("target")
-        col = GROUP_COLORS.get(r['group'], "")
+        comparison = ""
+        if rp in comparisons:
+            note = comparisons[rp]
+            comparison = (
+                f"<div class='codex-comparison' role='note' aria-labelledby='{a}_codex'>\n"
+                f"<h4 id='{a}_codex'>Codex cross-check</h4>\n"
+                f"<p><strong>Errors and limitations in the DeepSeek audit</strong>{esc(note['audit_issue'])}</p>\n"
+                f"<p><strong>What Codex did differently</strong>{esc(note['codex_method'])}</p>\n"
+                "</div>\n"
+            )
         sections.append(
             f"<section class='report' id='{a}'>\n<p class='section-label'>{esc(r['group'])}</p>\n"
             f"<h3 class='report-title'>{esc(title)}</h3>\n"
             f"<p class='meta'><a href='reports/{esc(rp)}'>{esc(rp)}</a> &middot; Team: {esc(r['members'])}</p>\n"
-            f"<div class='report-body'>{body}</div>\n</section>")
+            f"{comparison}<div class='report-body'>{body}</div>\n</section>")
         if not grouped or grouped[-1][0] != r['group']: grouped.append((r['group'], []))
         grouped[-1][1].append((a, title))
     t = (r.get('target') or '').strip()
@@ -179,11 +190,16 @@ table.overview tr.group-start td {{ border-top:3px solid #b9c4cf; }} table.overv
 section.report {{ margin:2.6rem 0; padding-top:1.4rem; border-top:1px solid var(--rule); }}
 section.report h3.report-title {{ font-size:1.5rem; margin:.1rem 0 .3rem; }}
 .meta {{ color:var(--muted); font-size:.85rem; margin:.2rem 0 1rem; }}
+.codex-comparison {{ background:var(--accent-soft); border-left:3px solid var(--accent); border-radius:0 var(--radius) var(--radius) 0;
+  padding:.85rem 1rem; margin:0 0 1.25rem; }}
+.codex-comparison h4 {{ margin:0; font-family:var(--sans); font-size:1.04rem; }}
+.codex-comparison p {{ margin:.5rem 0 0; }}
+.codex-comparison strong {{ display:block; font-size:.92em; }}
 .report-body h1 {{ font-size:1.25rem; }} .report-body h2 {{ font-size:1.15rem; margin-top:1.6rem; }} .report-body h3 {{ font-size:1.02rem; margin-top:1.3rem; }}
 .report-body code {{ font-size:.84em; background:var(--bg-alt); padding:.05em .3em; border-radius:4px; }}
 .report-body pre {{ background:var(--bg-alt); padding:.8rem; border-radius:8px; overflow-x:auto; }} .report-body pre code {{ background:none; padding:0; }}
 .report-body table {{ display:block; overflow-x:auto; }} .report-body blockquote {{ border-left:3px solid var(--rule); margin:1rem 0; padding-left:1rem; color:var(--ink-soft); }}
-.fulltext-body {{ font-family:var(--body-font); font-size:var(--fs); }} .fulltext-body[data-width=narrow] .report-body {{ max-width:540px; }} .fulltext-body[data-width=normal] .report-body {{ max-width:760px; }}
+.fulltext-body {{ font-family:var(--body-font); font-size:var(--fs); }} .fulltext-body[data-width=narrow] :is(.report-body,.codex-comparison) {{ max-width:540px; }} .fulltext-body[data-width=normal] :is(.report-body,.codex-comparison) {{ max-width:760px; }}
 .fulltext-body[data-width=narrow] .report-body, .fulltext-body[data-width=normal] .report-body {{ margin-left:0; }}
 footer {{ background:var(--dark); color:#c6d2dd; margin-top:3rem; padding:2rem 0; font-size:.9rem; }} footer a {{ color:#fff; }}
 .modal {{ position:fixed; inset:0; z-index:100; display:none; align-items:center; justify-content:center; background:rgba(16,25,35,.55); padding:20px; }} .modal.show {{ display:flex; }}

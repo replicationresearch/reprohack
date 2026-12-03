@@ -1,0 +1,22 @@
+{
+  "REPRO_CHECK_Majeed_2021_BedtimeMusic_Sleep.md": {
+    "audit_issue": "DeepSeek describes all Table 4 frequentist results as matching to three decimals. The happy-music sleep standard error was 0.245304 in both languages, which rounds to 0.25 at the paper’s precision. Table 4 gives 0.24.",
+    "codex_method": "Codex traced the mediation difference to a row-indexing bug in the historical bootstrap. Correcting it and independently resampling by participant both yielded eight intervals that excluded zero. Codex also ran all ten bridge-sampling comparisons and identified improper flat priors on the tested slopes, which leave the Bayes factors undefined."
+  },
+  "REPRO_CHECK_Wald_2024_ClimbingLadder.md": {
+    "audit_issue": "DeepSeek counts the Table 3 sample discrepancy as a medium-severity finding. The discrepancy was in the author manuscript. The published table and the deposited data already agree on 1,743 observations from 512 women.",
+    "codex_method": "Codex regenerated 25,646 Study 1 rows and 413 Study 2 rows from the raw inputs. It also checked the Gallup model against the description of mean centring and tested an alternative definition of the Figure 1 risk set. The year-20 gender ordering changed under that sensitivity check."
+  },
+  "REPRO_CHECK_Pennington_2020_WherestheWine.md": {
+    "audit_issue": "Finding D6 uses average accuracy across the task, which identifies seven participants below 50%. Applying the threshold to any of the eight 16-trial conditions identifies exactly the 27 excluded for low accuracy. Finding D7 uses all trials, while Wiley Supplement S2 restricts reliability estimation to participants with all trials correct in the relevant condition.",
+    "codex_method": "Codex reconstructed the MATLAB trial data, applied the trial-cell exclusion rule, and reproduced the main ANOVA at the published precision. With S2’s complete-correct-trial rule, six of eight reliability estimates matched to two decimals. Scoring the questionnaire items independently also showed that the analysis workbook swaps the Coping and Conformity labels."
+  },
+  "REPRO_CHECK_Miranda_2019_CancerStemness.md": {
+    "audit_issue": "DeepSeek’s claim that no proliferation marker was retained follows from a literal symbol match. Its own check found three curated genes whose former symbols appear in the Ben-Porath proliferation list.",
+    "codex_method": "Codex checked the final figure panels against the captions, Results and workbook membership. For example, the ovarian IHC result is p = .0028 in the Results and the Figure 3C panel, while the caption gives p = .028. The data and workflow needed to refit the cohort models were outside both audits."
+  },
+  "REPRO_CHECK_Ziegler_2024_Morals_MultiUnit.md": {
+    "audit_issue": "DeepSeek attributes the Figure 6 difference to a median tie. The raw mean-cost split gives 92% and 74% in FULL and reproduces the reported p = .023. A split based on predicted constant marginal costs gives the prose’s 94% and 72%, with p ≈ .009.",
+    "codex_method": "Codex audited both cost definitions and checked them against the figure and Appendix Table A7. It also independently reconstructed the remaining Table 4 models from the deposited data and recovered the first-stage F statistic of 87.1."
+  }
+}

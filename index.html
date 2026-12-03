@@ -64,11 +64,16 @@ table.overview tr.group-start td { border-top:3px solid #b9c4cf; } table.overvie
 section.report { margin:2.6rem 0; padding-top:1.4rem; border-top:1px solid var(--rule); }
 section.report h3.report-title { font-size:1.5rem; margin:.1rem 0 .3rem; }
 .meta { color:var(--muted); font-size:.85rem; margin:.2rem 0 1rem; }
+.codex-comparison { background:var(--accent-soft); border-left:3px solid var(--accent); border-radius:0 var(--radius) var(--radius) 0;
+  padding:.85rem 1rem; margin:0 0 1.25rem; }
+.codex-comparison h4 { margin:0; font-family:var(--sans); font-size:1.04rem; }
+.codex-comparison p { margin:.5rem 0 0; }
+.codex-comparison strong { display:block; font-size:.92em; }
 .report-body h1 { font-size:1.25rem; } .report-body h2 { font-size:1.15rem; margin-top:1.6rem; } .report-body h3 { font-size:1.02rem; margin-top:1.3rem; }
 .report-body code { font-size:.84em; background:var(--bg-alt); padding:.05em .3em; border-radius:4px; }
 .report-body pre { background:var(--bg-alt); padding:.8rem; border-radius:8px; overflow-x:auto; } .report-body pre code { background:none; padding:0; }
 .report-body table { display:block; overflow-x:auto; } .report-body blockquote { border-left:3px solid var(--rule); margin:1rem 0; padding-left:1rem; color:var(--ink-soft); }
-.fulltext-body { font-family:var(--body-font); font-size:var(--fs); } .fulltext-body[data-width=narrow] .report-body { max-width:540px; } .fulltext-body[data-width=normal] .report-body { max-width:760px; }
+.fulltext-body { font-family:var(--body-font); font-size:var(--fs); } .fulltext-body[data-width=narrow] :is(.report-body,.codex-comparison) { max-width:540px; } .fulltext-body[data-width=normal] :is(.report-body,.codex-comparison) { max-width:760px; }
 .fulltext-body[data-width=narrow] .report-body, .fulltext-body[data-width=normal] .report-body { margin-left:0; }
 footer { background:var(--dark); color:#c6d2dd; margin-top:3rem; padding:2rem 0; font-size:.9rem; } footer a { color:#fff; }
 .modal { position:fixed; inset:0; z-index:100; display:none; align-items:center; justify-content:center; background:rgba(16,25,35,.55); padding:20px; } .modal.show { display:flex; }
@@ -123,6 +128,11 @@ footer { background:var(--dark); color:#c6d2dd; margin-top:3rem; padding:2rem 0;
 <p class='section-label'>Computational Modelling</p>
 <h3 class='report-title'>Cancer stemness, intratumoral heterogeneity, and immune response across cancers</h3>
 <p class='meta'><a href='reports/REPRO_CHECK_Miranda_2019_CancerStemness.md'>REPRO_CHECK_Miranda_2019_CancerStemness.md</a> &middot; Team: Paul Banse, Katherine Kelly</p>
+<div class='codex-comparison' role='note' aria-labelledby='REPRO_CHECK_Miranda_2019_CancerStemness_md_codex'>
+<h4 id='REPRO_CHECK_Miranda_2019_CancerStemness_md_codex'>Codex cross-check</h4>
+<p><strong>Errors and limitations in the DeepSeek audit</strong>DeepSeek’s claim that no proliferation marker was retained follows from a literal symbol match. Its own check found three curated genes whose former symbols appear in the Ben-Porath proliferation list.</p>
+<p><strong>What Codex did differently</strong>Codex checked the final figure panels against the captions, Results and workbook membership. For example, the ovarian IHC result is p = .0028 in the Results and the Figure 3C panel, while the caption gives p = .028. The data and workflow needed to refit the cohort models were outside both audits.</p>
+</div>
 <div class='report-body'><h1>ReproAI Reproducibility Check — Miranda et al. 2019 (PNAS 116:9020–9029)</h1>
 <p>Independent Münster uniGPT DeepSeek-V4-Flash report, 3 December 2026. Archive links and privacy redactions were added for publication. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6500180/">Publication</a> · <a href="https://www.replicationresearch.org/reprohack/reports/previous-versions/REPRO_CHECK_Miranda_2019_CancerStemness.md">Previous ReproHack report</a></p>
 <p><strong>Audit engine:</strong> DeepSeek V4 Flash (independent auditor, fresh run) · <strong>Rules:</strong> ReproAI/REPRO_STANDARDS.md §1–§10 · <strong>Mode:</strong> static source-artifact (publication package only — no source data re-computation, no live execution) · <strong>Host:</strong> macOS / Python 3.14.6 / openpyxl 3.1.5 / pdftotext 26.07.0 · <strong>Audit date:</strong> 2026-12-03 · <strong>DOI:</strong> 10.1073/pnas.1818210116</p>
@@ -1271,6 +1281,11 @@ Environment: Python 3.8.10 (pandas 2.0.3, numpy 1.24.4, statsmodels 0.14.1, scip
 <p class='section-label'>Organizational Behavior</p>
 <h3 class='report-title'>Gender differences in climbing up the ladder</h3>
 <p class='meta'><a href='reports/REPRO_CHECK_Wald_2024_ClimbingLadder.md'>REPRO_CHECK_Wald_2024_ClimbingLadder.md</a> &middot; Team: Kira Schweickhardt, Joyce Elena Schleu</p>
+<div class='codex-comparison' role='note' aria-labelledby='REPRO_CHECK_Wald_2024_ClimbingLadder_md_codex'>
+<h4 id='REPRO_CHECK_Wald_2024_ClimbingLadder_md_codex'>Codex cross-check</h4>
+<p><strong>Errors and limitations in the DeepSeek audit</strong>DeepSeek counts the Table 3 sample discrepancy as a medium-severity finding. The discrepancy was in the author manuscript. The published table and the deposited data already agree on 1,743 observations from 512 women.</p>
+<p><strong>What Codex did differently</strong>Codex regenerated 25,646 Study 1 rows and 413 Study 2 rows from the raw inputs. It also checked the Gallup model against the description of mean centring and tested an alternative definition of the Figure 1 risk set. The year-20 gender ordering changed under that sensitivity check.</p>
+</div>
 <div class='report-body'><h1>Computational Reproducibility Check — Wald, Abraham, Pike &amp; Galinsky (2024)</h1>
 <p>Independent Münster uniGPT DeepSeek-V4-Flash report, 3 December 2026. Archive links and privacy redactions were added for publication. <a href="https://doi.org/10.1177/09567976241266778">Publication</a> · <a href="https://www.replicationresearch.org/reprohack/reports/previous-versions/REPRO_CHECK_Wald_2024_ClimbingLadder.md">Previous ReproHack report</a></p>
 <p><strong>Engine:</strong> DeepSeek (independent auditor) · <strong>Rules:</strong> ReproAI REPRO_STANDARDS.md v1 · <strong>Audit date:</strong> 2026-12-03
@@ -1972,6 +1987,11 @@ Study 2 other_comp ANOVA (F=73.41)
 <p class='section-label'>Psychology (cognitive)</p>
 <h3 class='report-title'>Does bedtime music listening improve sleep quality and next-morning well-being?</h3>
 <p class='meta'><a href='reports/REPRO_CHECK_Majeed_2021_BedtimeMusic_Sleep.md'>REPRO_CHECK_Majeed_2021_BedtimeMusic_Sleep.md</a> &middot; Team: Sara Gorgzadeh, Jia Hua Hsieh</p>
+<div class='codex-comparison' role='note' aria-labelledby='REPRO_CHECK_Majeed_2021_BedtimeMusic_Sleep_md_codex'>
+<h4 id='REPRO_CHECK_Majeed_2021_BedtimeMusic_Sleep_md_codex'>Codex cross-check</h4>
+<p><strong>Errors and limitations in the DeepSeek audit</strong>DeepSeek describes all Table 4 frequentist results as matching to three decimals. The happy-music sleep standard error was 0.245304 in both languages, which rounds to 0.25 at the paper’s precision. Table 4 gives 0.24.</p>
+<p><strong>What Codex did differently</strong>Codex traced the mediation difference to a row-indexing bug in the historical bootstrap. Correcting it and independently resampling by participant both yielded eight intervals that excluded zero. Codex also ran all ten bridge-sampling comparisons and identified improper flat priors on the tested slopes, which leave the Bayes factors undefined.</p>
+</div>
 <div class='report-body'><h1>Reproducibility Check Report — Majeed, Lua, Chong, Lew &amp; Hartanto (2021)</h1>
 <p>Independent Münster uniGPT DeepSeek-V4-Flash report, 3 December 2026. Archive links and privacy redactions were added for publication. <a href="https://doi.org/10.1037/pmu0000283">Publication</a> · <a href="https://www.replicationresearch.org/reprohack/reports/previous-versions/REPRO_CHECK_Majeed_2021_BedtimeMusic_Sleep.md">Previous ReproHack report</a></p>
 <p><strong>Paper:</strong> <em>Does bedtime music listening improve subjective sleep quality and next-morning
@@ -2722,6 +2742,11 @@ Environment: R 4.6.1 (lme4 2.0.6, lmerTest 3.2.1, afex 1.5.1, emmeans 2.0.4) |
 <p class='section-label'>Psychology (neuroscience)</p>
 <h3 class='report-title'>Where&#x27;s the wine? Attentional bias to alcohol in heavy social drinkers</h3>
 <p class='meta'><a href='reports/REPRO_CHECK_Pennington_2020_WherestheWine.md'>REPRO_CHECK_Pennington_2020_WherestheWine.md</a> &middot; Team: Nikki van Sante, Karis Colyer-Patel</p>
+<div class='codex-comparison' role='note' aria-labelledby='REPRO_CHECK_Pennington_2020_WherestheWine_md_codex'>
+<h4 id='REPRO_CHECK_Pennington_2020_WherestheWine_md_codex'>Codex cross-check</h4>
+<p><strong>Errors and limitations in the DeepSeek audit</strong>Finding D6 uses average accuracy across the task, which identifies seven participants below 50%. Applying the threshold to any of the eight 16-trial conditions identifies exactly the 27 excluded for low accuracy. Finding D7 uses all trials, while Wiley Supplement S2 restricts reliability estimation to participants with all trials correct in the relevant condition.</p>
+<p><strong>What Codex did differently</strong>Codex reconstructed the MATLAB trial data, applied the trial-cell exclusion rule, and reproduced the main ANOVA at the published precision. With S2’s complete-correct-trial rule, six of eight reliability estimates matched to two decimals. Scoring the questionnaire items independently also showed that the analysis workbook swaps the Coping and Conformity labels.</p>
+</div>
 <div class='report-body'><h1>Independent Computational Reproducibility Check — Pennington (2020), "Where's the wine?"</h1>
 <p>Independent Münster uniGPT DeepSeek-V4-Flash report, 3 December 2026. Archive links and privacy redactions were added for publication. <a href="https://doi.org/10.1111/add.14997">Publication</a> · <a href="https://www.replicationresearch.org/reprohack/reports/previous-versions/REPRO_CHECK_Pennington_2020_WherestheWine.md">Previous ReproHack report</a></p>
 <p>Auditor: independent DeepSeek subagent (no access to the parent's comparison conclusions).
@@ -4132,6 +4157,11 @@ Paper: Sociological Science 13:997-1017, doi:10.15195/v13.a38; computed in STATA
 <p class='section-label'>Social Sciences</p>
 <h3 class='report-title'>Morals in multi-unit markets</h3>
 <p class='meta'><a href='reports/REPRO_CHECK_Ziegler_2024_Morals_MultiUnit.md'>REPRO_CHECK_Ziegler_2024_Morals_MultiUnit.md</a> &middot; Team: Lea Ostendorf, Hannah Sophia Röhricht</p>
+<div class='codex-comparison' role='note' aria-labelledby='REPRO_CHECK_Ziegler_2024_Morals_MultiUnit_md_codex'>
+<h4 id='REPRO_CHECK_Ziegler_2024_Morals_MultiUnit_md_codex'>Codex cross-check</h4>
+<p><strong>Errors and limitations in the DeepSeek audit</strong>DeepSeek attributes the Figure 6 difference to a median tie. The raw mean-cost split gives 92% and 74% in FULL and reproduces the reported p = .023. A split based on predicted constant marginal costs gives the prose’s 94% and 72%, with p ≈ .009.</p>
+<p><strong>What Codex did differently</strong>Codex audited both cost definitions and checked them against the figure and Appendix Table A7. It also independently reconstructed the remaining Table 4 models from the deposited data and recovered the first-stage F statistic of 87.1.</p>
+</div>
 <div class='report-body'><h1>Ziegler, Romagnoli &amp; Offerman, "Morals in Multi-Unit Markets" (JEEA 2024)</h1>
 <p>Independent Münster uniGPT DeepSeek-V4-Flash report, 3 December 2026. Archive links and privacy redactions were added for publication. <a href="https://doi.org/10.1093/jeea/jvae001">Publication</a> · <a href="https://www.replicationresearch.org/reprohack/reports/previous-versions/REPRO_CHECK_Ziegler_2024_Morals_MultiUnit.md">Previous ReproHack report</a></p>
 <h2>Computational Reproducibility Check — Independent DeepSeek audit</h2>
