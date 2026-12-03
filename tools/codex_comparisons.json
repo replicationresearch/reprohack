@@ -25,11 +25,13 @@
   "REPRO_CHECK_Kiss_Linnell_2024_BackgroundMusic_SustainedAttention.md": {
     "audit_issue": "The earlier audit says the significance of every headline result reproduces. Participant-level tests make the reaction-time results inconclusive in both experiments and change the inference for some thought-probe contrasts.",
     "codex_method": "Codex allowed the music effect to vary by participant and obtained reaction-time p = .586 and .467. It also repeated the mediation bootstrap with whole participants. All three Experiment 1 paths involving external distraction then had intervals that included zero.",
-    "report_url": "codex-reports/kiss-linnell-2024.html"
+    "report_url": "codex-reports/kiss-linnell-2024.html",
+    "audit_label": "ReproAI"
   },
   "REPRO_CHECK_Schenk_2024_SocialStatus_AI.md": {
     "audit_issue": "The earlier audit places the framing test F = 0.4674 in the all-agent discussion, but the article gives it after introducing the agent-specific models. The rerun also found that the CSVs match after normalizing line endings.",
     "codex_method": "Codex reproduced the main and appendix coefficients in R and independently pooled all ten imputations in Python. Refitting the model comparison with maximum likelihood reduced the AIC gap from 5.00 to 0.32, with the simpler model still slightly ahead.",
-    "report_url": "codex-reports/schenk-2024.html"
+    "report_url": "codex-reports/schenk-2024.html",
+    "audit_label": "ReproAI"
   }
 }

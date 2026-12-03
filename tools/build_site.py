@@ -66,6 +66,7 @@ for r in rows:
         comparison = ""
         if rp in comparisons:
             note = comparisons[rp]
+            audit_label = note.get("audit_label", "DeepSeek")
             codex_report = note.get("report_url")
             report_link = ""
             if codex_report:
@@ -75,7 +76,7 @@ for r in rows:
             comparison = (
                 f"<div class='codex-comparison' role='note' aria-labelledby='{a}_codex'>\n"
                 f"<h4 id='{a}_codex'>Codex cross-check</h4>\n"
-                f"<p><strong>Errors and limitations in the DeepSeek audit</strong>{esc(note['audit_issue'])}</p>\n"
+                f"<p><strong>Errors and limitations in the {esc(audit_label)} audit</strong>{esc(note['audit_issue'])}</p>\n"
                 f"<p><strong>What Codex did differently</strong>{esc(note['codex_method'])}{report_link}</p>\n"
                 "</div>\n"
             )
