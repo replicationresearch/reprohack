@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Build the ReproHack website (index.html) in the style of replicationresearch.org article pages.
-Output: site/index.html, site/overview_table.json and site/reports/."""
+Output: site/index.html, site/overview_table.json, site/reports/ and site/codex-reports/."""
 import json, os, re, sys, io, html, shutil
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
 import markdown
@@ -10,9 +10,11 @@ OUTDIR = os.path.join(ROOT, "site")
 DATA = os.path.join(ROOT, "overview_table.json")
 REPORTS = os.path.join(ROOT, "reports")
 ARCHIVE = os.path.join("reports", "previous-versions")
+CODEX_REPORTS = "codex-reports"
 os.makedirs(os.path.join(OUTDIR, "reports"), exist_ok=True)
-if os.path.isdir(os.path.join(ROOT, ARCHIVE)):
-    shutil.copytree(os.path.join(ROOT, ARCHIVE), os.path.join(OUTDIR, ARCHIVE), dirs_exist_ok=True)
+for directory in (ARCHIVE, CODEX_REPORTS):
+    if os.path.isdir(os.path.join(ROOT, directory)):
+        shutil.copytree(os.path.join(ROOT, directory), os.path.join(OUTDIR, directory), dirs_exist_ok=True)
 
 with open(DATA, encoding='utf-8') as f:
     data = json.load(f)
@@ -64,11 +66,17 @@ for r in rows:
         comparison = ""
         if rp in comparisons:
             note = comparisons[rp]
+            codex_report = note.get("report_url")
+            report_link = ""
+            if codex_report:
+                if not os.path.isfile(os.path.join(OUTDIR, codex_report)):
+                    raise FileNotFoundError(f"Missing Codex report for {rp}: {codex_report}")
+                report_link = f" <a href='{esc(codex_report)}'>Read the Codex report</a>."
             comparison = (
                 f"<div class='codex-comparison' role='note' aria-labelledby='{a}_codex'>\n"
                 f"<h4 id='{a}_codex'>Codex cross-check</h4>\n"
                 f"<p><strong>Errors and limitations in the DeepSeek audit</strong>{esc(note['audit_issue'])}</p>\n"
-                f"<p><strong>What Codex did differently</strong>{esc(note['codex_method'])}</p>\n"
+                f"<p><strong>What Codex did differently</strong>{esc(note['codex_method'])}{report_link}</p>\n"
                 "</div>\n"
             )
         sections.append(

@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Wald et al. (2024) · Codex cross-check</title>
+<style>
+:root { color-scheme: light; font-family: system-ui, sans-serif; background: #f9f8fc; color: #242031; }
+body { margin: 0; }
+header, main { max-width: 860px; padding: 1.25rem clamp(1rem, 4vw, 2rem); margin: 0 auto; }
+header { padding-bottom: 0; }
+main { line-height: 1.58; }
+h1, h2, h3 { line-height: 1.25; }
+h2 { margin-top: 2rem; }
+a { color: #542982; text-underline-offset: .15em; }
+code { overflow-wrap: anywhere; }
+pre { overflow: auto; padding: .8rem; background: #f0edf5; }
+.table-wrap { overflow-x: auto; margin: 1rem 0; }
+table { border-collapse: collapse; line-height: 1.42; font-size: .92rem; }
+th, td { padding: .45rem .6rem; border: 1px solid #dcd7e4; vertical-align: top; }
+th { background: #eee8f5; }
+</style>
+</head>
+<body>
+<header><a href="../">ReproHack Münster</a></header>
+<main>
+<h1>Computational reproducibility check — Wald et al. (2024)</h1>
+<p><strong>Article</strong> — <em>Gender Differences in Climbing up the Ladder: Why Experience Closes the Ambition Gender Gap</em>, <em>Psychological Science</em>, 35(11), 1287–1307. Final Sage article and 15-page supplement. <a href="https://doi.org/10.1177/09567976241266778">Published article</a>, <a href="https://osf.io/w8e35/">OSF deposit</a>.</p>
+<p><strong>Audit</strong> — 3 December 2026. Independent Codex audit following Initial Editorial Check Runbook v1.0, Step 3, and <code>REPRO_STANDARDS.md</code>. Live R 4.6.1 and Python 3.14.6 on Darwin arm64. See the <a href="#evidence-manifest">evidence manifest</a> for environments, commands, and exact outputs.</p>
+<h2>Verdict</h2>
+<p>Both studies’ principal results reproduce from the deposited raw inputs. The reconstructed field data match all 25,646 rows and 38 CSV fields. The reconstructed experimental data match all 413 rows and 38 fields selected for this analysis. The audit matched <strong>628 of 629</strong> scored field-table entries and <strong>154 of 154</strong> scored experimental quantities. The sole field-table rounding difference is a descriptive p value. The main field interaction was <em>b</em> = 0.26360, <em>p</em> = .01235. The experimental interaction was <em>F</em>(1, 409) = 4.64181, <em>p</em> = .03179 for intentions and <em>z</em> = −1.85379, <em>p</em> = .06377 for binary choice. The age robustness models and the four supplemental field models recur. The experimental indirect effects are stable in direction and significance across bootstrap runs.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Evidence table"><table>
+<thead>
+<tr>
+<th style="text-align: right;">P0 blocker</th>
+<th style="text-align: right;">P1 high</th>
+<th style="text-align: right;">P2 medium</th>
+<th style="text-align: right;">P3 low</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table></div>
+<p>P2 findings concern the Gallup model’s coefficient interpretation and the Kaplan–Meier figure’s unit of analysis. P3 findings concern the Stata figure snapshot, the experience-bin label, and double rounding in Table 1.</p>
+<h2>Inputs and comparison rules</h2>
+<p>I used the final publisher PDFs as the reference for published numbers and the author manuscript only to check changes across versions. The current OSF hashes matched every local deposit file used. The live OSF project lists no explicit licence or data-use restriction in its metadata. The publication identifies the data and materials as open, and I ran the computations locally, reporting aggregates. The audit data access was read-only. <a href="https://api.osf.io/v2/nodes/w8e35/">OSF metadata</a>, provenance log.</p>
+<p>I used the published last digit as the rounding tolerance, exact matching for counts, and the published significance thresholds for stars. Study 1 uses complementary log-log binomial GLMs with state fixed effects and a name-clustered HC0 sandwich with the cluster-count correction, except in the specified robustness models. Table 1 uses two-sided Welch tests. Table A1 uses the derivative of the fitted <strong>link-scale</strong> function and the covariance of the two interaction coefficients, with the deposited code’s two-sided <em>t</em> rule and <em>N</em>−1 degrees of freedom. Study 2 uses Type III factorial ANOVAs with sum coding and partial η², unadjusted pairwise contrasts with the pooled factorial residual SD for <em>d</em>, and Welch planned contrasts with the pooled two-group SD for <em>d</em>. The logit coefficients use high-experience men as the reference. The parallel mediation follows the deposited linear-probability outcome model and normal bootstrap intervals, with 5,000 resamples per seed. The figure margins sensitivity uses the Stata model’s observed-information sandwich and mean design matrix.</p>
+<p><strong>Legend</strong> — ✅ agreement at published precision, ≈ agreement subject to a stated numerical convention, ⚠ discrepancy, ➖ outside computational scope.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Evidence table"><table>
+<thead>
+<tr>
+<th>Implementation</th>
+<th>Published target</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Indexed raw I/O and data assembly from the authors’ R Markdown plus R models</td>
+<td>Study 1 sample, Tables 1–3 and A1–A2, supplement S1–S4</td>
+<td>✅ 25,646 complete keys and 38 matching fields, including quintile flags. 628/629 scored entries.</td>
+</tr>
+<tr>
+<td>Study 1 Python <code>statsmodels</code> and R Stata-model port</td>
+<td>Study 1 Model 1, A1, Fig. 3</td>
+<td>✅ Coefficients and inference recur. ≈ Python uses the observed-information sandwich. ⚠ Current Fig. 3 coordinates differ slightly from the archived Stata output.</td>
+</tr>
+<tr>
+<td>R and independent Python reconstruction from selected experimental export fields</td>
+<td>Study 2 sample, Table A3, main outcomes, four-item supplement</td>
+<td>✅ 38 matching fields and 154/154 scored claims.</td>
+</tr>
+<tr>
+<td>R <code>lavaan</code> plus independent NumPy regression and bootstrap</td>
+<td>Study 2 parallel mediation, p. 1301</td>
+<td>≈ Same indirect estimates and similar intervals, with Monte Carlo variation in <em>z</em> and <em>p</em>.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Study 1 — Statewide political candidacy</h2>
+<p>The raw inputs are the term-level <code>RiskPoolData.csv</code>, <code>RoleNames.csv</code>, race-level <code>CandidateData.csv</code>, and year-level <code>Polls.csv</code>. I retained the authors’ office coding, experience counting, and correction rules, while re-expressing repeated scans as grouped exact-key operations. The regenerated dataset matched all 25,646 person-state-years and all 38 fields in the current CSV, comparing the original two join keys exactly and numeric values to 10⁻⁸. The race/office semantics agree with the code’s lookup definitions and the final design description on pp. 1289–1291 and supplement pp. 8–10. This comparison checks the deposited source records and the transformations that produce the analysis file. Raw regeneration log.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Evidence table"><table>
+<thead>
+<tr>
+<th>Final source</th>
+<th>Published</th>
+<th>Recomputed</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pp. 1289–1291, sample and notes 2, 4, 9</td>
+<td>4,060 House, 789 lieutenant governors, 863 attorneys general, 727 secretaries of state by first role. 6,439 names, 5,900 men and 539 women. 25,646 opportunities, 23,859 for men and 1,787 for women. Two unknown-gender officeholders and seven same-year double candidacies. 21% candidate share.</td>
+<td>Every listed count reproduced. The candidate share was 21.1302% under the deposited name-normalisation rule. There were 789 positive person-state-years.</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>note 9, election opportunities</td>
+<td>2,211 state-years, with 1,206, 943, 60 and 2 state-years of 1, 2, 3 and 4 elections, respectively.</td>
+<td>1,206 + 943 + 60 + 2 = 2,211.</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>p. 1292, Table 1</td>
+<td>Female experience 7.18 (5.97), range 1–36. Male experience 9.12 (7.55), range 1–60. Running proportion comparison <em>p</em> = .778.</td>
+<td>7.175154 (5.969790) and 9.118865 (7.553656), same ranges. Running proportion 3.1897% vs 3.0680%, <em>p</em> = .77749655.</td>
+<td>✅ 80/81 descriptive entries. ≈ Double rounding explains <em>p</em> = .778.</td>
+</tr>
+<tr>
+<td>p. 1294, Table 2 Model 1</td>
+<td>Female × Experience 0.26 (0.11), <em>p</em> = .012. Squared interaction −0.01 (0.006), <em>p</em> = .071. R² .155.</td>
+<td>0.263596 (0.105351), <em>p</em> = .012347; −0.010199 (0.005646), <em>p</em> = .070863. R² .154705.</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>pp. 1294, 1296, Table 2 Model 2</td>
+<td>At most 36 years, 25,512 opportunities. Linear interaction 0.24 (0.10), <em>p</em> = .020. R² .156.</td>
+<td>25,512; 0.242615 (0.104278), <em>p</em> = .019986. R² .155708.</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>pp. 1294, 1296–1297, Table 2 Model 3</td>
+<td>20,687 opportunities, 5,047 names. Linear interaction 0.25 (0.11), <em>p</em> = .025. Female × Opinions 0.006 (0.01), <em>p</em> = .591. R² .162.</td>
+<td>20,687/5,047; 0.249755 (0.111700), <em>p</em> = .025355; 0.005598 (0.010429), <em>p</em> = .591406. R² .162350.</td>
+<td>✅ All table cells under deposited uncentred model. ⚠ Prose about centring.</td>
+</tr>
+<tr>
+<td>pp. 1296–1297, Table 3</td>
+<td>Age data for 512 women at 1,743 opportunities. Experience slopes 0.47, 0.50 and 0.44, R² .253, .267 and .280.</td>
+<td>512 women, 1,743 opportunities. Slopes .470827, .499085, .440949, R² .253013, .266987, .280156. Every age agrees with election year minus deposited birth year and every squared age agrees.</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>p. 1303, Tables A1–A2</td>
+<td>Women’s slopes are greater in years 1–9, which cover 62.53% of opportunities. The no-control linear interaction has <em>p</em> = .005.</td>
+<td>A1 80/80 slopes, SEs and stars. Years 1–9 cover 62.52827%. Year 9 contrast <em>p</em> = .00805 and year 10 <em>p</em> = .06578. A2 interaction 0.295792 (0.105243), <em>p</em> = .004946, R² .019619.</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>pp. 1293, 1295, Figs. 1–3</td>
+<td>Early gender difference and later narrowing. Fig. 3 reports statistical differences through year 5.</td>
+<td>Fig. 1 author series and Fig. 2 binned rates reproduce. Fig. 3 joint Wald contrast is significant through year 5, with <em>p</em> = .00530 in year 5 and .09546 in year 6.</td>
+<td>✅ Qualitative result. ⚠ Fig. 1 model semantics and Fig. 2 bin label. ≈ Fig. 3 numerical provenance below.</td>
+</tr>
+</tbody>
+</table></div>
+<p>There are 6,445 unique name-state keys and 6,439 name clusters. The article explicitly describes clustering by name and warns that full-name collisions can pool distinct officeholders (note 11). The logistic derivation in Python fits the same cloglog mean model. For the linear interaction it gives <em>b</em> = .263596, SE = .104828, and <em>p</em> = .011918, using the observed-information clustered sandwich. The same observed-information calculation in R gives SE = .104828. The deposited R table convention uses expected information and yields .105351, which rounds to the printed .11. The inferential conclusion is the same. Python cross-check, R observed-information cross-check.</p>
+<h3>Supplemental field models</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Evidence table"><table>
+<thead>
+<tr>
+<th>Final locator</th>
+<th>Linear Female × Experience, published <em>b</em> (SE)</th>
+<th>Recomputed <em>b</em> (SE), <em>p</em></th>
+<th>Recomputed N / names / R²</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1, p. 11, logit</td>
+<td>.28 (.11)</td>
+<td>.282331 (.111141), .011076</td>
+<td>25,646 / 6,439 / .155869</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>S2, p. 12, year fixed effects</td>
+<td>.26 (.10)</td>
+<td>.255150 (.104760), .014868</td>
+<td>25,646 / 6,439 / .175191</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>S3, p. 13, even years</td>
+<td>.20 (.10)</td>
+<td>.202617 (.101983), .046948</td>
+<td>24,031 / 6,404 / .160164</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>S4, p. 14, House only with racial-minority control</td>
+<td>.16 (.14), <em>p</em> &gt; .05</td>
+<td>.162817 (.139630), .243591</td>
+<td>19,587 / 4,107 / .171790</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table></div>
+<p>All 192 scored S1–S4 entries match. For S4, the racial-minority coefficient is −.782767 (SE .292193, <em>p</em> = .007386), matching the published −.78 (.29). The slice includes 1,112 observations across 201 racial-minority individuals, 150 men and 51 women. This is the explicitly reported robustness result in which the linear interaction lacks statistical support.</p>
+<h2>Study 2 — Experimental pursuit of a higher position</h2>
+<p>The deposit contains 430 experimental records after the two metadata rows. All 430 have the source code’s <code>Finished=1</code> and <code>Status=0</code>. The recorded-age filter leaves 414 and the binary gender filter leaves 413. The sample, raw outcome coding, scale compositing, and condition labels reproduce. Every retained low-condition record encodes 3 years and every high-condition record encodes 12. The questionnaire defines outcome direction, the yes/no decision, and the four self and five other items. The preregistration specifies both the 2 × 2 and the low-experience-women-versus-others contrast. Questionnaire text, preregistration text, R raw comparison, Python raw analysis.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Evidence table"><table>
+<thead>
+<tr>
+<th>Final locator</th>
+<th>Published</th>
+<th>Recomputed</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pp. 1298–1299 and p. 1303 Table A3</td>
+<td>N = 413, 42.86% women, 17.68% non-White, age 41.18 (9.85). Low/high N = 211/202. Self and other alphas .94/.95.</td>
+<td>N = 413, female 42.8571%, no White response 17.6755%, age 41.17918 (9.85215). Cell counts are 90/121 women/men low and 87/115 high. α = .937397 and .951795. All balance comparisons are nonsignificant.</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>pp. 1299–1300 and Fig. 4, continuous</td>
+<td>F = 17.15, 2.01, 4.64 for experience, gender, interaction. Interaction <em>p</em> = .032, partial η² = .01. Low/high male–female <em>t</em> = 2.55/−0.52, <em>p</em> = .011/.606. Planned contrast <em>t</em>(159.70) = 4.50, <em>d</em> = .50.</td>
+<td>F = 17.147582, 2.010459, 4.641806, all with df 1, 409. Interaction <em>p</em> = .0317855, partial η² = .011222. Low/high <em>t</em> = 2.552/−0.516, <em>p</em> = .0111/.6064. Planned contrast <em>t</em>(159.69689) = 4.49699, <em>d</em> = .49723.</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>p. 1300, binary choice</td>
+<td>Interaction <em>b</em> = −.77, <em>z</em> = −1.85, <em>p</em> = .064. Low/high women 45.56%/68.97%, men 60.33%/65.22%. Planned contrast <em>b</em> = −.77, <em>p</em> = .001.</td>
+<td><em>b</em> = −.767406, <em>z</em> = −1.853792, <em>p</em> = .063769. Cell proportions 45.5556%/68.9655% and 60.3306%/65.2174%. Planned contrast <em>b</em> = −.770854, <em>z</em> = −3.19250, <em>p</em> = .001410.</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>p. 1301, other expectations</td>
+<td>F = 66.79, 1.09, .43. Planned contrast <em>t</em>(131.70) = 4.73, <em>d</em> = .60.</td>
+<td>F = 66.78512, 1.08777, .42993. Planned contrast <em>t</em>(131.69988) = 4.72827, <em>d</em> = .59866.</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>p. 1301, self expectations</td>
+<td>F = 39.85, 2.98, 2.64. Planned contrast <em>t</em>(132.83) = 4.86, <em>d</em> = .61.</td>
+<td>F = 39.85465, 2.98047, 2.63599. Planned contrast <em>t</em>(132.83084) = 4.86482, <em>d</em> = .61165.</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Supplement p. 15, four-item other expectations</td>
+<td>F = 73.41, 1.52, .46; <em>p</em> &lt; .001, .219, .497; partial η² .15, &lt; .01, &lt; .01.</td>
+<td>F = 73.41339, 1.51819, .46253; <em>p</em> &lt; .001, .21860, .49677; partial η² .152179, .003698, .001130.</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>p. 1301, parallel mediation</td>
+<td>Self <em>b</em> = −.16, 95% CI [−.23, −.09], <em>z</em> = −4.33, <em>p</em> &lt; .001. Other <em>b</em> = −.03, [−.06, .01], <em>z</em> = −1.34, <em>p</em> = .181.</td>
+<td>Python and R estimate −.155128 and −.025340. R with seeds 12345/34567 gives self <em>z</em> = −4.300/−4.328 and intervals [−.227, −.085]/[−.226, −.085]. Other <em>z</em> = −1.359/−1.333, <em>p</em> = .174/.183 and intervals [−.062, .011]/[−.062, .012]. Independent Python resampling gives <em>z</em> = −4.349/−1.357.</td>
+<td>≈ Unseeded original bootstrap. Estimated paths and decisions agree.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The reported demographic category is the complement of ticking White. In the retained export, 21 respondents ticked both White and another category, and every respondent who did not tick White ticked another category. The printed figures therefore describe the White-checkbox coding. Fig. 4’s four bar values and 1-SE intervals recur directly from the raw cells. The high-experience gender comparisons support statistical compatibility with a zero difference under the reported tests. An equivalence claim would require its own bounds and test. Experiment cell scoring.</p>
+<h2>Published-version changes</h2>
+<p>The final Table 1 male-opportunity count is 23,859, matching the raw pipeline and the methods paragraph. The archived author manuscript printed 23,858 in Table 1. Final Table 3 uses 1,743 observations and 512 women, and the first model’s experience slope and Nagelkerke R² are .47 and .253. The corresponding author-manuscript values were 1,744, 513, .48 and .256. The current raw-to-clean run and all three models support the final version. Final Study 2 mediation changes the self-path <em>z</em> from −4.37 to −4.33. The deposit specifies 5,000 bootstrap replications and leaves the seed unset. Independent repetition gives −4.30, −4.33 and −4.35 across the implementations and seeds recorded here. These are final-versus-author-manuscript differences. I found no separate correction linked in article metadata. <a href="https://api.crossref.org/works/10.1177/09567976241266778">Crossref record</a>.</p>
+<h2>Findings</h2>
+<h3>P2</h3>
+<p><strong>ADV-001 — The Gallup coefficient depends on centring that the published model omits.</strong> The text on p. 1296 describes mean centring. <code>study1_code.Rmd:1237–1255</code> enters <code>Opinion</code> unchanged. The deposit mean is 68.045988 across Model 3 observations and 68.55 across represented years. The uncentred coefficient for Female is −1.882622, SE .893145, <em>p</em> = .03504, matching Table 2’s −1.88 (.89). Row centring produces −1.501692, SE .438243, <em>p</em> = .000611, a shift of +.380930 on the cloglog scale. The difference is the Female × Opinion coefficient times the centring constant. Fitted values, interaction slopes, and the published conclusion about public opinion are invariant to reparametrisation. State the actual reference point in the text, or centre the input and revise the reported coefficient, SE and star. Model calculations.</p>
+<p><strong>ADV-002 — Figure 1 uses repeated opportunity rows as individual Kaplan–Meier records.</strong> The caption interprets Figure 1 as cumulative likelihood of running over experience. <code>study1_code.Rmd:1438–1441</code> passes all 25,646 rows to <code>Surv(experience, event)</code> as if they were separate trajectories. Earlier non-event rows from people observed repeatedly therefore contribute separate survival records. The deposited curve estimates 10.31% for women and 6.11% for men at year 20. A descriptive product of conditional event-free proportions among eligible people at each exact experience year gives 38.90% and 40.48% respectively at year 20. This sensitivity uses a different risk-set definition and the reversal depends on the choice. The main event-history regressions remain separately reproducible. State the figure’s estimand and opportunity-row unit, or plot the cumulative quantity from a model with a person-level risk-set definition. Deposited estimator replay, risk-set sensitivity.</p>
+<h3>P3</h3>
+<p><strong>ADV-003 — Figure 3 incorporates an older Stata snapshot.</strong> <code>study1_code.Rmd:1574–1595</code> hard-codes estimates and intervals from the OSF Stata output dated 26 March 2024. The current CSV and <code>.dta</code> are dated 19 September 2024 and matched each other for all 16 Stata formula fields. Refit with the <code>.do</code> specification and its observed-information cluster covariance produced maximum absolute differences of 0.03451 percentage points for probabilities and 0.05737 percentage points for upper CI limits versus the hard-coded values. The linked metadata date and archived predictions establish the snapshot provenance. The available evidence does not establish which exact change in the earlier fit produced the differences. Both the individual bands and direct contrasts give the same five-year conclusion. Regenerate the plotting values from the same fit used to produce Table 2. Archived Stata numbers, refitted margins.</p>
+<p><strong>ADV-004 — Figure 2’s third experience bin starts at 6 years.</strong> The prose on p. 1294 gives 5–8 years. The published code’s right-closed breakpoints put 5 in the second bin and 6–8 in the third. The bins hold 20.97%, 19.05%, 21.90%, 19.53%, and 18.54% because experience is integer-valued. Use the actual intervals. Source code, bin counts.</p>
+<p><strong>ADV-005 — Table 1’s running-proportion p value is consistent with double rounding.</strong> The printed .778 is consistent with rounding the archived R output string <code>.7775</code> as a decimal. The actual Welch <em>p</em> is .77749655, 0.00000345 below the .7775 boundary for direct three-decimal rounding. The direct result is .777 and yields the same interpretation. Round the unformatted value once. Recomputed Table 1.</p>
+<h2>Strengths and limits</h2>
+<p>The deposit connects both raw inputs to the clean tables used in the models, includes the experimental survey and preregistration, and exposes the field robustness models as executable formulas. The current raw and clean field snapshots agree even on the revised age-analysis sample. The four-item supplementary analysis uses the same experimental records and separately documents the change to the scale.</p>
+<p>The live runs use current R packages and selected executable transformations. Full author R Markdown knitting and native Stata execution were outside achieved coverage. The deposited HTML and current OSF metadata support provenance, and the Stata margins were computed in R from the registered <code>.do</code> model. The audit reconstructs the article’s included sample from deposited records. It leaves the original archival sources, the complete survey recruitment funnel, the free-text screening judgments, IP or geolocation checks, full preregistration compliance, and causal mediation assumptions outside scope. Cited background quantities and exact graphical rendering were outside the scored claim set. The cell counts include published numbers and significance markers and exclude metadata labels, figure coordinates and seed-sensitive mediation quantities. Claim scope, <a href="#evidence-manifest">evidence manifest</a>.</p>
+<h2 id="evidence-manifest">Evidence manifest</h2>
+<h3>Sources and version</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Evidence table"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Local file</th>
+<th>Identifier or integrity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sage article, final version, published 11 October 2024</td>
+<td>PDF, layout text</td>
+<td>doi:10.1177/09567976241266778, SHA-256 <code>1dbda230137e90f6eca6d0d371d777d52b62a36818ee02c6628db177117880b5</code></td>
+</tr>
+<tr>
+<td>Sage 15-page supplemental material</td>
+<td>PDF, layout text</td>
+<td>SHA-256 <code>90390d02aff881968c62ea5f3602a0db6dbc9d62a1dfb1153b35d147efbe40a5</code></td>
+</tr>
+<tr>
+<td>Local snapshot of OSF w8e35</td>
+<td>extracted</td>
+<td>Local vs current OSF file hashes. 15/15 local deposit files with live metadata match. The local author manuscript was used only for the version comparison.</td>
+</tr>
+<tr>
+<td>Study 1 replication source</td>
+<td>R Markdown, Stata command file</td>
+<td>Copies of current deposit files</td>
+</tr>
+<tr>
+<td>Study 2 replication source and instruments</td>
+<td>R Markdown, questionnaire text, preregistration text</td>
+<td>Codes and prompts checked against the sample and reported scales</td>
+</tr>
+<tr>
+<td>Stata figure output</td>
+<td>Aggregate text extraction</td>
+<td>OSF DOCX identified by SHA-256 <code>8c597239c8ea68ff39ba656d678b34b80485663458ca23158afeaf55df841b3d</code>, fetched in memory</td>
+</tr>
+<tr>
+<td>Runbook and reproducibility standards</td>
+<td>Runbook, standards, claim scope</td>
+<td>Step 3, using the final publication as the acceptance reference</td>
+</tr>
+</tbody>
+</table></div>
+<h3>Evidence produced</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Evidence table"><table>
+<thead>
+<tr>
+<th>Artifact</th>
+<th>Evidence</th>
+<th>Relevant locators</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Raw Study 1 regeneration</td>
+<td>25,646 rows and 38 fields match. Contains full R table values for regenerated data. Generator, generated R code, runner, fit functions.</td>
+<td>Sample pp. 1289–1291, Tables 1–3, A1–A2, supplement S1–S4</td>
+</tr>
+<tr>
+<td>Indexed-loop Study 1 regeneration</td>
+<td>Earlier execution retained the authors’ race-level loops with indexed candidate lookup. All 32 analysis-stage columns matched, before deriving quintile indicators. The later run joins election counts and compares 38 columns.</td>
+<td>Raw field transformation cross-check</td>
+</tr>
+<tr>
+<td>R analysis of deposited clean field data, supplied R driver output</td>
+<td>The same headline estimates from the supplied data through a separate input path. Supplied R driver copy.</td>
+<td>Final Table 2, Table 3, derivative checks</td>
+</tr>
+<tr>
+<td>Field cell comparison</td>
+<td>629 numbers and significance markers scored at published precision. 628 match and the Table 1 running-proportion Welch <em>p</em> differs at the direct rounding boundary. Comparator.</td>
+<td>All numeric coefficient and SE cells, reported sample sizes and R² in Tables 2–3, A2, S1–S4, plus A1 values and Table 1 values</td>
+</tr>
+<tr>
+<td>Study 1 Python port</td>
+<td><code>statsmodels</code> observed clustered contrasts and derivatives. Source came from the provided helper. I changed its data path argument and ran it in a fresh process. Python script.</td>
+<td>T2.1, Table A1, additional Study 2 checks</td>
+</tr>
+<tr>
+<td>Figs. 1–2 diagnosis, Stata-model R port</td>
+<td>Distinguishes the Kaplan–Meier opportunity-row analysis from the conditional risk-set sensitivity, checks tied quintile endpoints, and refits mean-design margins. Figs. 1–2 script, Fig. 3 script.</td>
+<td>pp. 1293–1295, Figs. 1–3</td>
+</tr>
+<tr>
+<td>Raw Study 2 reconstruction, seed 12345, seed 34567</td>
+<td>Constructed the inclusion mask, sample and 38 selected fields, Type III ANOVAs, contrasts and coefficients, and two independent 5,000-replicate mediation runs. R script.</td>
+<td>pp. 1298–1301, Table A3, Fig. 4, supplement p. 15</td>
+</tr>
+<tr>
+<td>Independent Python raw Study 2 models, study-level numerical scoring</td>
+<td>Python fits the four ANOVAs, both logistic models, Welch contrasts, and the parallel mediation via OLS equations and row bootstrap. Separate cell-scoring run compares 154/154 final quantities. Raw port, cell comparison.</td>
+<td>pp. 1298–1301, Table A3, supplement p. 15</td>
+</tr>
+<tr>
+<td>Provenance helper, Stata output extraction helper</td>
+<td>Requests only public project metadata and the aggregate Stata output. Source data were accessed through local files.</td>
+<td>OSF metadata and current code/data hashes</td>
+</tr>
+</tbody>
+</table></div>
+<p>The field reconstruction extracts the authors’ transformation blocks, preserves their office-history and manually encoded correction rules, indexes subject-level history and event lookups, replaces repeated race scans with equivalent grouped joins, and uses explicit <code>dplyr</code> join keys. It ignores three unused unnamed columns in the old wide-to-long allocation and moves the misplaced <code>na.rm=TRUE</code> argument into the actual <code>sum()</code> calls. The resulting CSV-field comparison tests that these compatibility and performance choices preserve the deposited values. The R table fits use the deposited formulas with the matching <code>sandwich</code> covariance convention. Scripts used the read-only local data path. Reconstructed rows stayed in memory, and outputs contain no respondent- or named individual-level rows, geolocation values, or identifying tokens. No raw-data file was copied.</p>
+</main>
+</body>
+</html>

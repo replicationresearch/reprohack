@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pennington et al. (2020) · Codex cross-check</title>
+<style>
+:root { color-scheme: light; font-family: system-ui, sans-serif; background: #f9f8fc; color: #242031; }
+body { margin: 0; }
+header, main { max-width: 860px; padding: 1.25rem clamp(1rem, 4vw, 2rem); margin: 0 auto; }
+header { padding-bottom: 0; }
+main { line-height: 1.58; }
+h1, h2, h3 { line-height: 1.25; }
+h2 { margin-top: 2rem; }
+a { color: #542982; text-underline-offset: .15em; }
+code { overflow-wrap: anywhere; }
+pre { overflow: auto; padding: .8rem; background: #f0edf5; }
+.table-wrap { overflow-x: auto; margin: 1rem 0; }
+table { border-collapse: collapse; line-height: 1.42; font-size: .92rem; }
+th, td { padding: .45rem .6rem; border: 1px solid #dcd7e4; vertical-align: top; }
+th { background: #eee8f5; }
+</style>
+</head>
+<body>
+<header><a href="../">ReproHack Münster</a></header>
+<main>
+<h1>Pennington et al. (2020) computational reproducibility check</h1>
+<p><strong>Audit date</strong> 3 December 2026<br />
+<strong>Article</strong> <em>Where’s the wine? Heavy social drinkers show attentional bias towards alcohol in a visual conjunction search task</em>, DOI 10.1111/add.14997. Page references use the numbers printed in the Wiley PDF.<br />
+<strong>Method</strong> Independent Codex check following the initial editorial check runbook, Step 3, and <code>REPRO_STANDARDS.md</code>. Python reconstruction from MATLAB files, R cross-check from workbooks, and comparison with the published article and its two supplements. <a href="https://doi.org/10.1111/add.14997">Article DOI</a> · <a href="https://osf.io/46sn8/">OSF deposit</a></p>
+<h2>Verdict</h2>
+<p>The primary reaction-time ANOVA and the AUDIT-only regression reproduce to published precision. The deposited MATLAB trials also regenerate the workbooks and the regression outcome. Coping and Conformity are interchanged in the workbook and in the published regression and correlation tables. Correcting the labels changes which motive receives each coefficient and correlation. The corrected model still finds a positive Social coefficient and no significant increment from adding the motive block.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Evidence table"><table>
+<thead>
+<tr>
+<th style="text-align: right;">P0 blocker</th>
+<th style="text-align: right;">P1 high</th>
+<th style="text-align: right;">P2 medium</th>
+<th style="text-align: right;">P3 low</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Data trace</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Evidence table"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Recomputed evidence</th>
+<th>Source locator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Trial structure and counterbalancing</td>
+<td>129 VisualSearch files × 128 trials = 16,512 recorded trials. All files have one of two inverse block orders, split 64/65. Internal IDs map to all 129 workbook rows after case, spacing and leading-zero normalisation. Age and sex codes agree for 129/129.</td>
+<td>MATLAB <code>subID</code>, <code>CB</code>, <code>block</code>, <code>stim_b1</code>–<code>stim_b4</code>; <code>VisSearch_Raw</code> A:C; pp. 3–4, task and procedure</td>
+</tr>
+<tr>
+<td>MATLAB scoring</td>
+<td>Decode target, distractor, and presence from stimulus labels. Use each subject's <code>block</code> value to select the storage column. For a target-present trial, infer the correct box from the modal nonzero response for that stimulus, leaving the scored participant out. All 64 present stimuli had a nonzero modal box and each mode had a lead of at least 57 responses before leave-one-out. All 64 absent stimuli had mode 0, used as the absent response. RT is <code>onset + response_time</code> in seconds on correct trials.</td>
+<td>MATLAB <code>response_box</code>, <code>onset</code>, <code>response_time</code>; stimulus pairings and presence in pp. 3–4 and Figure 1</td>
+</tr>
+<tr>
+<td>Trial summaries</td>
+<td><code>VisSearch_Raw</code> agrees on 1,032/1,032 condition accuracy entries and 991/991 finite condition means, with 41 paired missing RTs. The separate accuracy workbook covers the same final 99 people and agrees on 792/792 accuracy entries and 792/792 RT entries. Maximum absolute difference 0 in each comparison.</td>
+<td><code>VisSearch_Raw</code> D:S; <code>Raw_Accuracy_Data_exclusions_removed.xlsx</code>, <code>Sheet1</code> D:S</td>
+</tr>
+<tr>
+<td>Composite RTs</td>
+<td>Excel <code>AVERAGE</code> across the two beverage-pair means in each target × presence combination agrees on 503/503 finite values, with 13 paired missing. All 396 final unrecoded values match.</td>
+<td><code>VisSearch_Raw</code> T:W</td>
+</tr>
+<tr>
+<td>Exclusions</td>
+<td>Any of the eight 16-trial conditions below 50% identifies 27 cases. Overall trial accuracy below 50% identifies seven. The two zero AUDIT totals and one inconsistent AUDIT pattern account for the three other exclusions. The union removes exactly 30 cases and independently reconstructs all 99 retained IDs.</td>
+<td>p. 3 Participants; S1, participant exclusions; workbook <code>Exclusions</code> A2:A4; <code>AUDIT_Raw</code> E:O</td>
+</tr>
+<tr>
+<td>Questionnaire responses</td>
+<td>MAT-to-item agreement 1,290/1,290 AUDIT, 1,548/1,548 DMQ, and 1,548/1,548 ACQ after reversing items 3, 8 and 11 as <code>8 − response</code>. All 387 raw-row totals and all 297 analysis totals agree.</td>
+<td>MATLAB <code>audit</code>, <code>dmq</code>, <code>alc</code>; <code>AUDIT_Raw</code> E:O; <code>ACQ_Raw</code> D:P; <code>DMQ_Raw</code> D:P; <code>Analysis Data</code> E:G; questionnaire order in the deposited DOCX</td>
+</tr>
+<tr>
+<td>RT recoding and regression outcome</td>
+<td>Absolute sample <em>z</em> &gt; 3 per analysis cell identifies four upper-tail replacements across two people. The largest retained values for the three affected cells are 4.849705, 6.034450, and 3.356379 s. Replacing with these values rounded to two decimals gives 396/396 exported cells at 0.005 s tolerance. Taking the two target marginal means from these recoded cells, rounding each to two decimals, and subtracting Alcoholic from Non-alcoholic gives 99/99 exact AB values.</td>
+<td>p. 5 RT results; <code>Exclusions</code> A6:A9; <code>Analysis Data</code> L:O and X:AA; P2 <code>=Y2-X2</code> filled down across 99 records</td>
+</tr>
+</tbody>
+</table></div>
+<p>The stimulus names distinguish the four target–distractor pairings and presence conditions. The article's design and Figure 1 confirm the beverage categories, while the independent workbook contains the same pairing labels and numerical values. Target-present box locations are inferred from responses and validated against every summary. The scoring reconstruction does not establish a geometric answer key from the original stimulus image files.</p>
+<p>The final sample mean age is 20.7677 years (SD 2.9755, range 18–45), 64/99 are women (64.65%), and the mean AUDIT is 12.8889 (SD 5.7904, range 3–30). These agree with pp. 1 and 3 at reported precision. The raw-derived accuracy and AUDIT cut-off results are under ADV-005.</p>
+<h2>Numerical checks</h2>
+<p>The repeated-measures ANOVA uses orthogonal participant-level contrasts. With one numerator degree of freedom, each <em>F</em> is the squared one-sample <em>t</em> for its contrast, and partial η² is <em>F</em>/(<em>F</em> + 98). Paired contrasts use two-sided <em>t</em> tests and 95% Student-<em>t</em> intervals. Cohen's <em>d</em><sub>z</sub> divides the mean of paired differences by their sample SD. Regression uses ordinary least squares with an intercept, conventional SEs and Student-<em>t</em> intervals. Standardised coefficients use the ratio of predictor to outcome sample SD. Change tests compare nested models. Correlations use two-sided Pearson tests. In the numeric match counts, a value must round directly to its shown precision. Finite raw RT comparison uses an absolute tolerance of 10⁻¹⁰ s. Two-decimal exported RT summaries use half an export unit, 0.005 s.</p>
+<h3>Reaction times and S1 sensitivity analysis</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Evidence table"><table>
+<thead>
+<tr>
+<th>Claim</th>
+<th style="text-align: right;">Published</th>
+<th style="text-align: right;">Recomputed</th>
+<th>Assessment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Target, p. 5</td>
+<td style="text-align: right;"><em>F</em>(1,98) = 18.00, partial η² = .16, <em>p</em> &lt; .001</td>
+<td style="text-align: right;">17.997262, .155152, .000050219</td>
+<td>Match</td>
+</tr>
+<tr>
+<td>Presence, p. 5</td>
+<td style="text-align: right;"><em>F</em>(1,98) = 263.16, partial η² = .73, <em>p</em> &lt; .001</td>
+<td style="text-align: right;">263.163785, .728655, 1.6403 × 10⁻²⁹</td>
+<td>Match</td>
+</tr>
+<tr>
+<td>Interaction, p. 5</td>
+<td style="text-align: right;"><em>p</em> &gt; .05</td>
+<td style="text-align: right;"><em>F</em>(1,98) = 1.977967, <em>p</em> = .162768</td>
+<td>Match</td>
+</tr>
+<tr>
+<td>Target RT difference, p. 5</td>
+<td style="text-align: right;">95% CI [−.23, −.08] s</td>
+<td style="text-align: right;">Mean −.156666, CI [−.229950, −.083381]</td>
+<td>Match</td>
+</tr>
+<tr>
+<td>Presence RT difference, p. 5</td>
+<td style="text-align: right;">95% CI [−1.09, −.85] s</td>
+<td style="text-align: right;">Mean −.973408, CI [−1.092484, −.854331]</td>
+<td>Match</td>
+</tr>
+<tr>
+<td>Target and presence <em>d</em><sub>z</sub>, pp. 1 and 5</td>
+<td style="text-align: right;">Magnitudes .41 and 1.64</td>
+<td style="text-align: right;">.426369 and 1.630405</td>
+<td>ADV-004</td>
+</tr>
+<tr>
+<td>Table 2, p. 5</td>
+<td style="text-align: right;">16 means and SDs</td>
+<td style="text-align: right;">Alcoholic present 2.023981 (.308418), absent 3.029267 (.766147). Non-alcoholic present 2.212525 (.391128), absent 3.154054 (.886751). Alcoholic 2.526624 (.498937), non-alcoholic 2.683290 (.598423), present 2.118253 (.297728), absent 3.091661 (.793174).</td>
+<td>16/16 match</td>
+</tr>
+<tr>
+<td>Alcoholic vs non-alcoholic, p. 5</td>
+<td style="text-align: right;">Both simple contrasts <em>p</em> &lt; .01</td>
+<td style="text-align: right;">Target present <em>t</em>(98) = −4.984727, <em>p</em> = .000002677. Target absent <em>t</em>(98) = −2.588295, <em>p</em> = .011111.</td>
+<td>Present matches; absent ADV-004</td>
+</tr>
+<tr>
+<td>Present versus absent within each target, p. 5</td>
+<td style="text-align: right;">Both <em>p</em> &lt; .001</td>
+<td style="text-align: right;">Alcoholic <em>t</em>(98) = −16.478438, <em>p</em> = 5.3126 × 10⁻³⁰. Non-alcoholic <em>t</em>(98) = −14.024882, <em>p</em> = 3.6435 × 10⁻²⁵.</td>
+<td>Match</td>
+</tr>
+<tr>
+<td>One-sample test of AB, p. 5</td>
+<td style="text-align: right;"><em>p</em> &lt; .001</td>
+<td style="text-align: right;">Marginal Non-alcoholic minus Alcoholic from recoded RT, <em>t</em>(98) = 4.242318, <em>p</em> = .000050219. See aggregate log for alternate contrasts.</td>
+<td>Match for primary AB</td>
+</tr>
+<tr>
+<td>S1 no performance/AUDIT exclusions, 122 complete RT cases</td>
+<td style="text-align: right;">Target <em>F</em>(1,121) = 11.20, presence <em>F</em>(1,121) = 200.29, both <em>p</em> &lt; .001</td>
+<td style="text-align: right;">11.202853, <em>p</em> = .00108868, and 200.292436, <em>p</em> = 2.0008 × 10⁻²⁷, with four RT composites rounded before ANOVA.</td>
+<td>Both <em>F</em>s match. Target <em>p</em> threshold ADV-008.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The directly exported four <code>Analysis Data</code> cells give target <em>F</em> = 18.037693 and presence <em>F</em> = 263.468795. Keeping all replacement values at full precision gives 17.995094 and 263.100365. The reported values follow a hybrid precision pipeline, which rounds the four replacement entries and retains precision in the other cells. The uncapped data give 17.977545 and 193.335066. The primary inferences survive all these variants.</p>
+<h3>Hierarchical regression and association matrix</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Evidence table"><table>
+<thead>
+<tr>
+<th>Step, Table 3 on p. 7</th>
+<th>Published</th>
+<th>Workbook OLS</th>
+<th>Assessment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1, AUDIT</td>
+<td><em>F</em>(1,97) = 6.47, <em>p</em> = .013, R² or ΔR² .06</td>
+<td>6.467076, <em>p</em> = .0125703, R² = .0625037. AUDIT <em>b</em> = .0158643, SE .0062383, β = .2500074, 95% CI [.0034830,.0282457].</td>
+<td>Match at reported numeric precision. Percent sign in prose is ADV-003.</td>
+</tr>
+<tr>
+<td>2, add ACQ</td>
+<td>ΔR² .06, <em>p</em> = .272</td>
+<td>Total R² .0742602, ΔR² .0117565, change <em>F</em>(1,96) = 1.219162, <em>p</em> = .2722850.</td>
+<td>Change <em>p</em> matches, ΔR² differs.</td>
+</tr>
+<tr>
+<td>3, add four DMQ subscales</td>
+<td>ΔR² .09, <em>p</em> = .119</td>
+<td>Total R² .1445599, ΔR² .0702996, change <em>F</em>(4,92) = 1.890128, <em>p</em> = .1187920.</td>
+<td>Change <em>p</em> matches, ΔR² differs.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Of the 45 entries for the nine reported coefficient rows (<em>b</em>, SE, β and two CI limits per row), 43 match by direct rounding with workbook labels. The exceptions are the Step 2 AUDIT upper bound and the Step 3 workbook-labelled Coping β. The aggregate logs contain all coefficients and intervals. The primary AUDIT model also reproduces directly from scored MAT items and MAT AB with matching workbook marginal rounding.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Evidence table"><table>
+<thead>
+<tr>
+<th>Step 3 term</th>
+<th style="text-align: right;">Workbook β</th>
+<th style="text-align: right;">Correctly labelled β</th>
+<th style="text-align: right;">Correctly labelled <em>p</em></th>
+<th style="text-align: right;">Corrected β, full-precision MAT items and matching AB rounding</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AUDIT</td>
+<td style="text-align: right;">.161072</td>
+<td style="text-align: right;">.161072</td>
+<td style="text-align: right;">.204294</td>
+<td style="text-align: right;">.161056</td>
+</tr>
+<tr>
+<td>ACQ</td>
+<td style="text-align: right;">.158303</td>
+<td style="text-align: right;">.158303</td>
+<td style="text-align: right;">.192966</td>
+<td style="text-align: right;">.158435</td>
+</tr>
+<tr>
+<td>Enhancement</td>
+<td style="text-align: right;">−.075672</td>
+<td style="text-align: right;">−.075672</td>
+<td style="text-align: right;">.521302</td>
+<td style="text-align: right;">−.075780</td>
+</tr>
+<tr>
+<td>Social</td>
+<td style="text-align: right;">.242489</td>
+<td style="text-align: right;">.242489</td>
+<td style="text-align: right;">.039481</td>
+<td style="text-align: right;">.243138</td>
+</tr>
+<tr>
+<td>Coping</td>
+<td style="text-align: right;">−.194769</td>
+<td style="text-align: right;">−.040354</td>
+<td style="text-align: right;">.740050</td>
+<td style="text-align: right;">−.040786</td>
+</tr>
+<tr>
+<td>Conformity</td>
+<td style="text-align: right;">−.040354</td>
+<td style="text-align: right;">−.194769</td>
+<td style="text-align: right;">.061999</td>
+<td style="text-align: right;">−.194930</td>
+</tr>
+</tbody>
+</table></div>
+<p>For Table 4 (p. 8), 20/21 displayed values match Pearson correlations using the workbook AB column and its labels. The value printed as Coping vs AB (−.09) is −.096151 with stored AB, which rounds to −.10, and −.093976 with unrounded reconstructed AB, which rounds to −.09. All 21 entries agree using that alternative AB. The precise provenance of the published matrix is undocumented. For the reported simple ACQ–AB association, <em>p</em> = .028497 using stored AB and .027164 using unrounded AB, which also accounts for the prose's <em>p</em> &lt; .028 threshold (p. 5). After correcting the labels, Coping–AUDIT is .493891 and Conformity–AUDIT is .186881. Coping–AB is .108120 and Conformity–AB is −.096151 on workbook precision. The complete matrix with semantically corrected labels and raw questionnaire scoring is in the Python log.</p>
+<h3>Reliability and power</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Evidence table"><table>
+<thead>
+<tr>
+<th>Measure, p. 4</th>
+<th style="text-align: right;">Published α / ω</th>
+<th style="text-align: right;">Recomputed raw α / one-factor minres correlation ω</th>
+<th>Assessment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AUDIT</td>
+<td style="text-align: right;">.78 / .82</td>
+<td style="text-align: right;">.782873 / .814453</td>
+<td>α matches. ω gap .00555 and rounds to .81 under this convention.</td>
+</tr>
+<tr>
+<td>ACQ</td>
+<td style="text-align: right;">.85 / .86</td>
+<td style="text-align: right;">.847014 / .862774</td>
+<td>Both match</td>
+</tr>
+<tr>
+<td>DMQ total</td>
+<td style="text-align: right;">.81 / .82</td>
+<td style="text-align: right;">.808773 / .817846</td>
+<td>Both match</td>
+</tr>
+<tr>
+<td>Social</td>
+<td style="text-align: right;">.85 / .85</td>
+<td style="text-align: right;">.846374 / .847899</td>
+<td>Both match</td>
+</tr>
+<tr>
+<td>Coping</td>
+<td style="text-align: right;">.83 / .84</td>
+<td style="text-align: right;">.833674 / .837918</td>
+<td>Both match with semantic scoring</td>
+</tr>
+<tr>
+<td>Enhancement</td>
+<td style="text-align: right;">.70 / .73</td>
+<td style="text-align: right;">.695846 / .732447</td>
+<td>Both match</td>
+</tr>
+<tr>
+<td>Conformity</td>
+<td style="text-align: right;">.77 / .77</td>
+<td style="text-align: right;">.767552 / .773436</td>
+<td>Both match with semantic scoring</td>
+</tr>
+</tbody>
+</table></div>
+<p>Questionnaire ω uses one factor fitted by <code>psych::fa(..., fm='minres')</code> to Pearson correlations. ML and covariance variants are in the R log. The p. 4 reliability labels agree with questionnaire semantics, unlike the labels of the two analysis columns.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Evidence table"><table>
+<thead>
+<tr>
+<th>VCS Table 1, p. 5, and S2 Table 1</th>
+<th style="text-align: right;">Published α / ω</th>
+<th style="text-align: right;">Correct-trial complete cases</th>
+<th style="text-align: right;">Recomputed raw α / minres correlation ω</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Alcoholic present</td>
+<td style="text-align: right;">.79 / .83</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">.790423 / .831102</td>
+</tr>
+<tr>
+<td>Alcoholic absent</td>
+<td style="text-align: right;">.97 / .97</td>
+<td style="text-align: right;">53</td>
+<td style="text-align: right;">.967219 / .972422</td>
+</tr>
+<tr>
+<td>Non-alcoholic present</td>
+<td style="text-align: right;">.82 / .89</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">.821945 / .868505</td>
+</tr>
+<tr>
+<td>Non-alcoholic absent</td>
+<td style="text-align: right;">.97 / .97</td>
+<td style="text-align: right;">51</td>
+<td style="text-align: right;">.964862 / .972814</td>
+</tr>
+</tbody>
+</table></div>
+<p>The 32 columns per cell concatenate the two beverage targets in participant presentation order within each target, and complete-case analysis keeps participants with all 32 correct. The Alcoholic-present count agrees with the 33 used for S2's external comparisons. Six of eight Table 1 values match at two decimals under this convention. Sorting by stimulus ID, imputing within-person means, or using pairwise cases produces different values. The trial matrices and estimator settings used in the published analysis remain undocumented. ADV-007 records the numerical gaps.</p>
+<p>In S2, the reported α = .79 and <em>n</em> = 33 reproduce the shaded results in all 13 comparisons using an independent-samples, two-sided Feldt test. The VCS estimate is higher in 4/4 Ataya visual-probe, 3/6 Ataya Stroop and 2/3 Jones visual-probe comparisons. This yields 9/13 = 69.23% as reported on p. 5. S2 reports 67% for the Stroop subset. The six-row denominator gives 50% (ADV-008). The historical coefficients and sample sizes were treated as stated in S2. <a href="https://search.r-project.org/CRAN/refmans/cocron/html/cocron.two.coefficients.html">Cocron reference</a></p>
+<p>The power document gives a planned target of 100, matching p. 3. Its embedded G<em>Power screen specifies a two-sided paired </em>t<em> test. A non-central </em>t<em> calculation at </em>d<em><sub>z</sub> = .35 and α = .05 gives power .897592 for </em>n<em> = 87 and .900931 for </em>n<em> = 88, confirming the minimum </em>n<em> = 88. The </em>n<em> = 88 critical </em>t* = 1.9876083 and noncentrality = 3.2832910 match the screen. The audit did not independently verify the historical effect estimate used to select the planning effect.</p>
+<h2>Findings</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Evidence table"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Severity</th>
+<th>Evidence and correction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ADV-001</td>
+<td>P1</td>
+<td><strong>DMQ Coping and Conformity labels are reversed.</strong> The questionnaire item order and content assign Coping to 2, 3 and 9 and Conformity to 7, 11 and 12. MAT item means match the opposite <code>Analysis Data</code> label in 99/99 rows for each group at two decimals (maximum residual .00334, versus up to 2.67 under the printed labels). Workbook J:K and Wiley Tables 3 and 4 carry the reversal. Apply semantic names and update both exhibits. The Step 3 block test and the Social coefficient are invariant under label correction alone.</td>
+</tr>
+<tr>
+<td>ADV-002</td>
+<td>P2</td>
+<td><strong>Table 3 labels different quantities as ΔR².</strong> Steps 2 and 3 show .06 and .09 in place of .01176 and .07030. Adjusted R² values are .05497 and .08877, a possible source of the printed numbers, with .06 requiring double rounding in Step 2. The change <em>p</em>s are correct. Supply total R², adjusted R² and incremental R² in separately labelled fields. The Step 2 upper AUDIT CI of .30 exceeds the OLS value .02617 by .27383. At published precision the upper limit should be .03. The printed workbook-labelled Coping β of −.20 differs from −.19477, which rounds directly to −.19. Replace it with a coefficient from the corrected label and model.</td>
+</tr>
+<tr>
+<td>ADV-003</td>
+<td>P2</td>
+<td><strong>The explained-variance numbers in pp. 1, 5 and 7 need correction.</strong> The AUDIT proportion R² = .0625037 is 6.2504%. The printed .06% is too small by 6.1904 percentage points. The simple AUDIT, ACQ and Social R²s are 6.25%, 4.85% and 7.20%, compared with the printed 4–5% range. The adjusted simple values are 5.28%, 3.87% and 6.24%. Report predictor-specific values and identify the estimator.</td>
+</tr>
+<tr>
+<td>ADV-004</td>
+<td>P2</td>
+<td><strong>Paired effect sizes and one significance threshold in pp. 1 and 5 disagree with the RT models.</strong> For <em>N</em> = 99 and the reported <em>F</em>s, √(<em>F</em>/99) yields magnitudes .42637 and 1.63040. The printed .41 and 1.64 differ by .01637 and .00960 respectively. The target-absent paired comparison is <em>p</em> = .01111, above the printed .01 threshold by .00111. Report the paired <em>d</em><sub>z</sub> results with the contrast directions and the exact <em>p</em>s.</td>
+</tr>
+<tr>
+<td>ADV-005</td>
+<td>P2</td>
+<td><strong>Threshold and denominator wording is imprecise.</strong> The p. 3 AUDIT prevalence of 81.8% is 81/99 at ≥8. Strictly &gt;8 gives 75/99 = 75.76%. The p. 4 retained VCS accuracy is 94.9416% (12,031/12,672), 0.0584 percentage points below the stated &gt;95%. Correct the AUDIT operator, report the VCS rate at justified precision and state that exclusions use minimum accuracy across eight conditions.</td>
+</tr>
+<tr>
+<td>ADV-006</td>
+<td>P2</td>
+<td><strong>Three full-model VIFs exceed the stated bound.</strong> Values are AUDIT 1.70706, ACQ 1.56700 and workbook Conformity 1.58137 (semantic Coping), compared with the p. 5 bound of 1.50. Their tolerances are .58580, .63816 and .63236. The values support low collinearity in practical terms. Report the actual diagnostics.</td>
+</tr>
+<tr>
+<td>ADV-007</td>
+<td>P2</td>
+<td><strong>Reliability estimation remains partly undocumented.</strong> Under the complete-case protocol supported by S2, non-alcoholic-present ω is .86851 versus .89 (gap .02149) and non-alcoholic-absent α is .96486 versus .97 (gap .00514). For AUDIT, the one-factor minres correlation ω is .81445 versus .82 (gap .00555). Supply the exact trial column order, item and participant selection, missing-value policy and estimator settings for α and ω. These differences concern reliability reporting and leave the reaction-time and prediction results intact.</td>
+</tr>
+<tr>
+<td>ADV-008</td>
+<td>P2</td>
+<td><strong>Two supplement statements differ from their displayed results.</strong> S1 target <em>F</em>(1,121) = 11.20 implies <em>p</em> ≈ .00109. S2 Table 2 and the independent-samples tests support 3/6 = 50% significantly higher Stroop comparisons. Correct the S1 threshold and S2 percentage. The combined 69% across 13 comparisons remains correct.</td>
+</tr>
+<tr>
+<td>ADV-009</td>
+<td>P2</td>
+<td><strong>The package lacks original executable scoring and model syntax in the audited materials.</strong> The two workbooks, MATLAB data and documentation provide enough evidence to reconstruct the primary computations. Inferential settings, the precision pipeline and reliability choices still require reconstruction. Deposit the original analysis syntax and the stimulus response key to make the workflow independently executable.</td>
+</tr>
+<tr>
+<td>ADV-010</td>
+<td>P3</td>
+<td><strong>Figure 2's displayed R² is .0621.</strong> With the regenerated workbook AB, R² = .0625037, which rounds to .0625. The absolute gap is .0004037, and direct unrounded AB gives .0631871. The source of the displayed value is unresolved. Regenerate the annotation with the model used for Table 3. Figure 2 was checked on the actual p. 6 render because its plot text is absent from the PDF's extractable text.</td>
+</tr>
+<tr>
+<td>ADV-011</td>
+<td>P3</td>
+<td><strong>The p. 5 prose omits the decimal in the non-alcoholic RT SD.</strong> Table 2 shows .60 s and the reconstruction gives .59842 s. Correct the prose display.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Execution and limits</h2>
+<ul>
+<li>The two workbook data layers, raw trials, raw questionnaire responses and preserved stimulus labels support independent reconstruction. The data also retain the precise beverage-level means needed to recover the reported ANOVA.</li>
+<li>The live OSF hashes match the local data, including all 516 MATLAB files. The archived preprint and the published Figure 2 both display .0621, so that figure discrepancy alone does not establish version drift. The audited snapshot contains no dated executable analysis output to compare with the article.</li>
+<li>The working scripts read source files through local links and hold all participant and trial values in process memory. No participant-level intermediates or restricted article text appear in the evidence outputs. No author file was edited. One earlier audit script, <code>s34_reg.py</code>, was reused with a source-path change only. New Python and R checks were written for independent computation.</li>
+<li>R used base <code>t.test</code>, <code>lm</code> and <code>anova</code> and agreed with Python on the primary ANOVA and regression. Original author runtime execution, byte-for-byte regeneration of published artefacts, geometric stimulus reconstruction, comprehensive PII inspection, and historical study raw-data verification were outside the achieved scope. This is a package-specific reproducibility check, distinct from full preregistration, bias and editorial assessment.</li>
+<li>The evidence manifest records file identity, tools, rerun commands, and exact script and log locations. <a href="#evidence-manifest">Evidence manifest</a></li>
+</ul>
+<h2 id="evidence-manifest">Evidence manifest</h2>
+<h3>Primary inputs</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Evidence table"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Identity and use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pennington-published-article.pdf</code></td>
+<td>Wiley version, ten printed pages, DOI <code>10.1111/add.14997</code>. SHA-256 <code>398828dc4c00243ffb76a022210a67e8dfd33995e96eed3b1c5e13d258150bf4</code>. The report locates all article comparisons in this version. Figure 2 and the rotated Table 3 were rendered in memory at 260–330 DPI using Poppler and OCR to verify display values and signs.</td>
+</tr>
+<tr>
+<td><code>add14997-supp-0001-S1_File_Deviations_from_pre-registration.docx</code></td>
+<td>SHA-256 <code>a2660626246b2176558239a6048a11ccb344aacb30a24adc1224517589b2d7c2</code>. The Wiley, local archive and OSF metadata digests agree.</td>
+</tr>
+<tr>
+<td><code>add14997-supp-0002-S2_File_Analysis_of_internal_reliability_across_studies.docx</code></td>
+<td>SHA-256 <code>c5c7a356463d207f8f5d691e00ee59612768f9b8911a8ede517de8cc702b1f75</code>. The Wiley, local archive and OSF metadata digests agree.</td>
+</tr>
+<tr>
+<td><code>OSF_Data_Predictors_of_Alcohol-related_AB.xlsx</code></td>
+<td>Seven sheets, including original scores, trial summaries, exclusion notes, and analysis data. SHA-256 <code>7d629c814cc427c826900cf879c165b2e8383f0123a58e44b348f0ea848898bf</code> agrees with OSF.</td>
+</tr>
+<tr>
+<td><code>Raw_Accuracy_Data_exclusions_removed.xlsx</code></td>
+<td>Separate eight-condition RT and accuracy summaries for 99 retained cases. SHA-256 <code>6ebb340b965cdb4e7e900bdbfdd3d9709d98d1ab0f8df3185dac23f6e432bc7d</code> agrees with OSF.</td>
+</tr>
+<tr>
+<td><code>data/mat/</code></td>
+<td>516 local <code>.mat</code> files, 129 each for VisualSearch, AUDIT, ACQ and DMQ. All 516 SHA-256 digests match current OSF file metadata, dated 7 January 2020. Raw data were read from the local snapshot. All four measures join the workbook by internal ID.</td>
+</tr>
+<tr>
+<td>Questionnaire, experimenter instructions, power analysis, and preregistration files in <code>data/</code></td>
+<td>Used for protocol and measurement locators. Each local file's SHA-256 matches a current OSF file. The power document's embedded <code>word/media/image2.png</code> gives the G<em>Power test settings and results used for the non-central </em>t* check. The archived preprint was consulted only for version comparison.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The OSF API identifies the deposit as public with CC BY 4.0 and lists no license clause limiting automated analysis. The audit used read-only access. The OSF node was last modified on 29 October 2026. Data workbook metadata show 12 December 2019 and 7 January 2020 file modifications. The Wiley supplements' OSF files date to 16 December 2019. The source log records the metadata read, distinct from the manuscript version. <a href="https://osf.io/46sn8/">OSF deposit</a> · <a href="https://api.osf.io/v2/nodes/46sn8/">OSF API record</a> · <a href="https://creativecommons.org/licenses/by/4.0/legalcode">CC BY 4.0 legal code</a></p>
+<h3>Analysis sequence and evidence locations</h3>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Evidence table"><table>
+<thead>
+<tr>
+<th>Artefact</th>
+<th>Method and locators</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Independent Python script and aggregate log</td>
+<td>Lines 50–95 check questionnaire scoring, totals, labels and sample descriptives. Lines 97–200 decode and match trials, validate both workbooks and derive the exclusion rules. Lines 202–273 reconstruct RT recoding, ANOVA, AB and sensitivity tests. Lines 275 onward compare OLS models, correlations, reported-cell counts, VCS reliability and S2 comparisons.</td>
+</tr>
+<tr>
+<td>Independent R script and aggregate log</td>
+<td>Independently reads the Excel files, locates raw outliers, derives the AB formula and verifies ANOVA contrasts, nested <code>lm</code> models and VIFs with base R. <code>psych::fa</code> compares questionnaire reliability under correlation/covariance and minimum residual/ML specifications.</td>
+</tr>
+<tr>
+<td>Reused regression script and aggregate log</td>
+<td>Copied the pre-existing Python diagnostic and replaced its absolute input path with a relative <code>Path</code> in the working folder. No statistical code was changed. Independently authored Python and R checks reproduce the displayed inputs to the primary regression.</td>
+</tr>
+<tr>
+<td>Source verification script and identity log</td>
+<td>OSF metadata fetch, local SHA-256 and license checks. The captured output contains only aggregate file matches, hashes for non-row-level files and project metadata.</td>
+</tr>
+<tr>
+<td>Architecture, risk register, advisory plan</td>
+<td>Machine-readable input chain, findings by severity and the steps needed to resolve each affected result.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The working sources are links to the read-only local materials and only audit scripts were copied or edited. No individual row, trial, raw file, source-page raster or extracted manuscript text was written to these outputs. The published numbers in the report are confined to the quantities needed for comparison.</p>
+</main>
+</body>
+</html>

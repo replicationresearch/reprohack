@@ -131,7 +131,7 @@ footer { background:var(--dark); color:#c6d2dd; margin-top:3rem; padding:2rem 0;
 <div class='codex-comparison' role='note' aria-labelledby='REPRO_CHECK_Miranda_2019_CancerStemness_md_codex'>
 <h4 id='REPRO_CHECK_Miranda_2019_CancerStemness_md_codex'>Codex cross-check</h4>
 <p><strong>Errors and limitations in the DeepSeek audit</strong>DeepSeek’s claim that no proliferation marker was retained follows from a literal symbol match. Its own check found three curated genes whose former symbols appear in the Ben-Porath proliferation list.</p>
-<p><strong>What Codex did differently</strong>Codex checked the final figure panels against the captions, Results and workbook membership. For example, the ovarian IHC result is p = .0028 in the Results and the Figure 3C panel, while the caption gives p = .028. The data and workflow needed to refit the cohort models were outside both audits.</p>
+<p><strong>What Codex did differently</strong>Codex checked the final figure panels against the captions, Results and workbook membership. For example, the ovarian IHC result is p = .0028 in the Results and the Figure 3C panel, while the caption gives p = .028. The data and workflow needed to refit the cohort models were outside both audits. <a href='codex-reports/miranda-2019.html'>Read the Codex report</a>.</p>
 </div>
 <div class='report-body'><h1>ReproAI Reproducibility Check — Miranda et al. 2019 (PNAS 116:9020–9029)</h1>
 <p>Independent Münster uniGPT DeepSeek-V4-Flash report, 3 December 2026. Archive links and privacy redactions were added for publication. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6500180/">Publication</a> · <a href="https://www.replicationresearch.org/reprohack/reports/previous-versions/REPRO_CHECK_Miranda_2019_CancerStemness.md">Previous ReproHack report</a></p>
@@ -1284,7 +1284,7 @@ Environment: Python 3.8.10 (pandas 2.0.3, numpy 1.24.4, statsmodels 0.14.1, scip
 <div class='codex-comparison' role='note' aria-labelledby='REPRO_CHECK_Wald_2024_ClimbingLadder_md_codex'>
 <h4 id='REPRO_CHECK_Wald_2024_ClimbingLadder_md_codex'>Codex cross-check</h4>
 <p><strong>Errors and limitations in the DeepSeek audit</strong>DeepSeek counts the Table 3 sample discrepancy as a medium-severity finding. The discrepancy was in the author manuscript. The published table and the deposited data already agree on 1,743 observations from 512 women.</p>
-<p><strong>What Codex did differently</strong>Codex regenerated 25,646 Study 1 rows and 413 Study 2 rows from the raw inputs. It also checked the Gallup model against the description of mean centring and tested an alternative definition of the Figure 1 risk set. The year-20 gender ordering changed under that sensitivity check.</p>
+<p><strong>What Codex did differently</strong>Codex regenerated 25,646 Study 1 rows and 413 Study 2 rows from the raw inputs. It also checked the Gallup model against the description of mean centring and tested an alternative definition of the Figure 1 risk set. The year-20 gender ordering changed under that sensitivity check. <a href='codex-reports/wald-2024.html'>Read the Codex report</a>.</p>
 </div>
 <div class='report-body'><h1>Computational Reproducibility Check — Wald, Abraham, Pike &amp; Galinsky (2024)</h1>
 <p>Independent Münster uniGPT DeepSeek-V4-Flash report, 3 December 2026. Archive links and privacy redactions were added for publication. <a href="https://doi.org/10.1177/09567976241266778">Publication</a> · <a href="https://www.replicationresearch.org/reprohack/reports/previous-versions/REPRO_CHECK_Wald_2024_ClimbingLadder.md">Previous ReproHack report</a></p>
@@ -2191,6 +2191,11 @@ next-morning well-being vs pink noise) is changed by any finding.</p>
 <p class='section-label'>Psychology (cognitive)</p>
 <h3 class='report-title'>The role of mood and arousal in the effect of background music on attentional state and performance during a sustained attention task</h3>
 <p class='meta'><a href='reports/REPRO_CHECK_Kiss_Linnell_2024_BackgroundMusic_SustainedAttention.md'>REPRO_CHECK_Kiss_Linnell_2024_BackgroundMusic_SustainedAttention.md</a> &middot; Team: Sara Gorgzadeh, Jia Hua Hsieh</p>
+<div class='codex-comparison' role='note' aria-labelledby='REPRO_CHECK_Kiss_Linnell_2024_BackgroundMusic_SustainedAttention_md_codex'>
+<h4 id='REPRO_CHECK_Kiss_Linnell_2024_BackgroundMusic_SustainedAttention_md_codex'>Codex cross-check</h4>
+<p><strong>Errors and limitations in the DeepSeek audit</strong>The earlier audit says the significance of every headline result reproduces. Participant-level tests make the reaction-time results inconclusive in both experiments and change the inference for some thought-probe contrasts.</p>
+<p><strong>What Codex did differently</strong>Codex allowed the music effect to vary by participant and obtained reaction-time p = .586 and .467. It also repeated the mediation bootstrap with whole participants. All three Experiment 1 paths involving external distraction then had intervals that included zero. <a href='codex-reports/kiss-linnell-2024.html'>Read the Codex report</a>.</p>
+</div>
 <div class='report-body'><h1>ReproAI Reproducibility Report — Kiss &amp; Linnell (2024)</h1>
 <p><strong>Engine:</strong> ReproAI audit discipline (REPRO_STANDARDS.md v1)
 <strong>Rules:</strong> §1 claim inventory (C1–C57), §2 primitive-source trace, §3 conventions, §4 no silent "cannot verify", §5 second-language recompute, §7 prose/figures/consistency, §8 self-audit, §9 P0–P3 rubric, §10 house output.
@@ -2745,7 +2750,7 @@ Environment: R 4.6.1 (lme4 2.0.6, lmerTest 3.2.1, afex 1.5.1, emmeans 2.0.4) |
 <div class='codex-comparison' role='note' aria-labelledby='REPRO_CHECK_Pennington_2020_WherestheWine_md_codex'>
 <h4 id='REPRO_CHECK_Pennington_2020_WherestheWine_md_codex'>Codex cross-check</h4>
 <p><strong>Errors and limitations in the DeepSeek audit</strong>Finding D6 uses average accuracy across the task, which identifies seven participants below 50%. Applying the threshold to any of the eight 16-trial conditions identifies exactly the 27 excluded for low accuracy. Finding D7 uses all trials, while Wiley Supplement S2 restricts reliability estimation to participants with all trials correct in the relevant condition.</p>
-<p><strong>What Codex did differently</strong>Codex reconstructed the MATLAB trial data, applied the trial-cell exclusion rule, and reproduced the main ANOVA at the published precision. With S2’s complete-correct-trial rule, six of eight reliability estimates matched to two decimals. Scoring the questionnaire items independently also showed that the analysis workbook swaps the Coping and Conformity labels.</p>
+<p><strong>What Codex did differently</strong>Codex reconstructed the MATLAB trial data, applied the trial-cell exclusion rule, and reproduced the main ANOVA at the published precision. With S2’s complete-correct-trial rule, six of eight reliability estimates matched to two decimals. Scoring the questionnaire items independently also showed that the analysis workbook swaps the Coping and Conformity labels. <a href='codex-reports/pennington-2020.html'>Read the Codex report</a>.</p>
 </div>
 <div class='report-body'><h1>Independent Computational Reproducibility Check — Pennington (2020), "Where's the wine?"</h1>
 <p>Independent Münster uniGPT DeepSeek-V4-Flash report, 3 December 2026. Archive links and privacy redactions were added for publication. <a href="https://doi.org/10.1111/add.14997">Publication</a> · <a href="https://www.replicationresearch.org/reprohack/reports/previous-versions/REPRO_CHECK_Pennington_2020_WherestheWine.md">Previous ReproHack report</a></p>
@@ -4527,6 +4532,11 @@ seeds not required; all tests are deterministic).</p>
 <p class='section-label'>Social Sciences</p>
 <h3 class='report-title'>Social status and the moral acceptance of artificial intelligence</h3>
 <p class='meta'><a href='reports/REPRO_CHECK_Schenk_2024_SocialStatus_AI.md'>REPRO_CHECK_Schenk_2024_SocialStatus_AI.md</a> &middot; Team: Lea Ostendorf, Hannah Sophia Röhricht</p>
+<div class='codex-comparison' role='note' aria-labelledby='REPRO_CHECK_Schenk_2024_SocialStatus_AI_md_codex'>
+<h4 id='REPRO_CHECK_Schenk_2024_SocialStatus_AI_md_codex'>Codex cross-check</h4>
+<p><strong>Errors and limitations in the DeepSeek audit</strong>The earlier audit places the framing test F = 0.4674 in the all-agent discussion, but the article gives it after introducing the agent-specific models. The rerun also found that the CSVs match after normalizing line endings.</p>
+<p><strong>What Codex did differently</strong>Codex reproduced the main and appendix coefficients in R and independently pooled all ten imputations in Python. Refitting the model comparison with maximum likelihood reduced the AIC gap from 5.00 to 0.32, with the simpler model still slightly ahead. <a href='codex-reports/schenk-2024.html'>Read the Codex report</a>.</p>
+</div>
 <div class='report-body'><h1>ReproAI Reproducibility Report — Schenk, Müller &amp; Keiser (2024)</h1>
 <p><strong>Engine:</strong> ReproAI audit discipline (REPRO_STANDARDS.md v1)
 <strong>Rules:</strong> §1 claim inventory (approved), §2 primitive-source trace, §3 conventions, §4 no silent "cannot verify", §5 second-language recompute, §6 live execution, §7 prose/figures/consistency, §8 self-audit, §9 P0–P3 rubric, §10 house output.
