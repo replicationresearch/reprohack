@@ -1,7 +1,7 @@
 {
  "title": "ReproAI ReproHack 2026 — Reproducibility Checks Overview",
- "audit_date": "2026-11-25 (independent re-verification pass 2026-12-01)",
- "notes": "One row per target paper. Counts are the P0 to P3 findings in each report after the independent re-verification pass. Reports are linked from the Report column and also available as Markdown in the repository.",
+ "audit_date": "2026-11-25 (independent review 2026-12-01, five publication-package reruns 2026-12-03)",
+ "notes": "Counts reflect the current report for each study. The five publication-package reruns link to their previous versions.",
  "rows": [
   {
    "group": "AI",
@@ -17,10 +17,10 @@
    "group": "Computational Modelling",
    "members": "Paul Banse, Katherine Kelly",
    "target": "https://doi.org/10.1073/pnas.1818210116",
-   "data": "PNAS paper + bioRxiv supplementary (Dataset S1A/S1B/S2)",
+   "data": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6500180/",
    "repro_report": "REPRO_CHECK_Miranda_2019_CancerStemness.md",
-   "report_path": "C:\\Users\\lroesele.IVV5NET\\Claude_Code\\ReproAI\\ReproHack\\Computational Modelling\\exec_check\\REPRO_CHECK_Miranda_2019_CancerStemness.md",
-   "summary": "STATIC data-artifact audit (no source-data recompute). Shipped Dataset S1A/S1B/S2 are internally consistent and headline counts match (109-gene curated stemness signature; 201 cancer-testis antigens; 8 alternative stemness sets). No headline statistic could be recomputed, because each needs TCGA/CCLE/GEO source data. Key finding (P2): three Ben-Porath proliferation genes survive the 'proliferation-free' curation because of outdated gene symbols. Re-verification corrected the first-pass CCL26 finding.",
+   "report_path": "reports/REPRO_CHECK_Miranda_2019_CancerStemness.md",
+   "summary": "The final workbooks contain 109 curated genes, nine alternative signatures and 201 cancer-testis entries. DeepSeek verified three former-symbol matches and flagged the broad S1A immune-gene label. The final SI includes Figures S1–S11. Source-cohort estimates remain unverified.",
    "short_title": "Cancer stemness, intratumoral heterogeneity, and immune response across cancers",
    "paper": {
     "doi": "10.1073/pnas.1818210116",
@@ -46,7 +46,7 @@
    "target": "https://doi.org/10.1016/j.jvb.2019.01.002",
    "data": "https://osf.io/be5ja/overview",
    "repro_report": "REPRO_CHECK_Glosenberg_2019_PersonVocation.md",
-   "report_path": "C:\\Users\\lroesele.IVV5NET\\Claude_Code\\ReproAI\\ReproHack\\Social Sciences\\Glosenberg 2019 Person-vocation fit\\exec_check\\report\\REPRO_CHECK_Glosenberg_2019_PersonVocation.md",
+   "report_path": "reports/REPRO_CHECK_Glosenberg_2019_PersonVocation.md",
    "summary": "DATA-ONLY deposit (OSF be5ja), static reimplementation. Sample and participant descriptives reproduce (81,445 / 74 countries), octant Correspondence Indices reproduce (r=0.998) and so does the H1 octant regression. P0: the RIASEC CI column of Appendix A (the DV of the only supported hypothesis, H1b) cannot be regenerated from the data (9/74 within 0.02); the printed values look like correct CIs attached to the wrong countries, and H1b disappears with the recomputed CIs. H2 not verifiable (needs O*NET).",
    "short_title": "Person-vocation fit across the world of work",
    "paper": {
@@ -66,10 +66,10 @@
    "group": "Organizational Behavior",
    "members": "Kira Schweickhardt, Joyce Elena Schleu",
    "target": "https://doi.org/10.1177/09567976241266778",
-   "data": "https://osf.io/w8e35/?view_only=e7257f621e7c4b50b4032efd667d0db1",
+   "data": "https://osf.io/w8e35/",
    "repro_report": "REPRO_CHECK_Wald_2024_ClimbingLadder.md",
-   "report_path": "C:\\Users\\lroesele.IVV5NET\\Claude_Code\\ReproAI\\ReproHack\\Social Sciences\\Wald 2024 Gender differences climbing ladder\\exec_check\\report\\REPRO_CHECK_Wald_2024_ClimbingLadder.md",
-   "summary": "FULL deposit (raw+cleaned data, R code, rendered output, prereg). Live re-run of author R plus independent Python recompute: all primary results reproduce (Study 1 cloglog Female x Experience, Tables 2/3/A1/A2, Study 2 ANOVA, contrasts, logistic, mediation); robustness claims re-run live in R support the paper. P2: neither R markdown file knits as shipped (non-CRAN bwrappers plus missing packages); public Study 2 data contain full IP addresses and GPS coordinates for all 413 participants. P3: small text-versus-data mismatches, unseeded mediation bootstrap.",
+   "report_path": "reports/REPRO_CHECK_Wald_2024_ClimbingLadder.md",
+   "summary": "DeepSeek reproduced the headline field and experiment estimates and selected supplement models from the deposited cleaned data. The published age-model denominator matches the data. The Study 1 archival preprocessing path remained unverified in this run.",
    "short_title": "Gender differences in climbing up the ladder",
    "paper": {
     "doi": "10.1177/09567976241266778",
@@ -87,10 +87,10 @@
    "group": "Psychology (cognitive)",
    "members": "Sara Gorgzadeh, Jia Hua Hsieh",
    "target": "https://doi.org/10.1037/pmu0000283",
-   "data": "ResearchBox #293 + Figshare (https://doi.org/10.25440/smu.21252285)",
+   "data": "https://doi.org/10.25440/smu.21252285",
    "repro_report": "REPRO_CHECK_Majeed_2021_BedtimeMusic_Sleep.md",
-   "report_path": "C:\\Users\\lroesele.IVV5NET\\Claude_Code\\ReproAI\\ReproHack\\Psychology (cognitive)\\Majeed 2021 Bedtime music sleep\\exec_check\\report\\REPRO_CHECK_Majeed_2021_BedtimeMusic_Sleep.md",
-   "summary": "FULL deposit (cleaned data, R code, prereg on ResearchBox #293 / Figshare). Live re-run of author R plus independent R and Python recompute from the shipped cleaned data: every table reproduces (Tables 1, 3, 4, S1, 5, Hommel correction, sensitivity analyses). P2: printed CI for sad-music sleep quality in the preprint text has a dropped minus sign (upper bound .04 instead of -.04). P3: script not runnable headless, version drift (Bayes factors differ slightly), hard-coded p-values in the Hommel call (full set of 10 tests gives max adjusted p .0132, not <=.012).",
+   "report_path": "reports/REPRO_CHECK_Majeed_2021_BedtimeMusic_Sleep.md",
+   "summary": "R and Python recover the principal frequentist results. The sad-music confidence interval still has a missing minus sign in the prose. Exploratory mediation matches the paper’s software version and changes substantially under a later bootstrap implementation.",
    "short_title": "Does bedtime music listening improve sleep quality and next-morning well-being?",
    "paper": {
     "doi": "10.1037/pmu0000283",
@@ -111,7 +111,7 @@
    "target": "https://doi.org/10.1038/s41598-024-60218-z",
    "data": "https://osf.io/8u6bm/ (doi 10.17605/OSF.IO/8U6BM)",
    "repro_report": "REPRO_CHECK_Kiss_Linnell_2024_BackgroundMusic_SustainedAttention.md",
-   "report_path": "C:\\Users\\lroesele.IVV5NET\\Claude_Code\\ReproAI\\ReproHack\\Psychology (cognitive)\\Kiss Linnell 2024 Background music sustained attention\\exec_check\\report\\REPRO_CHECK_Kiss_Linnell_2024_BackgroundMusic_SustainedAttention.md",
+   "report_path": "reports/REPRO_CHECK_Kiss_Linnell_2024_BackgroundMusic_SustainedAttention.md",
    "summary": "REIMPLEMENTATION (raw data only on OSF 8u6bm; no analysis code posted). All directional conclusions reproduce. Thought-probe 'linear mixed model' coefficients are log-odds from a logistic model (reported df 6358 = N-2 follows the SPSS convention); this is a labelling issue, not an overstated effect (first-pass P1 retracted). P2 (7): LMM df/SE not reproducible, RT-exclusion count 1084 vs 345, swapped false-alarm SDs, a copy-pasted arousal->RT indirect effect, Exp 1 mediation cells that fail, and mediation CIs that ignore participant clustering (participant-level bootstrap CI includes 0).",
    "short_title": "The role of mood and arousal in the effect of background music on attentional state and performance during a sustained attention task",
    "paper": {
@@ -130,8 +130,8 @@
    "target": "https://doi.org/10.1111/add.14997",
    "data": "https://osf.io/46sn8/files/osfstorage",
    "repro_report": "REPRO_CHECK_Pennington_2020_WherestheWine.md",
-   "report_path": "C:\\Users\\lroesele.IVV5NET\\Claude_Code\\ReproAI\\ReproHack\\Psychology (neuroscience)\\Pennington 2020 Where's the wine\\exec_check\\report\\REPRO_CHECK_Pennington_2020_WherestheWine.md",
-   "summary": "STATIC reimplementation plus raw .mat trace (99 participants) in Python/R; no author code shipped. All primary results reproduce, including Table 1 reliability (first-pass mismatch was an auditor decoding bug and is retracted). P2 (5): DMQ Coping/Conformity labels swapped in Tables 3 and 4, Table 3 Delta R2 header wrong, harmful-use criterion (75.8% for >8, 81.8% for >=8), understated exploratory variance, Table 1 alpha based on undisclosed error-free subsamples. P3 (9): precision, rounding and documentation items.",
+   "report_path": "reports/REPRO_CHECK_Pennington_2020_WherestheWine.md",
+   "summary": "Both Wiley supplements exactly match the archived OSF files. Main ANOVA and AUDIT regression reproduce closely. The AUDIT threshold, model-fit changes and exploratory variance claims differ. Low-accuracy exclusions match when the threshold is applied to individual trial cells.",
    "short_title": "Where's the wine? Attentional bias to alcohol in heavy social drinkers",
    "paper": {
     "doi": "10.1111/add.14997",
@@ -155,7 +155,7 @@
    "target": "https://doi.org/10.1111/add.70003",
    "data": "https://osf.io/rxu78/overview",
    "repro_report": "REPRO_CHECK_Motka_2025_GoNoGo_Smoking.md",
-   "report_path": "C:\\Users\\lroesele.IVV5NET\\Claude_Code\\ReproAI\\ReproHack\\Psychology (neuroscience)\\Motka 2025 GoNoGo smoking\\exec_check\\report\\REPRO_CHECK_Motka_2025_GoNoGo_Smoking.md",
+   "report_path": "reports/REPRO_CHECK_Motka_2025_GoNoGo_Smoking.md",
    "summary": "FULL deposit (OSF rxu78). Live R re-run plus independent Python recompute: raw-to-merged chain and Tables 1-5 reproduce. P2: the headline General-CE 95% CI has a dropped minus sign (printed -6.39 to 1.66 next to p<0.001; correct -6.39 to -1.66). P3: bootstrap CI and p depend on the random seed, smoking-specific split-half reliability not reproduced (r=.39 vs claimed >=.609, method unknown), one SD cell differs (6.36 vs 6.39), a Matrix-version shim is needed for rlmer.",
    "short_title": "Response inhibition in the Go/No-Go task in individuals who smoke",
    "paper": {
@@ -175,7 +175,7 @@
    "target": "https://sociologicalscience.com/articles-v13-38-997/",
    "data": "GitHub INVEST-flagship/Kwon-Erola-2026 (code + macro data) + ISSP 2009 (ZA5400) via GESIS (registration-gated)",
    "repro_report": "REPRO_CHECK_Kwon_Erola_2026_Meritocracy.md",
-   "report_path": "C:\\Users\\lroesele.IVV5NET\\Claude_Code\\ReproAI\\ReproHack\\Social Sciences\\Kwon Erola 2026 Access higher education meritocracy\\exec_check\\report\\REPRO_CHECK_Kwon_Erola_2026_Meritocracy.md",
+   "report_path": "reports/REPRO_CHECK_Kwon_Erola_2026_Meritocracy.md",
    "summary": "STATIC plus partial reimplementation (macro data and code logic). Individual-level ISSP 2009 data are registration-gated at GESIS, so the headline models could not be re-estimated; this is recorded as a scope limitation, not a defect. Country selection (32 countries / 8 excluded), Appendix A1 ranges and AIC patterns verify. P2: Table 1 significance stars understate significance in 7 cells versus Appendix A2. P3: Stata merge references the wrong filename, Figure 1 caption model label.",
    "short_title": "Access to higher education and support for meritocracy",
    "paper": {
@@ -192,10 +192,10 @@
    "group": "Social Sciences",
    "members": "Lea Ostendorf, Hannah Sophia Röhricht",
    "target": "https://academic.oup.com/jeea/article/22/5/2225/7517073",
-   "data": "None publicly available (figshare 23552013 embargoed to 2048-06-01; AEA RCT Registry AEARCTR-0004603 public data = No)",
+   "data": "https://dare.uva.nl/id/4060e903-348b-4f8e-9a6d-460c9f65f241",
    "repro_report": "REPRO_CHECK_Ziegler_2024_Morals_MultiUnit.md",
-   "report_path": "C:\\Users\\lroesele.IVV5NET\\Claude_Code\\ReproAI\\ReproHack\\Social Sciences\\Ziegler 2024 Morals multi-unit markets\\exec_check\\report\\REPRO_CHECK_Ziegler_2024_Morals_MultiUnit.md",
-   "summary": "STATIC check (no accessible data or code; figshare 23552013 embargoed to 2048). Design arithmetic verifies; empirical statistics could not be recomputed (recorded as a scope limitation). P2: the abstract over-generalises 'complete erosion of morals' to multi-unit markets, while the body shows complete erosion only for the unrestricted FULL condition. P3: footnotes 4 and 24 (1022 vs 981) not reconciled, PRIV (80 participants) in totals but not in Table 1, arithmetic script prints 3 DIFF lines.",
+   "report_path": "reports/REPRO_CHECK_Ziegler_2024_Morals_MultiUnit.md",
+   "summary": "The public archive supports the Table 2 models, the main Table 3 comparisons and the first two Table 4 models. Two Figure 6 shares and two appendix Wilcoxon p-values differ. The later Table 4 columns and IV first stage remain unverified in this run.",
    "short_title": "Morals in multi-unit markets",
    "paper": {
     "doi": "10.1093/jeea/jvae001",

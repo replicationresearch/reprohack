@@ -1,14 +1,18 @@
 # -*- coding: utf-8 -*-
 """Build the ReproHack website (index.html) in the style of replicationresearch.org article pages.
-Output: <ROOT>/site/index.html plus site/reports/*.md (raw reports) and site/data/*.json."""
+Output: site/index.html, site/overview_table.json and site/reports/."""
 import json, os, re, sys, io, html, shutil
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
 import markdown
 
-ROOT = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUTDIR = os.path.join(ROOT, "site")
 DATA = os.path.join(ROOT, "overview_table.json")
+REPORTS = os.path.join(ROOT, "reports")
+ARCHIVE = os.path.join("reports", "previous-versions")
 os.makedirs(os.path.join(OUTDIR, "reports"), exist_ok=True)
+if os.path.isdir(os.path.join(ROOT, ARCHIVE)):
+    shutil.copytree(os.path.join(ROOT, ARCHIVE), os.path.join(OUTDIR, ARCHIVE), dirs_exist_ok=True)
 
 with open(DATA, encoding='utf-8') as f:
     data = json.load(f)
@@ -41,7 +45,8 @@ def link_or_dash(v):
 sections, grouped, tbody, totals = [], [], [], {s: 0 for s in SEVS}
 prev = None
 for r in rows:
-    rp, path = r.get("repro_report"), r.get("report_path")
+    rp = r.get("repro_report")
+    path = os.path.join(REPORTS, rp) if rp else None
     counts = None
     if rp and path and os.path.exists(path):
         content = open(path, encoding='utf-8', errors='replace').read()
@@ -50,6 +55,7 @@ for r in rows:
         shutil.copyfile(path, os.path.join(OUTDIR, "reports", rp))
         a = anchor_for(rp)
         body = md.convert(content); md.reset()
+        body = body.replace('href="previous-versions/', 'href="reports/previous-versions/')
         title = r.get("short_title") or r.get("target")
         col = GROUP_COLORS.get(r['group'], "")
         sections.append(
@@ -72,7 +78,7 @@ for r in rows:
     tbody.append(f"<tr{cls}><td{gstyle}>{esc(r['group'])}</td><td>{esc(r['members'])}</td>"
                  f"<td class='target'>{tlink}{info}</td><td>{link_or_dash(r['data'])}</td><td>{rcell}</td>{sev}"
                  f"<td class='summ'>{esc(r['summary'])}</td></tr>")
-done = sum(1 for r in rows if r.get("repro_report") and r.get("report_path") and os.path.exists(r["report_path"]))
+done = len(sections)
 tbody.append(f"<tr class='total'><td colspan='5'>Total ({done} completed reports)</td>"
              + "".join(f"<td class='num'>{totals[s]}</td>" for s in SEVS) + "<td></td></tr>")
 overview = ("<div class='table-wrap'><table class='overview'><thead><tr><th>Group</th><th>Members</th><th>Target</th><th>Data</th>"
@@ -93,20 +99,14 @@ with open(os.path.join(OUTDIR, "overview_table.json"), "w", encoding="utf-8") as
 if os.path.exists(os.path.join(ROOT, "REPROHACK_OVERVIEW.md")):
     shutil.copyfile(os.path.join(ROOT, "REPROHACK_OVERVIEW.md"), os.path.join(OUTDIR, "REPROHACK_OVERVIEW.md"))
 
-ABSTRACT = ("The ReproHack Münster 2026 asked teams of researchers to check the computational reproducibility of nine recently "
-            "published papers across psychology, the social sciences, organizational behavior and computational biology. "
-            "Each paper was audited with ReproAI, an AI-assisted workflow that inventories the paper&rsquo;s claims, obtains the "
-            "authors&rsquo; data and code, re-runs the shipped analysis where possible, independently recomputes the results in a second "
-            "language, and grades every discrepancy on a four-level severity scale (P0&ndash;P3). "
-            "Where the materials allowed it, the headline results of eight of the nine papers reproduced. In one paper the "
-            "numbers behind a key hypothesis (H1b) could not be regenerated from the deposited data, and for two papers the data are "
-            "not accessible, so only a static check was possible. The checks also found reporting errors (for example dropped minus signs "
-            "and swapped labels), code that does not run as shipped, and claims that cannot be verified from the deposited data. "
-            "Every finding was independently re-verified in a second pass, which retracted or downgraded several first-pass findings.")
-LAY = ("Nine published studies were re-analysed from the authors&rsquo; own data and code to see whether the numbers in the papers "
-       "can be reproduced. Mostly they can. Where they cannot, the reasons are usually small errors in reporting (a wrong sign, a "
-       "swapped label), software that no longer runs, or data that are not public. Every finding below was first produced by an "
-       "AI-assisted audit and then independently re-verified in a second pass.")
+ABSTRACT = ("ReproHack Münster 2026 asked research teams to check the computational reproducibility of nine papers "
+            "across psychology, the social sciences, organisational behaviour and computational biology. "
+            "The ReproAI workflow inventories claims, traces them to the available data and code, and assesses discrepancies "
+            "on a four-level severity scale (P0&ndash;P3). Five reports were rerun against the versions of record "
+            "and their published supplements in December 2026. Each links to its previous version.")
+LAY = ("The checks ask whether the main numbers in each paper can be recovered from the available materials. "
+       "Where computation was possible, many headline results reproduced. The reports explain numerical discrepancies "
+       "and identify which results remain unverified.")
 
 PAPERS_JSON = json.dumps(papers, ensure_ascii=False).replace("</", "<" + chr(92) + "/")
 SEVBOX = "".join(f"<div><b>{totals[s]}</b><small>{s}</small></div>" for s in SEVS)
@@ -229,7 +229,7 @@ footer {{ background:var(--dark); color:#c6d2dd; margin-top:3rem; padding:2rem 0
   <div class="box"><h4>Details</h4><dl>
     <dt>Audited</dt><dd>{esc(data['audit_date'])}</dd><dt>Event</dt><dd>ReproHack Münster 2026</dd>
     <dt>Engine</dt><dd>ReproAI (REPRO_STANDARDS v1)</dd><dt>Papers</dt><dd>{done} reports</dd>
-    <dt>Verification</dt><dd>Second-pass review, 2026-12-01</dd></dl></div>
+    <dt>Verification</dt><dd>Independent review and five publication-package reruns</dd></dl></div>
   <div class="box"><h4>Findings across all reports</h4>
     <div class="sevgrid">{SEVBOX}</div></div>
   </div><div class="box toc toc-float"><h4>Contents</h4>{toc_html}</div></aside>
