@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Build the ReproHack website (index.html) in the style of replicationresearch.org article pages.
-Output: site/index.html, site/overview_table.json, site/reports/ and site/codex-reports/."""
+Output: site/index.html, site/overview_table.json and site/reports/."""
 import json, os, re, sys, io, html, shutil
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
 import markdown
@@ -10,16 +10,14 @@ OUTDIR = os.path.join(ROOT, "site")
 DATA = os.path.join(ROOT, "overview_table.json")
 REPORTS = os.path.join(ROOT, "reports")
 ARCHIVE = os.path.join("reports", "previous-versions")
-CODEX_REPORTS = "codex-reports"
 os.makedirs(os.path.join(OUTDIR, "reports"), exist_ok=True)
-for directory in (ARCHIVE, CODEX_REPORTS):
-    if os.path.isdir(os.path.join(ROOT, directory)):
-        shutil.copytree(os.path.join(ROOT, directory), os.path.join(OUTDIR, directory), dirs_exist_ok=True)
+if os.path.isdir(os.path.join(ROOT, ARCHIVE)):
+    shutil.copytree(os.path.join(ROOT, ARCHIVE), os.path.join(OUTDIR, ARCHIVE), dirs_exist_ok=True)
 
 with open(DATA, encoding='utf-8') as f:
     data = json.load(f)
-with open(os.path.join(ROOT, "tools", "codex_comparisons.json"), encoding='utf-8') as f:
-    comparisons = json.load(f)
+with open(os.path.join(ROOT, "tools", "deepseek_errata.json"), encoding='utf-8') as f:
+    errata = json.load(f)
 data["rows"] = [r for r in data["rows"] if not r.get("hidden")]  # hidden = unlisted pending author permission
 rows = data["rows"]
 
@@ -63,28 +61,19 @@ for r in rows:
         body = md.convert(content); md.reset()
         body = body.replace('href="previous-versions/', 'href="reports/previous-versions/')
         title = r.get("short_title") or r.get("target")
-        comparison = ""
-        if rp in comparisons:
-            note = comparisons[rp]
-            audit_label = note.get("audit_label", "DeepSeek")
-            codex_report = note.get("report_url")
-            report_link = ""
-            if codex_report:
-                if not os.path.isfile(os.path.join(OUTDIR, codex_report)):
-                    raise FileNotFoundError(f"Missing Codex report for {rp}: {codex_report}")
-                report_link = f" <a href='{esc(codex_report)}'>Read the Codex report</a>."
-            comparison = (
+        correction = ""
+        if rp in errata:
+            correction = (
                 f"<div class='codex-comparison' role='note' aria-labelledby='{a}_codex'>\n"
-                f"<h4 id='{a}_codex'>Codex cross-check</h4>\n"
-                f"<p><strong>Errors and limitations in the {esc(audit_label)} audit</strong>{esc(note['audit_issue'])}</p>\n"
-                f"<p><strong>What Codex did differently</strong>{esc(note['codex_method'])}{report_link}</p>\n"
+                f"<h4 id='{a}_codex'>Errors in the DeepSeek audit</h4>\n"
+                f"<p>{esc(errata[rp])}</p>\n"
                 "</div>\n"
             )
         sections.append(
             f"<section class='report' id='{a}'>\n<p class='section-label'>{esc(r['group'])}</p>\n"
             f"<h3 class='report-title'>{esc(title)}</h3>\n"
             f"<p class='meta'><a href='reports/{esc(rp)}'>{esc(rp)}</a> &middot; Team: {esc(r['members'])}</p>\n"
-            f"{comparison}<div class='report-body'>{body}</div>\n</section>")
+            f"{correction}<div class='report-body'>{body}</div>\n</section>")
         if not grouped or grouped[-1][0] != r['group']: grouped.append((r['group'], []))
         grouped[-1][1].append((a, title))
     t = (r.get('target') or '').strip()
