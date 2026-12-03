@@ -1,6 +1,6 @@
 # Ziegler, Romagnoli & Offerman, "Morals in Multi-Unit Markets" (JEEA 2024)
 
-Independent Münster uniGPT DeepSeek-V4-Flash report, 3 December 2026. Archive links and privacy redactions were added for publication. [Publication](https://doi.org/10.1093/jeea/jvae001) · [Previous ReproHack report](previous-versions/REPRO_CHECK_Ziegler_2024_Morals_MultiUnit.md)
+Independent Münster uniGPT DeepSeek-V4-Flash report, 3 December 2026. Archive links and privacy redactions were added for publication. [Publication](https://doi.org/10.1093/jeea/jvae001) · [Previous ReproHack report](https://www.replicationresearch.org/reprohack/reports/previous-versions/REPRO_CHECK_Ziegler_2024_Morals_MultiUnit.md)
 ## Computational Reproducibility Check — Independent DeepSeek audit
 
 - **Scope:** Recomputation of the principal quantitative results from the public replication package

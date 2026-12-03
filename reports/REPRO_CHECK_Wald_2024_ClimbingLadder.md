@@ -1,6 +1,6 @@
 # Computational Reproducibility Check — Wald, Abraham, Pike & Galinsky (2024)
 
-Independent Münster uniGPT DeepSeek-V4-Flash report, 3 December 2026. Archive links and privacy redactions were added for publication. [Publication](https://doi.org/10.1177/09567976241266778) · [Previous ReproHack report](previous-versions/REPRO_CHECK_Wald_2024_ClimbingLadder.md)
+Independent Münster uniGPT DeepSeek-V4-Flash report, 3 December 2026. Archive links and privacy redactions were added for publication. [Publication](https://doi.org/10.1177/09567976241266778) · [Previous ReproHack report](https://www.replicationresearch.org/reprohack/reports/previous-versions/REPRO_CHECK_Wald_2024_ClimbingLadder.md)
 
 **Engine:** DeepSeek (independent auditor) · **Rules:** ReproAI REPRO_STANDARDS.md v1 · **Audit date:** 2026-12-03
 **Package:** *Psychological Science* 35(11):1287–1307, DOI 10.1177/09567976241266778, OSF deposit `w8e35`

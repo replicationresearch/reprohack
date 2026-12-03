@@ -1,6 +1,6 @@
 # Independent Computational Reproducibility Check — Pennington (2020), "Where's the wine?"
 
-Independent Münster uniGPT DeepSeek-V4-Flash report, 3 December 2026. Archive links and privacy redactions were added for publication. [Publication](https://doi.org/10.1111/add.14997) · [Previous ReproHack report](previous-versions/REPRO_CHECK_Pennington_2020_WherestheWine.md)
+Independent Münster uniGPT DeepSeek-V4-Flash report, 3 December 2026. Archive links and privacy redactions were added for publication. [Publication](https://doi.org/10.1111/add.14997) · [Previous ReproHack report](https://www.replicationresearch.org/reprohack/reports/previous-versions/REPRO_CHECK_Pennington_2020_WherestheWine.md)
 
 Auditor: independent DeepSeek subagent (no access to the parent's comparison conclusions).
 Source paper: Pennington, C. R. et al. (2020). *Addiction*, 115, 1471–1480 (Wiley published PDF, pp. 1–10).

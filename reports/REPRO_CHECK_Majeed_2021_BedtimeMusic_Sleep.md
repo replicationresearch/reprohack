@@ -1,6 +1,6 @@
 # Reproducibility Check Report — Majeed, Lua, Chong, Lew & Hartanto (2021)
 
-Independent Münster uniGPT DeepSeek-V4-Flash report, 3 December 2026. Archive links and privacy redactions were added for publication. [Publication](https://doi.org/10.1037/pmu0000283) · [Previous ReproHack report](previous-versions/REPRO_CHECK_Majeed_2021_BedtimeMusic_Sleep.md)
+Independent Münster uniGPT DeepSeek-V4-Flash report, 3 December 2026. Archive links and privacy redactions were added for publication. [Publication](https://doi.org/10.1037/pmu0000283) · [Previous ReproHack report](https://www.replicationresearch.org/reprohack/reports/previous-versions/REPRO_CHECK_Majeed_2021_BedtimeMusic_Sleep.md)
 
 **Paper:** *Does bedtime music listening improve subjective sleep quality and next-morning
 well-being in young adults? A randomized cross-over trial.* Psychomusicology: Music, Mind, and

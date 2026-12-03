@@ -1,6 +1,6 @@
 # ReproAI Reproducibility Check — Miranda et al. 2019 (PNAS 116:9020–9029)
 
-Independent Münster uniGPT DeepSeek-V4-Flash report, 3 December 2026. Archive links and privacy redactions were added for publication. [Publication](https://pmc.ncbi.nlm.nih.gov/articles/PMC6500180/) · [Previous ReproHack report](previous-versions/REPRO_CHECK_Miranda_2019_CancerStemness.md)
+Independent Münster uniGPT DeepSeek-V4-Flash report, 3 December 2026. Archive links and privacy redactions were added for publication. [Publication](https://pmc.ncbi.nlm.nih.gov/articles/PMC6500180/) · [Previous ReproHack report](https://www.replicationresearch.org/reprohack/reports/previous-versions/REPRO_CHECK_Miranda_2019_CancerStemness.md)
 
 **Audit engine:** DeepSeek V4 Flash (independent auditor, fresh run) · **Rules:** ReproAI/REPRO_STANDARDS.md §1–§10 · **Mode:** static source-artifact (publication package only — no source data re-computation, no live execution) · **Host:** macOS / Python 3.14.6 / openpyxl 3.1.5 / pdftotext 26.07.0 · **Audit date:** 2026-12-03 · **DOI:** 10.1073/pnas.1818210116
 
